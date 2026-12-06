@@ -36,7 +36,7 @@ Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
 | ID | Tema | Valor | Status |
 |---|---|---|---|
 | P01 | Semente aleatória | 42 (gerador Python e amostras do Excel) | Confirmada (2026-12-06) |
-| P02 | Séries macro reais | BCB/SGS: IPCA (433), IGP-M (189), SELIC meta (432), PTAX venda (1); data de corte registrada na aba Premissas | Proposta |
+| P02 | Séries macro reais | BCB/SGS: IPCA (433), IGP-M (189), SELIC meta (432), PTAX venda (1); data de corte registrada na aba Premissas | Confirmada (2026-12-06) |
 | P03 | Macro 2027–2029 | Mediana do Boletim Focus na data de corte; sem Focus para a série, premissa própria justificada na aba Decisoes | Proposta |
 | P04 | Clone Git local | Fora do Google Drive; caminho a definir pelo Dennis | Pendente |
 
