@@ -21,6 +21,7 @@
 | D17 | GitHub | Monorepo público `portfolio-dados-financas`; projeto em `projetos/cervejaria-controladoria-fpa/` | Repositório separado |
 | D18 | Versionamento | Commits por etapa; binários em Releases | Binários no histórico |
 | D19 | Pastas | Pasta de trabalho no Drive; clone Git fora do Drive | Clone dentro do Drive |
+| D20 | Modo de trabalho | Claude constrói, Dennis revisa; esquema das tabelas aprovado antes de materializar | — |
 | D21 | Justificativas de desvios | Tabela fato ZJD no grão conta × centro de custo × mês × efeito; canal e produto só em receita e CPV | Texto livre fora do modelo |
 | D22 | Materialidade | Limites (% e R$) por grupo de contas em Premissas (ZPR) | Sem limite |
 | D23 | Segmento e região | ZSG (8 segmentos sob o canal), ZRG (6 regiões), CC2 (municípios); ZDR no grão segmento × região × produto; fora do razão contábil | Só canal |
@@ -28,7 +29,16 @@
 | D25 | Proxy de produto e canal na contabilidade | Item contábil (CTD) = produto + COMUM; classe de valor (CTH) = canal; em CT2, CTI, ZOR (receita e CPV) e ZJD | Conta por produto |
 | D26 | Qualidade da justificativa | ZJD_QUALIDADE (Boa, Vaga, Sem evidência) por 3 critérios, fórmula + ajuste manual | Só status |
 | D27 | Nomes de campos | Nomes do Protheus no bronze; nomes amigáveis no Power BI; chaves SK na silver | Nomes amigáveis em toda a cadeia |
-| D20 | Modo de trabalho | Claude constrói, Dennis revisa; esquema das tabelas aprovado antes de materializar | — |
+
+## Premissas fixas (Pxx)
+Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
+
+| ID | Tema | Valor | Status |
+|---|---|---|---|
+| P01 | Semente aleatória | 42 (gerador Python e amostras do Excel) | Proposta |
+| P02 | Séries macro reais | BCB/SGS: IPCA (433), IGP-M (189), SELIC meta (432), PTAX venda (1); data de corte registrada na aba Premissas | Proposta |
+| P03 | Macro 2027–2029 | Mediana do Boletim Focus na data de corte; sem Focus para a série, premissa própria justificada na aba Decisoes | Proposta |
+| P04 | Clone Git local | Fora do Google Drive; caminho a definir pelo Dennis | Pendente |
 
 ## Glossário
 MC = margem de contribuição · CoefVar = coeficiente de variação · PVM = preço/volume/mix ·
