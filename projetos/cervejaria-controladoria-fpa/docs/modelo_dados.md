@@ -1,0 +1,127 @@
+# Modelo de dados — v0.1 (em aprovação)
+
+Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
+Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
+(SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
+Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
+Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
+
+## 1. Dimensões
+| Tabela | Descrição | PK | FK / secundárias |
+|---|---|---|---|
+| SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) | M0_CODIGO + M0_CODFIL | idx2: M0_CGC |
+| SA1 | Clientes (com segmento e município) | A1_COD + A1_LOJA | FK: A1_ZCANAL → ZCN; A1_ZSEG → ZSG; A1_EST + A1_COD_MUN → CC2; país → SYA |
+| ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, ZSG, CC2; ZHC_FIM (vazio = vigente) |
+| ZSG | Segmentos de cliente (8), subordinados ao canal | ZSG_CODIGO | FK: ZSG_CANAL → ZCN |
+| ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
+| CC2 | Municípios (UF, código IBGE) | CC2_EST + CC2_CODMUN | FK: CC2_REGIAO → ZRG |
+| SYA | Países (exportação) | YA_CODGI | FK: região = Exterior → ZRG |
+| SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
+| SB1 | Produtos (MP, MI, PA, embalagem) | B1_COD | idx2: B1_TIPO + B1_GRUPO |
+| SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
+| SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
+| SX5 | Tabelas genéricas: CFOP, CST, natureza | X5_TABELA + X5_CHAVE | — |
+| CT1 | Plano de contas multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
+| CTT | Centros de custo e de lucro | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE; filial → SM0 |
+| CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
+| CTH | Classe de valor = canal na contabilidade (mesmo código de ZCN) | CTH_CLVL | FK: → ZCN |
+| CTS | Layout de BP, DRE e DFC (visões) | CTS_CODPLA + CTS_ORDEM | faixa de contas → CT1 |
+| SED | Naturezas financeiras (classe do DFC) | ED_CODIGO | — |
+| SA6 | Bancos | A6_COD + A6_AGENCIA + A6_NUMCON | — |
+| SM2 | PTAX diário | M2_DATA | — |
+| SN1 | Ativo imobilizado (cadastro) | N1_FILIAL + N1_CBASE + N1_ITEM | FK: filial → SM0 |
+| ZCN | Canais de venda | ZCN_CODIGO | — |
+| ZGE | Gestores | ZGE_CODIGO | FK: ZGE_CUSTO → CTT |
+| ZVR | Versões e cenários (ORC, FC 3+9, REAL...) | ZVR_CODIGO | — |
+| ZOC | Contas orçamentárias e pacotes | ZOC_CODIGO | — |
+| ZIX | Índices macro (IPCA, IGP-M, CDI, PTAX) | ZIX_CODIGO | — |
+| ZTR | Alíquotas por tributo, ano e UF de destino (ICMS interestadual; IBS no destino) | ZTR_TRIBUTO + ZTR_ANO + ZTR_UF + ZTR_CST | FK: CST → SX5; UF → CC2 |
+| DIM_TEMPO | Calendário | DATA | ano, mês, trimestre |
+
+## 2. Fatos operacionais e fiscais
+| Tabela | Descrição | PK | FK / secundárias | Linhas (completo → Excel) |
+|---|---|---|---|---|
+| SF2 | NF de saída, cabeçalho | F2_FILIAL + F2_DOC + F2_SERIE + F2_CLIENTE + F2_LOJA | SA1 (segmento e região via ZHC pela data da NF) | ~40 mil → agregado |
+| SD2 | NF de saída, itens (CPV, CBS, IBS, IS) | D2_FILIAL + D2_DOC + D2_SERIE + D2_CLIENTE + D2_LOJA + D2_ITEM | SF2, SB1, SF4, CTT, lote; idx2: D2_COD + D2_EMISSAO | ~150 mil → ~1,3 mil |
+| SF1 | NF de entrada, cabeçalho | F1_FILIAL + F1_DOC + F1_SERIE + F1_FORNECE + F1_LOJA | SA2 | ~15 mil → agregado |
+| SD1 | NF de entrada, itens | D1_FILIAL + D1_DOC + D1_SERIE + D1_FORNECE + D1_LOJA + D1_ITEM | SF1, SB1, SF4 | ~40 mil → agregado |
+| SC2 | Ordens de produção | C2_FILIAL + C2_NUM + C2_ITEM + C2_SEQUEN | SB1 | ~3 mil → mesmo grão |
+| SD3 | Movimentos internos | D3_FILIAL + D3_NUMSEQ + D3_COD | SB1, SC2 (D3_OP); idx2: D3_COD + D3_EMISSAO | ~100 mil → agregado |
+| SB9 | Saldo mensal de estoque | B9_FILIAL + B9_COD + B9_LOCAL + B9_DATA | SB1 | ~2 mil → mesmo grão |
+| SB2 | Saldo e custo médio atual | B2_FILIAL + B2_COD + B2_LOCAL | SB1 | pequena |
+| KARDEX | Visão derivada de SD1 + SD2 + SD3 | filial + cód + local + data + seq + origem | SB1 | ~200 mil → mensal |
+| ZCU | Custo unitário e CPV (relatório de margem) | ZCU_FILIAL + ZCU_ANOMES + ZCU_COD | SB1 | ~1,5 mil → mesmo grão |
+| SF3 | Livro fiscal, cabeçalho | F3_FILIAL + F3_NFISCAL + F3_SERIE + F3_CLIEFOR + F3_LOJA + F3_CFO + F3_ALIQICM | SA1/SA2 | ~55 mil → agregado |
+| SFT | Livro fiscal, itens | FT_FILIAL + FT_TIPOMOV + FT_SERIE + FT_NFISCAL + FT_CLIEFOR + FT_LOJA + FT_ITEM + FT_PRODUTO | SF3, SB1 | ~190 mil → agregado |
+| ZAP | Apuração de impostos (ICMS por UF, para ST) | ZAP_FILIAL + ZAP_ANOMES + ZAP_TRIBUTO + ZAP_UF | ZTR, CC2 | ~1,5 mil → mesmo grão |
+
+## 3. Fatos financeiros e contábeis
+| Tabela | Descrição | PK | FK / secundárias | Linhas |
+|---|---|---|---|---|
+| SE1 | Títulos a receber | E1_FILIAL + E1_PREFIXO + E1_NUM + E1_PARCELA + E1_TIPO | SA1 | ~45 mil → aging mensal |
+| SE2 | Títulos a pagar | E2_FILIAL + E2_PREFIXO + E2_NUM + E2_PARCELA + E2_TIPO + E2_FORNECE + E2_LOJA | SA2 | ~30 mil → aging mensal |
+| SE5 | Movimento bancário (fonte do DFC direto) | E5_FILIAL + E5_DATA + E5_SEQ | SA6, SED; título → SE1/SE2 | ~90 mil → mensal por natureza |
+| CT2 | Lançamentos contábeis (+ item e classe de valor: CT2_ITEMD/ITEMC, CT2_CLVLDB/CLVLCR) | CT2_FILIAL + CT2_DATA + CT2_LOTE + CT2_SBLOTE + CT2_DOC + CT2_LINHA + CT2_TPSALD | CT1 (déb. e créd.), CTT, CTD, CTH; CT2_ORIGEM → documento | ~1 milhão |
+| CT3 | Saldo mensal conta × centro de custo | CT3_FILIAL + CT3_CONTA + CT3_CUSTO + CT3_DATA + CT3_MOEDA + CT3_TPSALD | CT1, CTT | ~50 mil → mesmo grão |
+| CTI | Saldo mensal conta × centro de custo × item × classe | CTI_FILIAL + CTI_CONTA + CTI_CUSTO + CTI_ITEM + CTI_CLVL + CTI_DATA + CTI_MOEDA + CTI_TPSALD | CT1, CTT, CTD, CTH | ~100 mil |
+| SN3 | Bem: saldos e taxa de depreciação | N3_FILIAL + N3_CBASE + N3_ITEM + N3_TIPO | SN1, CT1 | pequena |
+| SN4 | Movimento mensal do imobilizado | N4_FILIAL + N4_CBASE + N4_ITEM + N4_DATA + N4_OCORR | SN1 | ~3 mil → mesmo grão |
+| ZDV | Contratos de dívida (SAC ou PRICE) | ZDV_CONTRATO | ZIX (indexador) | pequena |
+| ZDP | Cronograma da dívida | ZDP_CONTRATO + ZDP_PARCELA | ZDV | ~200 |
+| ZAR | Contratos de arrendamento (IFRS 16) | ZAR_CONTRATO | SM0 | pequena |
+| ZAC | Cronograma do arrendamento | ZAR_CONTRATO + ZAC_PARCELA | ZAR | ~300 |
+| ZIC | Intercompany e eliminações | ZIC_ANOMES + ZIC_TIPO + ZIC_SEQ | SM0 (origem e destino), CT1 | ~500 |
+| ZCO | Ajustes de cut-off | ZCO_ANOMES + ZCO_SEQ | CT1, CTT, NF | ~300 |
+
+## 4. Fatos de FP&A
+| Tabela | Descrição | PK | FK / secundárias |
+|---|---|---|---|
+| ZIV | Séries macro | ZIV_INDICE + ZIV_DATA | ZIX |
+| ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, ZSG, ZRG, SB1 |
+| ZOR | Orçamento e forecast mensal (+ ZOR_ITEM e ZOR_CLVL só em receita e CPV) | ZOR_VERSAO + ZOR_ANOMES + ZOR_FILIAL + ZOR_CONTA + ZOR_CUSTO | ZVR, CT1, CTT, CTD, CTH |
+| ZPR | Premissas versionadas (com justificativa e **limites de materialidade**) | ZPR_VERSAO + ZPR_ID | ZVR |
+| ZAJ | Ajustes de gestores (saving, imprevisto, remanejamento, pedido de verba) | ZAJ_ID + ZAJ_ANOMES | ZGE, ZVR (origem e destino), CT1, CTT; status e alçada |
+| ZSV | Pipeline de savings (prometido x realizado) | ZSV_ID + ZSV_ANOMES | ZGE, ZAJ |
+| ZPA | Metas e plano de ação | ZPA_ID | ZGE |
+| ZCX | Projetos de CAPEX | ZCX_PROJ | SM0 |
+| ZCF | Fluxo do CAPEX (TIR, VPL, payback) | ZCX_PROJ + ZCF_ANOMES | ZCX |
+| ZJD | Justificativas de desvios (ver seção 5) | ZJD_ID | ver seção 5 |
+
+## 5. ZJD — Justificativas de desvios
+Grão: desvio (mês × conta × centro de custo × par de versões) × efeito. Um desvio pode ter várias linhas.
+
+| Campo | Papel |
+|---|---|
+| ZJD_ID | **PK** |
+| ZJD_ANOMES + ZJD_FILIAL + ZJD_CONTA + ZJD_CUSTO + ZJD_VERSAO_BASE + ZJD_VERSAO_COMP + ZJD_EFEITO | Chave natural única (índice 2) |
+| ZJD_FILIAL, ZJD_CONTA, ZJD_CUSTO | FK → SM0, CT1, CTT |
+| ZJD_VERSAO_BASE, ZJD_VERSAO_COMP | FK → ZVR |
+| ZJD_ITEM e ZJD_CLVL (só receita e CPV) | FK → CTD (proxy de produto) e CTH (canal) |
+| ZJD_GESTOR, ZJD_REVISOR | FK → ZGE |
+| ZJD_AJUSTE, ZJD_PLANOACAO | FK → ZAJ, ZPA |
+| ZJD_TABORIG + ZJD_CHAVEORIG | Referência ao documento de origem (drill-through) |
+| ZJD_VLRBASE, ZJD_VLRCOMP, ZJD_DESVIO, ZJD_VLRJUST | Valores (foto do desvio e parcela explicada) |
+| ZJD_EFEITO | Volume, preço/taxa, custo variável, custo fixo, timing, evento, mix, câmbio, reclassificação |
+| ZJD_NATUREZA | Recorrente ou pontual; permanente ou timing |
+| ZJD_TEXTO, ZJD_EVIDENCIA | Justificativa e evidência |
+| ZJD_STATUS | Rascunho, enviada, aceita, contestada, rejeitada |
+| ZJD_QUALIDADE | Boa (3 critérios: causa, valor igual ao desvio, evidência), vaga (1 ou 2) ou sem evidência (nenhum); calculada por fórmula, com ajuste manual da Controladoria |
+| ZJD_DTCRIA, ZJD_DTREV | Datas |
+
+Regras: justificativa obrigatória se |desvio| passar do limite de materialidade (% e R$, por grupo de contas, em ZPR);
+cobertura = % dos desvios materiais justificados; % explicado = soma de ZJD_VLRJUST ÷ desvio (meta 100%);
+aging das pendentes por gestor.
+
+## 5.1 Segmento e região
+- Hierarquias: Canal → Segmento → Cliente; Região → UF → Município → Cliente (exportação: país).
+- Fatos fiscais e comerciais (SF2, SD2, SF3, SFT) levam só a chave do cliente. Segmento, município e região vêm da ZHC, pela data da NF (histórico estável).
+- O razão contábil (CT2, CTI) **não** carrega segmento nem região: só produto (item) e canal (classe de valor).
+  Rentabilidade por segmento e região sai da fato comercial (SD2 + ZCU).
+- Segmentos iniciais (8): atacadista regional, distribuidor exclusivo, bar, restaurante, casa de eventos, taproom, e-commerce, importador.
+- Regiões iniciais (6): Grande SP; Interior e litoral de SP; Sudeste (exceto SP); Sul; Centro-Oeste/Nordeste/Norte; Exterior.
+
+## 6. Ligações principais
+- Receita e custo: SD2 → SB1/SA1/ZCN/SF4 → CT2 (CT2_ORIGEM) → CT1/CTT.
+- Caixa: SE1 e SE2 → SE5 (baixa) → SED (classe do DFC).
+- Orçamento: ZOR e ZDR → ZVR (versão); ZAJ muda a versão.
+- Drill-through no Power BI: CT3/CTI → CT2 → documento de origem (SD2, SD1, SD3); desvio → ZJD.
