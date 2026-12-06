@@ -25,5 +25,5 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-05: planejamento fechado; estrutura local criada; esquema das tabelas apresentado para aprovação.
 - 2026-12-05: `docs/modelo_dados.md` v0.1 gravado, com ZJD (justificativas de desvios) e limites de materialidade em ZPR. Pendentes: proxy de produto (CTD/CTH) e regra de ZJD_QUALIDADE. GitHub só após OK da pasta local.
 - 2026-12-05: modelo de dados v0.1 sem pendências (D23–D27: segmento/região, ZHC, proxy CTD/CTH, ZJD_QUALIDADE, nomes de campos). Aguardando OK final da pasta local para criar o GitHub.
-- 2026-12-05: modelo v0.1 aprovado; publicado no GitHub em 3 commits pela interface web.
+- 2026-12-05: repositório `dennisdmn/portfolio-dados-financas` criado e publicado em 3 commits pela interface web (git push deu 403 na sessão da instalação; nova conversa deve funcionar). Pendentes: `.gitignore`, tag `etapa-1-v0.1`, pastas vazias. Próximo: Etapa 2 (Excel v1) só com "pode iniciar".
 - 2026-12-06: revisão do `agents.md` (rotina de início, gatilho "pode iniciar", precedência, critério de pronto por etapa, exceções de constantes, dialeto SQL, níveis de Python, briefing e checklist do revisor, controle entre camadas); `memory.md` com premissas P01–P04; status da Etapa 1 corrigido.
