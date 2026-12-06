@@ -61,6 +61,9 @@ Sem SQLite. README em português, sem versão bilíngue.
   Exceções permitidas: 0, 1, -1, 12 (meses), 100 (percentual) e textos de status ("OK", "ERRO", "ALERTA").
 - Cores: azul/amarelo = entrada; preto = fórmula; verde = vínculo; verde-claro = realizado.
 - Cada linha tem coluna "Lógica". Cada indicador tem "Como ler".
+- Todo cabeçalho de tabela no Excel tem comentário (nota) descrevendo o campo ou a coluna, em todas as abas.
+- Dimensões construídas uma por vez: entregue, o Dennis visualiza e aprova, só então a próxima.
+- Arquivo aberto no Excel do Dennis: não sobrescreva; salve como nova revisão (_r2, _r3...).
 - Aba Checagens (OK/ERRO/ALERTA): só no Excel (D08).
 - Decisões na aba Decisoes: decisão, alternativa descartada, justificativa.
 - Versão ao fim de cada etapa (v1, v2...). Nunca sobrescreva a anterior.
