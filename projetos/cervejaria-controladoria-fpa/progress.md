@@ -19,7 +19,7 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - GitHub: `.gitignore` (o upload pela web recusa arquivo oculto; enviar via git).
 - GitHub: tag `etapa-1-v0.1` não aplicada.
 - GitHub: pastas vazias (inputs, outputs, excel, data, databricks, powerbi) entram com o primeiro arquivo.
-- `memory.md`: confirmar premissas P01–P03 e definir o caminho do clone local (P04).
+- `memory.md`: definir o caminho do clone local (P04). P01–P03 confirmadas em 2026-12-06.
 
 ## Log
 - 2026-12-05: planejamento fechado; estrutura local criada; esquema das tabelas apresentado para aprovação.
