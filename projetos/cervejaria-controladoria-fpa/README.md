@@ -11,7 +11,7 @@ contabilidade, custos, fiscal, orçamento, forecast, caixa, dívida e consolida�
 - Plano de contas hierárquico e multifuncional.
 - DRE Gerencial (custeio variável) e DRE Societária (custo médio, padrão CPC 51), com ponte entre elas.
 - BP por rollforward (sem plug) e DFC direto e indireto, com caixa mínimo.
-- Custo médio, Kardex, CPV e margem; cut-off; livros fiscais de entrada e saída.
+- Custo médio, Kardex, CPV e margem; livros fiscais de entrada e saída.
 - Reforma tributária (CBS, IBS e Imposto Seletivo) por ano.
 - IFRS 16; CAPEX com TIR, VPL e payback.
 - Dívida: contrato SAC (CAPEX) e contrato PRICE (capital de giro).
