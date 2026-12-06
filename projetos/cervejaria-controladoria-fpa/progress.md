@@ -1,12 +1,12 @@
 # Progresso
 
-Etapa atual: 1 concluída. Etapa 2 aguarda "pode iniciar" do Dennis.
+Etapa atual: 2 em andamento (dimensões uma a uma; CT1 em revisão).
 
 | Etapa | Entrega | Status |
 |---|---|---|
 | 0 | Planejamento e decisões (ver `memory.md`) | Concluída |
 | 1 | Modelo de dados: dimensões, fatos, PK e FK (`docs/modelo_dados.md`) | Concluída (v0.1 aprovada) |
-| 2 | Excel v1: cadastros, plano de contas, premissas | Aguardando "pode iniciar" |
+| 2 | Excel v1: cadastros, plano de contas, premissas | Em andamento |
 | 3 | Gerador Python: dimensões e fatos | Pendente |
 | 4 | Excel: orçamento, DRE, DFC, BP, dívida, CAPEX, IFRS 16 | Pendente |
 | 5 | Databricks: bronze, silver e gold | Pendente |
@@ -27,3 +27,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-05: modelo de dados v0.1 sem pendências (D23–D27: segmento/região, ZHC, proxy CTD/CTH, ZJD_QUALIDADE, nomes de campos). Aguardando OK final da pasta local para criar o GitHub.
 - 2026-12-05: repositório `dennisdmn/portfolio-dados-financas` criado e publicado em 3 commits pela interface web (git push deu 403 na sessão da instalação; nova conversa deve funcionar). Pendentes: `.gitignore`, tag `etapa-1-v0.1`, pastas vazias. Próximo: Etapa 2 (Excel v1) só com "pode iniciar".
 - 2026-12-06: revisão do `agents.md` (rotina de início, gatilho "pode iniciar", precedência, critério de pronto por etapa, exceções de constantes, dialeto SQL, níveis de Python, briefing e checklist do revisor, controle entre camadas); `memory.md` com premissas P01–P04; status da Etapa 1 corrigido.
+- 2026-12-06: "pode iniciar" da Etapa 2, começando pelas dimensões uma a uma. CT1 rascunho r1–r4 (243 contas, checagens OK; comentários nos cabeçalhos). D28 frete CIF/FOB, D29 prazo de venda (SE4), D30 comissão (SA3/SE3); modelo de dados v0.2.

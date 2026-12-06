@@ -1,4 +1,4 @@
-# Modelo de dados — v0.1 (em aprovação)
+# Modelo de dados — v0.2
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
@@ -17,6 +17,8 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 | CC2 | Municípios (UF, código IBGE) | CC2_EST + CC2_CODMUN | FK: CC2_REGIAO → ZRG |
 | SYA | Países (exportação) | YA_CODGI | FK: região = Exterior → ZRG |
 | SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
+| SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29 | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
+| SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30 | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
 | SB1 | Produtos (MP, MI, PA, embalagem) | B1_COD | idx2: B1_TIPO + B1_GRUPO |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
@@ -60,6 +62,7 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 |---|---|---|---|---|
 | SE1 | Títulos a receber | E1_FILIAL + E1_PREFIXO + E1_NUM + E1_PARCELA + E1_TIPO | SA1 | ~45 mil → aging mensal |
 | SE2 | Títulos a pagar | E2_FILIAL + E2_PREFIXO + E2_NUM + E2_PARCELA + E2_TIPO + E2_FORNECE + E2_LOJA | SA2 | ~30 mil → aging mensal |
+| SE3 | Comissões (base, %, emissão e baixa) — D30 | E3_FILIAL + E3_VEND + E3_PREFIXO + E3_NUM + E3_PARCELA + E3_SEQ | SA3, SE1 | ~45 mil → mensal por vendedor |
 | SE5 | Movimento bancário (fonte do DFC direto) | E5_FILIAL + E5_DATA + E5_SEQ | SA6, SED; título → SE1/SE2 | ~90 mil → mensal por natureza |
 | CT2 | Lançamentos contábeis (+ item e classe de valor: CT2_ITEMD/ITEMC, CT2_CLVLDB/CLVLCR) | CT2_FILIAL + CT2_DATA + CT2_LOTE + CT2_SBLOTE + CT2_DOC + CT2_LINHA + CT2_TPSALD | CT1 (déb. e créd.), CTT, CTD, CTH; CT2_ORIGEM → documento | ~1 milhão |
 | CT3 | Saldo mensal conta × centro de custo | CT3_FILIAL + CT3_CONTA + CT3_CUSTO + CT3_DATA + CT3_MOEDA + CT3_TPSALD | CT1, CTT | ~50 mil → mesmo grão |
