@@ -81,7 +81,7 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 |---|---|---|---|
 | ZIV | Séries macro | ZIV_INDICE + ZIV_DATA | ZIX |
 | ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, ZSG, ZRG, SB1 |
-| ZOR | Orçamento e forecast mensal (+ ZOR_ITEM e ZOR_CLVL só em receita e CPV) | ZOR_VERSAO + ZOR_ANOMES + ZOR_FILIAL + ZOR_CONTA + ZOR_CUSTO | ZVR, CT1, CTT, CTD, CTH |
+| ZOR | Orçamento e forecast mensal (+ ZOR_ITEM e ZOR_CLVL em receita, CPV e despesas variáveis de venda — D31) | ZOR_VERSAO + ZOR_ANOMES + ZOR_FILIAL + ZOR_CONTA + ZOR_CUSTO | ZVR, CT1, CTT, CTD, CTH |
 | ZPR | Premissas versionadas (com justificativa e **limites de materialidade**) | ZPR_VERSAO + ZPR_ID | ZVR |
 | ZAJ | Ajustes de gestores (saving, imprevisto, remanejamento, pedido de verba) | ZAJ_ID + ZAJ_ANOMES | ZGE, ZVR (origem e destino), CT1, CTT; status e alçada |
 | ZSV | Pipeline de savings (prometido x realizado) | ZSV_ID + ZSV_ANOMES | ZGE, ZAJ |
@@ -99,7 +99,7 @@ Grão: desvio (mês × conta × centro de custo × par de versões) × efeito. U
 | ZJD_ANOMES + ZJD_FILIAL + ZJD_CONTA + ZJD_CUSTO + ZJD_VERSAO_BASE + ZJD_VERSAO_COMP + ZJD_EFEITO | Chave natural única (índice 2) |
 | ZJD_FILIAL, ZJD_CONTA, ZJD_CUSTO | FK → SM0, CT1, CTT |
 | ZJD_VERSAO_BASE, ZJD_VERSAO_COMP | FK → ZVR |
-| ZJD_ITEM e ZJD_CLVL (só receita e CPV) | FK → CTD (proxy de produto) e CTH (canal) |
+| ZJD_ITEM e ZJD_CLVL (receita, CPV e despesas variáveis de venda — D31) | FK → CTD (proxy de produto) e CTH (canal) |
 | ZJD_GESTOR, ZJD_REVISOR | FK → ZGE |
 | ZJD_AJUSTE, ZJD_PLANOACAO | FK → ZAJ, ZPA |
 | ZJD_TABORIG + ZJD_CHAVEORIG | Referência ao documento de origem (drill-through) |
@@ -118,7 +118,7 @@ aging das pendentes por gestor.
 ## 5.1 Segmento e região
 - Hierarquias: Canal → Segmento → Cliente; Região → UF → Município → Cliente (exportação: país).
 - Fatos fiscais e comerciais (SF2, SD2, SF3, SFT) levam só a chave do cliente. Segmento, município e região vêm da ZHC, pela data da NF (histórico estável).
-- O razão contábil (CT2, CTI) **não** carrega segmento nem região: só produto (item) e canal (classe de valor).
+- O razão contábil (CT2, CTI) **não** carrega segmento nem região: só produto (item) e canal (classe de valor), em receita, CPV e despesas variáveis de venda (D25 + D31).
   Rentabilidade por segmento e região sai da fato comercial (SD2 + ZCU).
 - Segmentos iniciais (8): atacadista regional, distribuidor exclusivo, bar, restaurante, casa de eventos, taproom, e-commerce, importador.
 - Regiões iniciais (6): Grande SP; Interior e litoral de SP; Sudeste (exceto SP); Sul; Centro-Oeste/Nordeste/Norte; Exterior.
