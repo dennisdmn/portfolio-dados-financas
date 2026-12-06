@@ -38,7 +38,7 @@ Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
 | P01 | Semente aleatória | 42 (gerador Python e amostras do Excel) | Confirmada (2026-12-06) |
 | P02 | Séries macro reais | BCB/SGS: IPCA (433), IGP-M (189), SELIC meta (432), PTAX venda (1); data de corte registrada na aba Premissas | Confirmada (2026-12-06) |
 | P03 | Macro 2027–2029 | Mediana do Boletim Focus na data de corte; sem Focus para a série, premissa própria justificada na aba Decisoes | Confirmada (2026-12-06) |
-| P04 | Clone Git local | Fora do Google Drive; caminho a definir pelo Dennis | Pendente |
+| P04 | Clone Git local | `C:\dev\portfolio-dados-financas` (fora do Google Drive); commits e push só a partir daqui | Confirmada (2026-12-06) |
 
 ## Glossário
 MC = margem de contribuição · CoefVar = coeficiente de variação · PVM = preço/volume/mix ·

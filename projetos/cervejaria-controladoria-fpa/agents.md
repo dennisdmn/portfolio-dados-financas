@@ -87,7 +87,12 @@ Sem SQLite. README em português, sem versão bilíngue.
 ## GitHub
 Repositório público `portfolio-dados-financas`; este projeto em `projetos/cervejaria-controladoria-fpa/`.
 Commits por etapa (`etapa N vX: ...`), com tags. Arquivos grandes e versões intermediárias em Releases.
-Varredura de segredos antes de cada push. Clone local fora do Google Drive (caminho em `memory.md`, P04).
+Varredura de segredos antes de cada push.
+Pastas (P04):
+- Trabalho: `G:\Meu Drive\02_Financas_Corporativas_FPnA\Portfolio_Cervejaria\` (edição e versões).
+- Clone Git: `C:\dev\portfolio-dados-financas\` (fora do Drive). Commit e push só a partir do clone.
+- Fluxo: copie da pasta de trabalho para `projetos/cervejaria-controladoria-fpa/` no clone, revise o diff, faça a varredura e o commit.
+- Nunca rode git dentro do Google Drive.
 
 ## Subagentes
 Delegue com este modelo de briefing: escopo, entrada (arquivos e versões), saída (arquivo e formato),
