@@ -33,6 +33,7 @@
 | D29 | Prazo de venda | À vista e a prazo pela condição de pagamento (SE4, em A1_COND e F2_COND): taproom/e-commerce à vista (PIX ou cartão D+30, recebível da adquirente 110201003); bares 14–28 dias; distribuidores 28/42/56; exportação 60 dias ou antecipado | Só a prazo |
 | D30 | Comissão | Despesa no faturamento (competência); pagamento no recebimento (A3_ALBAIXA = 100%, Lei 4.886/65 art. 32); passivo 210601004; e-commerce sem comissão; vendedores em SA3, comissões em SE3 | Pagar no faturamento |
 | D31 | Item e classe nas despesas variáveis de venda | Amplia D25 e D21: frete CIF, comissão e taxas (4201) também levam item (produto) e classe (canal), em CT2, CTI, ZOR e ZJD | Ratear despesas variáveis por produto e canal |
+| D32 | Cut-off | Não aplicar cut-off: sem tabela ZCO nem ajustes de corte; receita e custo reconhecidos na data da NF | Ajustes de cut-off (ZCO) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.

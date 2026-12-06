@@ -74,7 +74,8 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 | ZAR | Contratos de arrendamento (IFRS 16) | ZAR_CONTRATO | SM0 | pequena |
 | ZAC | Cronograma do arrendamento | ZAR_CONTRATO + ZAC_PARCELA | ZAR | ~300 |
 | ZIC | Intercompany e eliminações | ZIC_ANOMES + ZIC_TIPO + ZIC_SEQ | SM0 (origem e destino), CT1 | ~500 |
-| ZCO | Ajustes de cut-off | ZCO_ANOMES + ZCO_SEQ | CT1, CTT, NF | ~300 |
+
+Removida na v0.2: ZCO (ajustes de cut-off), pela D32.
 
 ## 4. Fatos de FP&A
 | Tabela | Descrição | PK | FK / secundárias |

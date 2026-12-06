@@ -35,7 +35,7 @@ Decisões fechadas em `memory.md` (D01–D27). Não repita aqui: consulte pelo I
 1. Dimensões e fatos no estilo Protheus; plano de contas hierárquico e multifuncional (D12, D27).
 2. DRE Gerencial (custeio variável, margem de contribuição, EBITDA ajustado) e DRE Societária (custo médio por absorção, CPC 51), com ponte (D09).
 3. BP por rollforward, sem plug. DFC direto e indireto, com caixa mínimo (D10).
-4. Custo médio, Kardex, CPV e margem (como o relatório de margem do Protheus), cut-off.
+4. Custo médio, Kardex, CPV e margem (como o relatório de margem do Protheus). Sem cut-off (D32).
 5. Fiscal: livros de entrada e saída; reforma tributária por ano (CBS, IBS, IS).
 6. IFRS 16; CAPEX com TIR, VPL e payback.
 7. Dívida: SAC (CAPEX, CDI + spread) e PRICE (giro, prefixado, acionado pelo caixa mínimo) (D11).

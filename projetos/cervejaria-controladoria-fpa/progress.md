@@ -29,3 +29,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-06: revisão do `agents.md` (rotina de início, gatilho "pode iniciar", precedência, critério de pronto por etapa, exceções de constantes, dialeto SQL, níveis de Python, briefing e checklist do revisor, controle entre camadas); `memory.md` com premissas P01–P04; status da Etapa 1 corrigido.
 - 2026-12-06: "pode iniciar" da Etapa 2, começando pelas dimensões uma a uma. CT1 rascunho r1–r4 (243 contas, checagens OK; comentários nos cabeçalhos). D28 frete CIF/FOB, D29 prazo de venda (SE4), D30 comissão (SA3/SE3); modelo de dados v0.2.
 - 2026-12-06: D31 (frete, comissão e taxas com produto e canal); CT1 r5.
+- 2026-12-06: D32 — cut-off fora do escopo (ZCO removida do modelo). CT1 r6 (264 contas) com ajustes do Dennis na aba Decisoes.
