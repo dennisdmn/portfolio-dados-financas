@@ -30,3 +30,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-06: "pode iniciar" da Etapa 2, começando pelas dimensões uma a uma. CT1 rascunho r1–r4 (243 contas, checagens OK; comentários nos cabeçalhos). D28 frete CIF/FOB, D29 prazo de venda (SE4), D30 comissão (SA3/SE3); modelo de dados v0.2.
 - 2026-12-06: D31 (frete, comissão e taxas com produto e canal); CT1 r5.
 - 2026-12-06: D32 — cut-off fora do escopo (ZCO removida do modelo). CT1 r6 (264 contas) com ajustes do Dennis na aba Decisoes.
+- 2026-12-07: CT1 r10 (287 contas): grupos 4 Custos / 5 Despesas / 6 Financeiro e IR (D33); ACC, duplicatas descontadas, IR diferido no BP (D34); BP gerencial (CT1_ZBPGER) com Clientes líquido do desconto.

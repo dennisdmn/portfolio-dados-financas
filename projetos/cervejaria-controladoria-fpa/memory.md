@@ -29,11 +29,13 @@
 | D25 | Proxy de produto e canal na contabilidade | Item contábil (CTD) = produto + COMUM; classe de valor (CTH) = canal; em CT2, CTI, ZOR (receita e CPV) e ZJD | Conta por produto |
 | D26 | Qualidade da justificativa | ZJD_QUALIDADE (Boa, Vaga, Sem evidência) por 3 critérios, fórmula + ajuste manual | Só status |
 | D27 | Nomes de campos | Nomes do Protheus no bronze; nomes amigáveis no Power BI; chaves SK na silver | Nomes amigáveis em toda a cadeia |
-| D28 | Frete CIF e FOB | Venda CIF = despesa variável (420101001); venda FOB = sem lançamento; compra FOB = frete rateado no custo das MP (110301005); compra CIF = embutido no preço; tipo em F2_TPFRETE/F1_TPFRETE | Conta única de frete |
+| D28 | Frete CIF e FOB | Venda CIF = despesa variável (510101001); venda FOB = sem lançamento; compra FOB = frete rateado no custo das MP (110301005); compra CIF = embutido no preço; tipo em F2_TPFRETE/F1_TPFRETE | Conta única de frete |
 | D29 | Prazo de venda | À vista e a prazo pela condição de pagamento (SE4, em A1_COND e F2_COND): taproom/e-commerce à vista (PIX ou cartão D+30, recebível da adquirente 110201003); bares 14–28 dias; distribuidores 28/42/56; exportação 60 dias ou antecipado | Só a prazo |
 | D30 | Comissão | Despesa no faturamento (competência); pagamento no recebimento (A3_ALBAIXA = 100%, Lei 4.886/65 art. 32); passivo 210601004; e-commerce sem comissão; vendedores em SA3, comissões em SE3 | Pagar no faturamento |
-| D31 | Item e classe nas despesas variáveis de venda | Amplia D25 e D21: frete CIF, comissão e taxas (4201) também levam item (produto) e classe (canal), em CT2, CTI, ZOR e ZJD | Ratear despesas variáveis por produto e canal |
+| D31 | Item e classe nas despesas variáveis de venda | Amplia D25 e D21: frete CIF, comissão e taxas (5101) também levam item (produto) e classe (canal), em CT2, CTI, ZOR e ZJD | Ratear despesas variáveis por produto e canal |
 | D32 | Cut-off | Não aplicar cut-off: sem tabela ZCO nem ajustes de corte; receita e custo reconhecidos na data da NF | Ajustes de cut-off (ZCO) |
+| D33 | Grupos do plano de contas | 1 Ativo, 2 Passivo e PL, 3 Receitas, 4 Custos (CPV), 5 Despesas operacionais, 6 Resultado financeiro e IR; máscara 1-2-4-6-9 | 4 Custos e despesas juntos |
+| D34 | Contas adicionais de dívida e tributos | ACC (210203, juros em 620101005) como 3ª linha de dívida, além de SAC e PRICE (D11), e desconto de duplicatas (210202); IRPJ/CSLL diferidos no BP (120102 ativo, 220401 passivo) | Só SAC e PRICE; IR diferido só no resultado |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
