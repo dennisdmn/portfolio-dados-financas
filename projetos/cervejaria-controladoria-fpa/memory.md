@@ -34,7 +34,7 @@
 | D30 | Comissão | Despesa no faturamento (competência); pagamento no recebimento (A3_ALBAIXA = 100%, Lei 4.886/65 art. 32); passivo 210601004; e-commerce sem comissão; vendedores em SA3, comissões em SE3 | Pagar no faturamento |
 | D31 | Item e classe nas despesas variáveis de venda | Amplia D25 e D21: frete CIF, comissão e taxas (5101) também levam item (produto) e classe (canal), em CT2, CTI, ZOR e ZJD | Ratear despesas variáveis por produto e canal |
 | D32 | Cut-off | Não aplicar cut-off: sem tabela ZCO nem ajustes de corte; receita e custo reconhecidos na data da NF | Ajustes de cut-off (ZCO) |
-| D33 | Grupos do plano de contas | 1 Ativo, 2 Passivo e PL, 3 Receitas, 4 Custos (CPV), 5 Despesas operacionais, 6 Resultado financeiro e IR; máscara 1-2-4-6-9 | 4 Custos e despesas juntos |
+| D33 | Grupos do plano de contas | 1 Ativo, 2 Passivo e PL, 3 Receitas, 4 Custos (CPV), 5 Despesas operacionais, 6 Resultado financeiro e IR; máscara MV_MASCARA = 11223 (1-2-4-6-9, analíticas com 9 dígitos; padrão de fábrica 11123 descartado) | 4 Custos e despesas juntos |
 | D34 | Contas adicionais de dívida e tributos | ACC (210203, juros em 620101005) como 3ª linha de dívida, além de SAC e PRICE (D11), e desconto de duplicatas (210202); IRPJ/CSLL diferidos no BP (120102 ativo, 220401 passivo) | Só SAC e PRICE; IR diferido só no resultado |
 
 ## Premissas fixas (Pxx)
