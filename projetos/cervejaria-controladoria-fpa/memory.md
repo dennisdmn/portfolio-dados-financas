@@ -36,6 +36,11 @@
 | D32 | Cut-off | Não aplicar cut-off: sem tabela ZCO nem ajustes de corte; receita e custo reconhecidos na data da NF | Ajustes de cut-off (ZCO) |
 | D33 | Grupos do plano de contas | 1 Ativo, 2 Passivo e PL, 3 Receitas, 4 Custos (CPV), 5 Despesas operacionais, 6 Resultado financeiro e IR; máscara MV_MASCARA = 11223 (1-2-4-6-9, analíticas com 9 dígitos; padrão de fábrica 11123 descartado) | 4 Custos e despesas juntos |
 | D34 | Contas adicionais de dívida e tributos | ACC (210203, juros em 620101005) como 3ª linha de dívida, além de SAC e PRICE (D11), e desconto de duplicatas (210202); IRPJ/CSLL diferidos no BP (120102 ativo, 220401 passivo) | Só SAC e PRICE; IR diferido só no resultado |
+| D35 | Empresas e filiais (SM0) | Duas empresas no Protheus: 01 Cervejaria (01-01 Matriz Campinas/SP, administrativo + produção; 01-02 Filial Ribeirão Preto/SP, produção) e 02 Subsidiária comercial (02-01 São Paulo/SP); todas em SP | Subsidiária como filial 03 da empresa 01; filial em MG |
+| D36 | Chave do estabelecimento | EMPFIL = M0_CODIGO + M0_CODFIL (0101, 0102, 0201): no bronze a carga acrescenta a empresa (sufixo da tabela) a *_FILIAL; silver e Power BI usam EMPFIL nas FKs para SM0 | Usar só *_FILIAL (01 existe nas duas empresas) |
+| D37 | Regime tributário | Empresa 01 no Lucro Real; subsidiária 02 no Lucro Presumido (PIS/COFINS cumulativo até 2026, sem crédito na compra intercompany, sem IR diferido); limite de receita do Presumido testado quando houver faturamento | Lucro Real nas duas |
+| D38 | Consolidação | Subsidiária 100% consolidada integralmente; investimento por equivalência na controladora (CPC 18), eliminado na ZIC | Não consolidar; participação < 100% |
+| D39 | Dados cadastrais da SM0 | Nome fictício "Lupulária"; CNPJ e IE fictícios com DV válido (raízes geradas com semente 42); região sai do município (CC2 → ZRG); capacidade e custos fixos por fábrica em ZPR/CTT, não na SM0 | Números sem DV; região e capacidade na SM0 |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.

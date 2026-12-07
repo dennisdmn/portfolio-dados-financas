@@ -62,6 +62,7 @@ Sem SQLite. README em português, sem versão bilíngue.
 - Cores: azul/amarelo = entrada; preto = fórmula; verde = vínculo; verde-claro = realizado.
 - Cada linha tem coluna "Lógica". Cada indicador tem "Como ler".
 - Todo cabeçalho de tabela no Excel tem comentário (nota) descrevendo o campo ou a coluna, em todas as abas.
+- Entregas ao Dennis somente em Excel e Pacote Office (.xlsx, .docx, .pptx); scripts ficam no repositório, sem anexar.
 - Dimensões construídas uma por vez: entregue, o Dennis visualiza e aprova, só então a próxima.
 - Arquivo aberto no Excel do Dennis: não sobrescreva; salve como nova revisão (_r2, _r3...).
 - Aba Checagens (OK/ERRO/ALERTA): só no Excel (D08).

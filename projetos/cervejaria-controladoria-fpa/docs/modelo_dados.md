@@ -9,7 +9,7 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
 |---|---|---|---|
-| SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) | M0_CODIGO + M0_CODFIL | idx2: M0_CGC |
+| SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) — v1 aprovada (D35–D39) | M0_CODIGO + M0_CODFIL (EMPFIL na silver, D36) | idx2: M0_CGC; M0_ZCONTR → SM0; M0_CODMUN → CC2 |
 | SA1 | Clientes (com segmento e município) | A1_COD + A1_LOJA | FK: A1_ZCANAL → ZCN; A1_ZSEG → ZSG; A1_EST + A1_COD_MUN → CC2; país → SYA |
 | ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, ZSG, CC2; ZHC_FIM (vazio = vigente) |
 | ZSG | Segmentos de cliente (8), subordinados ao canal | ZSG_CODIGO | FK: ZSG_CANAL → ZCN |

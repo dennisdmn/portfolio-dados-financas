@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma; CT1 v1 aprovado; próxima: SM0).
+Etapa atual: 2 em andamento (dimensões uma a uma; CT1 v1 e SM0 v1 aprovados; próxima: a definir).
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -32,3 +32,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-06: D32 — cut-off fora do escopo (ZCO removida do modelo). CT1 r6 (264 contas) com ajustes do Dennis na aba Decisoes.
 - 2026-12-07: CT1 r10 (287 contas): grupos 4 Custos / 5 Despesas / 6 Financeiro e IR (D33); ACC, duplicatas descontadas, IR diferido no BP (D34); BP gerencial (CT1_ZBPGER) com Clientes líquido do desconto.
 - 2026-12-07: CT1 v1 aprovado (287 contas, 167 analíticas, máscara 11223). Arquivo CT1_plano_contas_v1.xlsx na pasta excel/ e em Releases; gerador em excel/scripts/. Próxima dimensão: SM0.
+- 2026-12-07: SM0 v1 aprovada (3 estabelecimentos; D35–D39). Arquivo SM0_empresas_filiais_v1.xlsx na pasta excel/ do Drive e em Releases; gerador em excel/scripts/. Entregas ao Dennis somente em Excel e Pacote Office.
