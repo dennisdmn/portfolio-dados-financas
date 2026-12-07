@@ -91,6 +91,7 @@ Sem SQLite. README em português, sem versão bilíngue.
 ## GitHub
 Repositório público `portfolio-dados-financas`; este projeto em `projetos/cervejaria-controladoria-fpa/`.
 Commits por etapa (`etapa N vX: ...`), com tags. Arquivos grandes e versões intermediárias em Releases.
+Releases: o Dennis publica no PC (a nuvem recebe 403), dentro de `C:\dev\portfolio-dados-financas`, com `gh release create <tag> <arquivo> --target <SHA completo> --title ... --notes ...` (SHA curto dá 422; sem `--notes` o gh fica interativo). Tag no formato `etapa-N-<tabela>-vX` (ex.: `etapa-2-ctt-v1`).
 Varredura de segredos antes de cada push.
 Pastas (P04):
 - Trabalho: `G:\Meu Drive\02_Financas_Corporativas_FPnA\Portfolio_Cervejaria\` (edição e versões).
