@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma; CT1 v1 e SM0 v1 aprovados; próxima: a definir).
+Etapa atual: 2 em andamento (dimensões uma a uma; CT1 v1.1, SM0 v1 e CTT v1 aprovados; próxima: a definir).
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -33,3 +33,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-07: CT1 r10 (287 contas): grupos 4 Custos / 5 Despesas / 6 Financeiro e IR (D33); ACC, duplicatas descontadas, IR diferido no BP (D34); BP gerencial (CT1_ZBPGER) com Clientes líquido do desconto.
 - 2026-12-07: CT1 v1 aprovado (287 contas, 167 analíticas, máscara 11223). Arquivo CT1_plano_contas_v1.xlsx na pasta excel/ e em Releases; gerador em excel/scripts/. Próxima dimensão: SM0.
 - 2026-12-07: SM0 v1 aprovada (3 estabelecimentos; D35–D39). Arquivo SM0_empresas_filiais_v1.xlsx na pasta excel/ do Drive e em Releases; gerador em excel/scripts/. Entregas ao Dennis somente em Excel e Pacote Office.
+- 2026-12-07: CT1 v1.1 (D40: CMV na revenda da subsidiária) e CTT v1 aprovados (48 centros, 28 analíticos; D41–D44). Arquivos CT1_plano_contas_v1.1.xlsx e CTT_centros_custo_v1.xlsx na pasta excel/ do Drive e em Releases; gerador gera_ctt.py em excel/scripts/.

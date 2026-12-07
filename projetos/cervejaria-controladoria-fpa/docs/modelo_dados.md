@@ -24,7 +24,7 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
 | SX5 | Tabelas genéricas: CFOP, CST, natureza | X5_TABELA + X5_CHAVE | — |
 | CT1 | Plano de contas multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
-| CTT | Centros de custo e de lucro | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE; filial → SM0 |
+| CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE; CTT_ZEMPFI → SM0 (EMPFIL) |
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
 | CTH | Classe de valor = canal na contabilidade (mesmo código de ZCN) | CTH_CLVL | FK: → ZCN |
 | CTS | Layout de BP, DRE e DFC (visões) | CTS_CODPLA + CTS_ORDEM | faixa de contas → CT1 |

@@ -35,7 +35,7 @@ def cab(ws, row, nomes, larg=None):
 # ---------------- LEIAME ----------------
 ws = wb.active; ws.title = "LEIAME"
 txt = [
-    ("CT1 — Plano de contas multifuncional | Cervejaria fictícia | Etapa 2 — versão v1 (aprovada pelo Dennis em 07/12/2026)", TIT),
+    ("CT1 — Plano de contas multifuncional | Cervejaria fictícia | Etapa 2 — versão v1.1 (07/12/2026: CMV na revenda da subsidiária; v1 aprovada em 07/12/2026)", TIT),
     ("Dados 100% fictícios. Nomes de tabela e campos no padrão TOTVS Protheus; campos CT1_Z* são customizados.", PRETO),
     ("", PRETO),
     ("Abas", NEG),
@@ -103,7 +103,7 @@ ordem_ext = {
     "ZTIPO": ["Ativo", "Passivo", "PL", "Resultado"],
     "ZCOMP": ["Variável", "Fixo", "Não se aplica"],
     "ZIFRS16": ["S", "N"],
-    "ZDRES": ["Receita líquida", "Custo dos produtos vendidos", "Despesas com vendas", "Despesas gerais e administrativas",
+    "ZDRES": ["Receita líquida", "Custo dos produtos vendidos", "Custo das mercadorias vendidas", "Despesas com vendas", "Despesas gerais e administrativas",
               "Outras receitas (despesas) operacionais", "Resultado de equivalência patrimonial", "Receitas financeiras", "Despesas financeiras",
               "IR e CSLL correntes", "IR e CSLL diferidos"],
     "ZEBITDA": ["Operacional", "D&A", "Ajuste não recorrente", "Equivalência patrimonial", "Financeiro", "IR e CSLL"],
@@ -266,15 +266,15 @@ wdc = wb.create_sheet("Decisoes")
 cab(wdc, 1, ["#", "Decisão", "Alternativa descartada", "Justificativa", "Status", "Comentário do Dennis"], [4, 50, 40, 70, 22, 50])
 dec = [
     ("Máscara MV_MASCARA = 11223 (5 níveis: 1-1-2-2-3 dígitos; analíticas com 9 dígitos), código só com dígitos", "Padrão de fábrica do Protheus 11123 (8 dígitos)", "Formato usual em implantações (1.1.01.01.001), com folga de até 99 contas no 3º nível. A máscara do Protheus só afeta a exibição em relatórios e consultas (TDN TOTVS).", "Aprovada (Dennis)", "Manter 9 dígitos"),
-    ("Grupos: 1 Ativo, 2 Passivo e PL, 3 Receitas, 4 Custos (CPV), 5 Despesas operacionais, 6 Resultado financeiro e IR", "4 Custos e despesas juntos; grupo único de resultado", "Separa custo de produto (absorvido no estoque, CPC 16) de despesa do período; o EBITDA usa 3 a 5 e o que fica abaixo é 6. Padrão comum no Protheus.", "Aprovada (Dennis)", "Separar 4 Custo e 5 Despesa"),
+    ("Grupos: 1 Ativo, 2 Passivo e PL, 3 Receitas, 4 Custos (CPV e CMV), 5 Despesas operacionais, 6 Resultado financeiro e IR", "4 Custos e despesas juntos; grupo único de resultado", "Separa custo de produto (absorvido no estoque, CPC 16) de despesa do período; o EBITDA usa 3 a 5 e o que fica abaixo é 6. Padrão comum no Protheus.", "Aprovada (Dennis)", "Separar 4 Custo e 5 Despesa"),
     ("Produto e canal fora do código da conta: item contábil (CTD) e classe de valor (CTH)", "Conta por produto ou canal", "Decisão D25; evita explosão do plano.", "Aprovada (D25)", ""),
-    ("CPV aberto em variável, fixo, depreciação, perdas e mercadorias para revenda", "CPV em conta única", "Permite DRE gerencial (custeio variável) e societária (absorção) e a ponte entre elas, D09.", "Aprovada (Dennis)", ""),
+    ("CPV aberto em variável, fixo, depreciação e perdas; CMV (4105) só para mercadorias revendidas pela subsidiária", "CPV em conta única", "Permite DRE gerencial (custeio variável) e societária (absorção) e a ponte entre elas, D09.", "Aprovada (Dennis)", ""),
     ("Depreciação por função (fábrica, comercial, administrativa) e, dentro de cada função, por tipo de bem; depreciação acumulada também por tipo", "Depreciação em conta única ou só por função", "Societária pede por função; gerencial junta tudo em D&A; o tipo de bem liga a conta ao cadastro do imobilizado (SN1/SN3).", "Aprovada (Dennis) com ajuste", "Por tipo em contas contábeis: veículo, equipamentos fabris, móveis etc."),
     ("DFC indireto pelo CT1_ZDFC; DFC direto pela natureza financeira (SED/SE5)", "DFC direto pelo plano de contas", "Caixa direto nasce no financeiro; juros em financiamento (D10).", "Aprovada (Dennis)", ""),
     ("EBITDA ajustado exclui contas marcadas como 'Ajuste não recorrente' e a equivalência patrimonial", "EBITDA sem ajustes", "Venda de imobilizado, contingências e equivalência não refletem a operação.", "Aprovada (Dennis)", ""),
     ("IFRS 16 em contas contábeis próprias (direito de uso e amortização por tipo, passivo nominal e encargos a apropriar em CP e LP, amortização e juros) + marcador CT1_ZIFRS16", "Só marcador", "Contas próprias deixam o efeito do IFRS 16 visível no balancete; o marcador gera a visão pré-IFRS 16.", "Aprovada (Dennis) com ajuste", "Contas contábeis próprias"),
     ("Uma conta por tributo: consumo atual (ICMS, IPI, PIS, COFINS), reforma (CBS, IBS, IS), lucro (IRPJ e CSLL separados, inclusive diferidos) e retenções (IRRF, PIS, COFINS, CSLL, INSS)", "Contas agrupando tributos", "Transição 2026–2033 exige os dois regimes lado a lado; apuração e conciliação são por tributo.", "Aprovada (Dennis) com ajuste", "Pode separar as contas por tributo."),
-    ("Plano compartilhado entre filiais (CT1_FILIAL vazio), com contas distintas de intercompany: receber, pagar, venda, CPV de revenda, estoque de revenda, investimento e equivalência", "Plano por filial", "Consolidação simples; as contas intercompany são as que a ZIC elimina.", "Aprovada (Dennis) com ajuste", "Sim, com contas distintas de intercompany"),
+    ("Plano compartilhado entre filiais (CT1_FILIAL vazio), com contas distintas de intercompany: receber, pagar, venda, CMV de revenda, estoque de revenda, investimento e equivalência", "Plano por filial", "Consolidação simples; as contas intercompany são as que a ZIC elimina.", "Aprovada (Dennis) com ajuste", "Sim, com contas distintas de intercompany"),
     ("CT1_CTAORC = 'ORC' + conta de 1º grau (ex.: ORC5101)", "Conta orçamentária = conta contábil", "Orçamento em grão mais agregado; pacotes ficam na ZOC.", "Aprovada (Dennis)", ""),
     ("Frete CIF e FOB tratados nas vendas e nas compras; tipo de frete gravado na NF (F2_TPFRETE e F1_TPFRETE: C = CIF, F = FOB)", "Conta única de frete", "Venda CIF = despesa variável de venda (510101001); venda FOB = sem despesa. Compra FOB = frete no custo das MP (110301005, CT-e rateado); compra CIF = frete embutido no preço.", "Aprovada (D28)", ""),
     ("Vendas à vista e a prazo pela condição de pagamento (SE4); cartão vira recebível da adquirente (110201003)", "Só vendas a prazo", "Taproom e e-commerce à vista (PIX/cartão D+30); bares 14–28 dias; distribuidores 28/42/56; exportação 60 dias ou antecipado.", "Aprovada (D29)", ""),
@@ -283,6 +283,7 @@ dec = [
     ("Tributos diferidos em contas de balanço próprias: ativo 120102 (não circulante) e passivo 220401", "Só a despesa de IR diferido", "CPC 32: diferenças temporárias geram ativo ou passivo fiscal diferido.", "Aprovada (Dennis)", "Pode incluir"),
     ("ACC (adiantamento de contrato de câmbio) como linha própria de empréstimo (210203), com juros em 620101005", "Exportação sem financiamento", "Instrumento usual de exportador; liquidado com as divisas do embarque.", "Aprovada (Dennis)", "Sim"),
     ("Despesas variáveis de venda (5101: frete CIF, comissão, taxas) levam item (produto) e classe (canal)", "Manter a D25 só com receita e CPV e ratear", "Margem de contribuição por produto e canal sem rateio. Abaixo da MC haverá rateio (fixos de produção e comerciais), definido na rentabilidade em cascata.", "Aprovada (D31)", ""),
+    ("v1.1: custo da subsidiária comercial (0201) é CMV, não CPV: 41 vira 'Custo dos produtos e mercadorias vendidos (CPV e CMV)', 4105 vira 'CMV - mercadorias para revenda' e a linha da DRE societária é 'Custo das mercadorias vendidas'", "Manter 'CPV de revenda'", "A subsidiária não fabrica: compra da Matriz e da Filial (partes relacionadas) e revende. CPV fica para 0101 e 0102. Na consolidação o CMV intercompany é eliminado (ZIC).", "Aprovada (Dennis, 07/12/2026)", ""),
 ]
 for r, row in enumerate(dec, 2):
     wdc.cell(row=r, column=1, value=r - 1).font = PRETO

@@ -33,7 +33,7 @@ CONTAS = """
 110302001|Mosto e chope a granel|1|EST
 110303|PRODUTOS ACABADOS (PA)|1
 110303001|Cerveja em garrafa 600 ml|1|EST
-110303002|Mercadorias para revenda (subsidiária comercial, compradas da Matriz)|1|EST
+110303002|Mercadorias para revenda (subsidiária comercial, compradas da Matriz e da Filial)|1|EST
 110304|PERDAS ESTIMADAS EM ESTOQUES|2
 110304001|(-) Provisão para perdas em estoques|2|EST_RED
 1104|TRIBUTOS A RECUPERAR|1
@@ -200,7 +200,7 @@ CONTAS = """
 320201001|Devoluções de vendas|1|DED
 320201002|Descontos comerciais e bonificações|1|DED
 4|CUSTOS|1
-41|CUSTO DOS PRODUTOS VENDIDOS (CPV)|1
+41|CUSTO DOS PRODUTOS E MERCADORIAS VENDIDOS (CPV E CMV)|1
 4101|CPV - MATERIAIS (VARIÁVEL)|1
 410101|MATÉRIAS-PRIMAS CONSUMIDAS|1
 410101001|Malte consumido|1|CPV_V
@@ -221,9 +221,9 @@ CONTAS = """
 410303|DEPRECIAÇÃO DA FÁBRICA|1
 410303001|Depreciação - edificações industriais|1|CPV_DA
 410303002|Depreciação - máquinas e equipamentos fabris|1|CPV_DA
-4105|CPV - MERCADORIAS PARA REVENDA|1
-410501|MERCADORIAS REVENDIDAS|1
-410501001|Custo das mercadorias revendidas (compradas da Matriz)|1|CPV_IC
+4105|CMV - MERCADORIAS PARA REVENDA|1
+410501|CUSTO DAS MERCADORIAS VENDIDAS (CMV)|1
+410501001|CMV - mercadorias revendidas (compradas da Matriz e da Filial)|1|CPV_IC
 4104|CPV - PERDAS E AJUSTES DE ESTOQUE|1
 410401|PERDAS E AJUSTES DE ESTOQUE|1
 410401001|Perdas de produção e quebras|1|CPV_V
@@ -353,7 +353,7 @@ PERFIS = {
     "DA_DA": _R("09 Depreciação e amortização", "Fixo", "Despesas gerais e administrativas", "D&A"),
     "DA_DU": _R("09 Depreciação e amortização", "Fixo", "Despesas gerais e administrativas", "D&A", ifrs="S"),
     "REC_IC": _R("01 Receita bruta", "Variável", "Receita líquida", "Operacional", acit="1"),
-    "CPV_IC": _R("03 Custo variável dos produtos", "Variável", "Custo dos produtos vendidos", "Operacional", acit="1"),
+    "CPV_IC": _R("03 Custo variável dos produtos", "Variável", "Custo das mercadorias vendidas", "Operacional", acit="1"),
     "EQUIV": _R("08 Outras receitas e despesas operacionais", "Não se aplica", "Resultado de equivalência patrimonial", "Equivalência patrimonial"),
     "OUTR_OP": _R("08 Outras receitas e despesas operacionais", "Fixo", "Outras receitas (despesas) operacionais", "Operacional"),
     "OUTR_NR": _R("08 Outras receitas e despesas operacionais", "Fixo", "Outras receitas (despesas) operacionais", "Ajuste não recorrente"),
@@ -417,8 +417,8 @@ LOGICA = {
     "DA_F": "Estrutura administrativa fixa.",
     "DA_DA": "Depreciação e amortização dos ativos administrativos.",
     "DA_DU": "Amortização do direito de uso; fora do EBITDA (IFRS 16).",
-    "REC_IC": "Venda da Matriz/Filial para a subsidiária comercial; eliminada com o CPV intercompany na consolidação (ZIC).",
-    "CPV_IC": "Custo, na subsidiária, da cerveja comprada da Matriz e revendida; o lucro não realizado no estoque é eliminado (ZIC).",
+    "REC_IC": "Venda da Matriz/Filial para a subsidiária comercial; eliminada com o CMV da subsidiária na consolidação (ZIC).",
+    "CPV_IC": "CMV da subsidiária (comercial, não fabrica): custo da cerveja comprada da Matriz e da Filial e revendida. Na consolidação, eliminado contra a venda intercompany e o lucro não realizado no estoque (ZIC); fica só o CPV de produção.",
     "EQUIV": "Resultado da subsidiária na controladora (CPC 18); eliminado na consolidação; fora do EBITDA.",
     "OUTR_OP": "Perdas com clientes; recorrente, fica no EBITDA.",
     "OUTR_NR": "Não recorrente; excluída do EBITDA ajustado.",
