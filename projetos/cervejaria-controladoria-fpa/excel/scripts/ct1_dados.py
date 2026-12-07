@@ -29,10 +29,11 @@ CONTAS = """
 110301003|Levedura|1|EST
 110301004|Embalagens (garrafas, rótulos, tampas, caixas)|1|EST
 110301005|Fretes sobre compras FOB (CT-e rateado no custo das MP)|1|EST_FRETE
+110301006|Água, adjuntos e aditivos|1|EST
 110302|PRODUTOS EM ELABORAÇÃO (MI)|1
 110302001|Mosto e chope a granel|1|EST
 110303|PRODUTOS ACABADOS (PA)|1
-110303001|Cerveja em garrafa 600 ml|1|EST
+110303001|Cervejas e chope (produtos acabados)|1|EST
 110303002|Mercadorias para revenda (subsidiária comercial, compradas da Matriz e da Filial)|1|EST
 110304|PERDAS ESTIMADAS EM ESTOQUES|2
 110304001|(-) Provisão para perdas em estoques|2|EST_RED

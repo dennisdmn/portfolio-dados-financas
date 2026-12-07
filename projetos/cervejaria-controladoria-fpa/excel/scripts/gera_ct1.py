@@ -35,7 +35,7 @@ def cab(ws, row, nomes, larg=None):
 # ---------------- LEIAME ----------------
 ws = wb.active; ws.title = "LEIAME"
 txt = [
-    ("CT1 — Plano de contas multifuncional | Cervejaria fictícia | Etapa 2 — versão v1.1 (07/12/2026: CMV na revenda da subsidiária; v1 aprovada em 07/12/2026)", TIT),
+    ("CT1 — Plano de contas multifuncional | Cervejaria fictícia | Etapa 2 — versão v1.2 (07/12/2026: estoques alinhados à SB1 v1; v1.1 CMV na revenda; v1 aprovada em 07/12/2026)", TIT),
     ("Dados 100% fictícios. Nomes de tabela e campos no padrão TOTVS Protheus; campos CT1_Z* são customizados.", PRETO),
     ("", PRETO),
     ("Abas", NEG),
@@ -132,6 +132,8 @@ wc.freeze_panes = "D2"
 linhas = carregar()
 n = len(linhas); last = n + 1
 R = lambda col: f"${col}$2:${col}${last}"
+NANAL = sum(1 for d in linhas if len(d['conta']) == 9)
+NOVAS_V12 = {"110301006": f"{NANAL:05d}"}  # v1.2: último reduzido
 res = 0
 for i, d in enumerate(linhas, 2):
     conta = d["conta"]; anal = len(conta) == 9
@@ -139,9 +141,10 @@ for i, d in enumerate(linhas, 2):
     p = PERFIS[d["perfil"]] if anal else None
     if anal:
         res += 1
+        if conta in NOVAS_V12: res -= 1  # reduzido da conta nova vai para o fim (não renumera as existentes)
     v = {
         "A": "", "B": conta, "C": d["desc"], "E": d["normal"], "F": sup,
-        "G": f"{res:05d}" if anal else "", "H": "2", "J": (p["ACCUST"] if anal else ""),
+        "G": (NOVAS_V12[conta] if conta in NOVAS_V12 else f"{res:05d}") if anal else "", "H": "2", "J": (p["ACCUST"] if anal else ""),
         "K": (p["ACIT"] if anal else ""), "L": (p["ACIT"] if anal else ""),
         "M": (f"ORC{conta[:4]}" if anal and p["ZTIPO"] == "Resultado" else ""),
     }
@@ -284,6 +287,7 @@ dec = [
     ("ACC (adiantamento de contrato de câmbio) como linha própria de empréstimo (210203), com juros em 620101005", "Exportação sem financiamento", "Instrumento usual de exportador; liquidado com as divisas do embarque.", "Aprovada (Dennis)", "Sim"),
     ("Despesas variáveis de venda (5101: frete CIF, comissão, taxas) levam item (produto) e classe (canal)", "Manter a D25 só com receita e CPV e ratear", "Margem de contribuição por produto e canal sem rateio. Abaixo da MC haverá rateio (fixos de produção e comerciais), definido na rentabilidade em cascata.", "Aprovada (D31)", ""),
     ("v1.1: custo da subsidiária comercial (0201) é CMV, não CPV: 41 vira 'Custo dos produtos e mercadorias vendidos (CPV e CMV)', 4105 vira 'CMV - mercadorias para revenda' e a linha da DRE societária é 'Custo das mercadorias vendidas'", "Manter 'CPV de revenda'", "A subsidiária não fabrica: compra da Matriz e da Filial (partes relacionadas) e revende. CPV fica para 0101 e 0102. Na consolidação o CMV intercompany é eliminado (ZIC).", "Aprovada (Dennis, 07/12/2026)", ""),
+    ("v1.2: estoques alinhados à SB1 v1 — nova analítica 110301006 'Água, adjuntos e aditivos' (reduzido no fim da sequência, sem renumerar as demais) e 110303001 renomeada para 'Cervejas e chope (produtos acabados)'", "Lançar água, gritz e aditivos em 'Malte'; manter 'Cerveja em garrafa 600 ml'", "O catálogo da SB1 não tem garrafa 600 ml e precisava de conta para insumos que não são malte, lúpulo ou levedura.", "Aprovada (Dennis), D53", ""),
 ]
 for r, row in enumerate(dec, 2):
     wdc.cell(row=r, column=1, value=r - 1).font = PRETO
@@ -297,4 +301,4 @@ from comentarios import aplicar
 aplicar(wb, {r[0]: r[4] for r in dic})
 wb.move_sheet("CT1", offset=-3)
 wb.save(OUT)
-print("ok", n, "contas,", res, "analíticas")
+print("ok", n, "contas,", NANAL, "analíticas")
