@@ -46,6 +46,7 @@
 | D42 | Lotação do centro | CTT compartilhada (CTT_FILIAL vazio), lotação em CTT_ZEMPFI (EMPFIL, D36); produção e apoio só em 0101 e 0102; na empresa 02 os sintéticos são replicados na CTT020 | CTT exclusiva por filial | Aprovada (Dennis, 2026-12-07) |
 | D43 | Centros de lucro e contas aceitas | Centros de lucro = unidades de venda 301101, 301201, 301301 (CTT_ZTPCR); prefixos do CT1 aceitos em CTT_ZGRCTA (301301: 3;4105;51, sem CPV de produção); grupo 6 só em 402101 (empresa 01) e 402301 (empresa 02) | Centro de lucro por canal ou produto (já em CTH/CTD) | Aprovada (Dennis, 2026-12-07) |
 | D44 | Rateio e gestores na CTT | Rateio documentado no cadastro (CTT_ZRATEI e CTT_ZBASRT): apoio → produtivos; produtivos → produtos; comercial e administrativo → centros de lucro só no gerencial. CTT_RESP com códigos G001–G017 reservados para a ZGE | Rateio só no orçamento; gestor em texto livre | Aprovada (Dennis, 2026-12-07) |
+| D45 | Abas de referência no Excel | Abas que copiam chaves de outra dimensão (CTT_ref na ZGE; SM0 em Premissas da CTT) ficam só para checagem de FK. A relação oficial é modelada na silver e no Power BI (modelo_dados, seção 7) | Vínculo entre pastas de trabalho; remover a aba | Aprovada (Dennis, 2026-12-07) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.

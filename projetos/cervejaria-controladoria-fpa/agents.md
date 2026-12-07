@@ -66,6 +66,7 @@ Sem SQLite. README em português, sem versão bilíngue.
 - Dimensões construídas uma por vez: entregue, o Dennis visualiza e aprova, só então a próxima.
 - Arquivo aberto no Excel do Dennis: não sobrescreva; salve como nova revisão (_r2, _r3...).
 - Aba Checagens (OK/ERRO/ALERTA): só no Excel (D08).
+- Abas de referência (CTT_ref na ZGE, bloco SM0 em Premissas da CTT): cópia só das chaves de outra dimensão, para as checagens de FK. Não é modelagem: sem colunas de análise, com aviso no cabeçalho e no LEIAME. A relação oficial entre tabelas é modelada na silver (Etapa 5) e no Power BI (Etapa 6), conforme a seção 7 do `docs/modelo_dados.md` (D45).
 - Decisões na aba Decisoes: decisão, alternativa descartada, justificativa.
 - Versão ao fim de cada etapa (v1, v2...). Nunca sobrescreva a anterior.
 - Correção em arquivo existente: edição pontual, não reescrita total.

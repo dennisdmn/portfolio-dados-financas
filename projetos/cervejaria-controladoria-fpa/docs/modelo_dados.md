@@ -129,3 +129,17 @@ aging das pendentes por gestor.
 - Caixa: SE1 e SE2 → SE5 (baixa) → SED (classe do DFC).
 - Orçamento: ZOR e ZDR → ZVR (versão); ZAJ muda a versão.
 - Drill-through no Power BI: CT3/CTI → CT2 → documento de origem (SD2, SD1, SD3); desvio → ZJD.
+
+## 7. Relações a modelar na silver e no Power BI (D45)
+No Excel, cada dimensão é um arquivo próprio; abas de referência só copiam chaves para checagem. As relações abaixo são implementadas como FK na silver (Etapa 5) e como relacionamento no modelo do Power BI (Etapa 6).
+
+| De | Para | Cardinalidade | Observação |
+|---|---|---|---|
+| CTT.CTT_ZEMPFI | SM0.EMPFIL | N:1 | Lotação do centro (D36, D42) |
+| CTT.CTT_CCSUP | CTT.CTT_CUSTO | N:1 | Hierarquia (pai-filho; no Power BI, coluna de caminho com PATH) |
+| CTT.CTT_RESP | ZGE.ZGE_CODIGO | N:1 | Gestor responsável pelo centro |
+| ZGE.ZGE_CUSTO | CTT.CTT_CUSTO | N:1 | Centro de lotação do gestor; com CTT_RESP forma um ciclo: no Power BI, só uma das duas fica ativa (a outra via USERELATIONSHIP) |
+| CT1.CT1_CTASUP | CT1.CT1_CONTA | N:1 | Hierarquia do plano |
+| CT1.CT1_CTAORC | ZOC.ZOC_CODIGO | N:1 | Conta orçamentária |
+| Fatos (CT2, CT3, CTI, ZOR, ZJD, ZAJ) | CT1, CTT, SM0 (EMPFIL) | N:1 | Esquema estrela; dimensões filtram os fatos |
+
