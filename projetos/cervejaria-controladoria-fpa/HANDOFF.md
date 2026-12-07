@@ -1,0 +1,115 @@
+# HANDOFF — como retomar o projeto sem contexto anterior
+
+Atualizado em 2026-12-07. Escrito para qualquer agente (LLM) ou pessoa que assuma o projeto
+sem acesso às conversas anteriores. Leia este arquivo inteiro antes de agir.
+
+## 1. Ordem de leitura
+1. `HANDOFF.md` (este arquivo): estado atual, como trabalhar, armadilhas.
+2. `agents.md`: papel, portões de aprovação, regras de construção (Excel, SQL, Python, GitHub).
+3. `memory.md`: decisões D01–D63, premissas P01–P04, glossário. Consulte pelo ID.
+4. `progress.md`: etapa atual, pendências e log por data.
+5. `docs/modelo_dados.md`: dimensões, fatos, PK/FK e relações para a silver e o Power BI.
+
+Precedência: instrução do Dennis na conversa > `agents.md` > `memory.md` > `progress.md` > este arquivo.
+
+## 2. Quem é quem
+- Dennis (GitHub `dennisdmn`): dono do projeto. Revisa e aprova. Fala português do Brasil.
+- Agente: constrói, valida e registra (D20). Não aprova nada sozinho.
+- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D64**).
+
+## 3. Estado atual (2026-12-07)
+Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release publicada:
+
+| Dimensão | Versão | Arquivo | Release (tag) | Decisões | Resumo |
+|---|---|---|---|---|---|
+| CT1 plano de contas | v1.2 | `CT1_plano_contas_v1.2.xlsx` | `etapa-2-ct1-v1.2` | D33, D34, D40, D53 | 288 contas (287 da v1 + 110301006); máscara 11223; grupos 1 Ativo, 2 Passivo/PL, 3 Receitas, 4 Custos, 5 Despesas, 6 Financeiro e IR; CMV da revenda em 4105 |
+| SM0 empresas e filiais | v1 | `SM0_empresas_filiais_v1.xlsx` | `etapa-2-sm0-v1` | D35–D39 | 0101 Matriz Campinas/SP, 0102 Filial Ribeirão Preto/SP, 0201 Subsidiária comercial São Paulo/SP; empresa 01 Lucro Real, 02 Presumido; chave EMPFIL |
+| CTT centros de custo | v1 | `CTT_centros_custo_v1.xlsx` | `etapa-2-ctt-v1` | D41–D45 | 48 centros (28 analíticos), máscara 1-2-3; lotação em CTT_ZEMPFI; centros de lucro 301101/301201/301301 |
+| ZGE gestores | v1 | `ZGE_gestores_v1.xlsx` | `etapa-2-zge-v1` | D46–D52 | 18 gestores, 4 níveis, alçada por nível; aprovação por CTT_RESP com escalada por ZGE_SUPER (como no Protheus) |
+| SB1 produtos | v1 | `SB1_produtos_v1.xlsx` | `etapa-2-sb1-v1` | D54–D63 | 62 itens: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME; B1_ZPERF liga ao Configurador de Tributos; cronograma LC 214/2025 em Premissas |
+
+Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
+
+### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
+SA1 (clientes) com ZCN, ZSG, ZRG, CC2 e ZHC; SA2 (fornecedores); SF4 (TES); SE4 (condições de pagamento);
+SA3 (vendedores); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
+pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
+
+### Pendências abertas
+- **Conflito de fórmula (decidir com o Dennis):** `agents.md` e D07 pedem PROCX e proíbem ÍNDICE/CORRESP,
+  mas os geradores da CTT, ZGE e SB1 usam INDEX/MATCH, porque o LibreOffice do ambiente de validação
+  não calcula XLOOKUP. CT1 e SM0 usam XLOOKUP. Proposta: migrar para PROCX numa próxima versão e validar
+  só no Excel 365, ou registrar exceção em nova decisão.
+- CTT v1: a Checagem 16 (CTT_RESP existe na ZGE) ficou ALERTA no arquivo, porque a ZGE não existia.
+  A Checagem 13 da ZGE v1 confirma o vínculo. Atualizar numa CTT v1.1.
+- SB1 v1: ALERTA conhecido de NCM sem IPI verificado; alíquotas de IBS/CBS sem fonte oficial ficam vazias.
+- GitHub: `.gitignore` e tag `etapa-1-v0.1` ainda não aplicados; pastas vazias do README entram com o 1º arquivo.
+
+## 4. Onde ficam as coisas
+| O quê | Onde |
+|---|---|
+| Arquivos Excel de trabalho | Google Drive do Dennis: `G:\Meu Drive\02_Financas_Corporativas_FPnA\Portfolio_Cervejaria\excel\` (ele abre direto dali) |
+| Clone Git | `C:\dev\portfolio-dados-financas\` no PC do Dennis (fora do Drive; nunca rodar git no Drive) |
+| Geradores Python | `excel/scripts/` deste repositório (versão canônica) |
+| Arquivos .xlsx versionados | GitHub Releases (não no histórico do git, D18) |
+
+## 5. Como cada dimensão é construída (padrão vigente)
+1. Proponha o esquema (campos Protheus reais, PK/FK, domínios) e as decisões em aberto. Espere o OK.
+2. Escreva o gerador `excel/scripts/gera_<tab>.py` (openpyxl; padrão do gerador anterior; semente 42 se houver sorteio).
+3. Gere a revisão `<TAB>_<nome>_r1.xlsx`. Cada correção vira `_r2`, `_r3`... Nunca sobrescreva arquivo aberto
+   no Excel do Dennis (se houver `~$` na pasta, salve nova revisão).
+4. Abas padrão: `<TAB>` (dados), `LEIAME`, `Premissas`, `Dominios`, `Dicionario`, `Checagens` (OK/ERRO/ALERTA),
+   `Decisoes` (decisão, alternativa descartada, justificativa, status "Proposta"/"Aprovada"). Abas `_ref`
+   (ex.: `CTT_ref`, `CT1_ref`) só copiam chaves de outra dimensão para checar FK (D45).
+5. Todo cabeçalho de tabela, em todas as abas, leva comentário (nota) descrevendo o campo.
+6. Quando o Dennis aprovar: gere `_v1`, registre as decisões em `memory.md` (Dxx), atualize `progress.md`
+   e `docs/modelo_dados.md`, faça um commit na main (`etapa 2 v1: ...`) com o gerador.
+7. Release: passe ao Dennis um bloco PowerShell completo para ele rodar no PC (ver seção 7).
+8. Só então proponha a próxima dimensão.
+
+### Rodar os geradores (testado em 2026-12-07, Python 3 + openpyxl 3.1.5)
+```bash
+cd excel/scripts
+python3 gera_ct1.py CT1_plano_contas_v1.2.xlsx
+python3 gera_sm0.py SM0_empresas_filiais_v1.xlsx
+python3 gera_ctt.py CTT_centros_custo_v1.xlsx
+python3 gera_zge.py CTT_centros_custo_v1.xlsx ZGE_gestores_v1.xlsx v1   # lê a CTT
+python3 gera_sb1.py CT1_plano_contas_v1.2.xlsx SB1_produtos_v1.xlsx v1  # lê a CT1
+```
+Os cinco rodaram sem erro neste ambiente. Os arquivos gerados não têm valores calculados em cache:
+abra no Excel 365 (ou recalcule) para ver as Checagens.
+
+## 6. Preferências do Dennis (essenciais)
+- Entregas ao Dennis **somente em Excel e Pacote Office** (.xlsx, .docx, .pptx). Não anexe scripts nem
+  outros formatos; os geradores ficam no repositório.
+- Uma dimensão por vez: entregar, ele visualiza e aprova, só então a próxima.
+- Comentário em todo cabeçalho de tabela do Excel.
+- Fórmulas compatíveis com Excel 365; nenhuma constante de negócio dentro de fórmula (tudo em Premissas).
+- Respostas em português, frases curtas e técnicas; separar testado, premissa e não verificado.
+- Ele quer o motivo de cada escolha (alternativa descartada) e prefere padrões reais do Protheus.
+- Tarefas simples sem burocracia; complexidade só onde agrega.
+
+## 7. Armadilhas conhecidas
+- **Releases**: o ambiente em nuvem recebe 403 ao criar release, e o modo automático do PC bloqueia
+  `gh release create`. O Dennis roda o comando. Formato:
+  ```powershell
+  cd C:\dev\portfolio-dados-financas
+  git pull
+  gh release create etapa-2-<tab>-v1 "G:\Meu Drive\02_Financas_Corporativas_FPnA\Portfolio_Cervejaria\excel\<ARQUIVO>.xlsx" --target <SHA de 40 caracteres> --title "Etapa 2 — <TAB> v1" --notes "<resumo>"
+  ```
+  SHA curto dá erro 422; sem `--notes` o gh fica interativo; fora do clone dá "not a git repository".
+- **CONT.SES (COUNTIFS)** com critério `"<>"&código` numérico em texto: o Excel compara como número
+  (o LibreOffice não). Use contagens com `"="`.
+- **LibreOffice 24.2** não calcula XLOOKUP (#NAME?). Validação no LibreOffice só funciona com INDEX/MATCH;
+  ver o conflito com D07 na seção 3.
+- **IDs de decisão**: dê `git pull` antes de numerar Dxx novas; várias frentes podem gravar no mesmo dia.
+- **Repositório público**: não publique segredos, e-mails pessoais, IDs de pasta do Drive ou de workspace.
+  E-mails fictícios usam o domínio `lupularia.example` (D52).
+
+## 8. Etapas seguintes (visão geral)
+Etapa 3 gerador Python (fatos, mesma semente) → Etapa 4 Excel de planejamento (orçamento, DRE, DFC, BP,
+dívida, CAPEX, IFRS 16) → Etapa 5 Databricks (bronze/silver/gold; relações da seção 7 do modelo) →
+Etapa 6 Power BI → Etapa 7 publicação. Critério de pronto de cada etapa em `agents.md`.
+Estrutura multiagente aprovada: na Etapa 2, um construtor e um revisor independente; da Etapa 3 em diante,
+frentes em paralelo (Python, Power BI). Cada etapa só começa com "pode iniciar" do Dennis.

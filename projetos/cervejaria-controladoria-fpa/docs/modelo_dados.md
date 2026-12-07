@@ -1,10 +1,10 @@
-# Modelo de dados — v0.2
+# Modelo de dados — v0.3
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
 (SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
 Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
-Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
+Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7.
 
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
@@ -19,11 +19,11 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 | SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
 | SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29 | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30 | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
-| SB1 | Produtos (MP, MI, PA, embalagem) | B1_COD | idx2: B1_TIPO + B1_GRUPO |
+| SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
 | SX5 | Tabelas genéricas: CFOP, CST, natureza | X5_TABELA + X5_CHAVE | — |
-| CT1 | Plano de contas multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
+| CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
 | CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE; CTT_ZEMPFI → SM0 (EMPFIL) |
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
 | CTH | Classe de valor = canal na contabilidade (mesmo código de ZCN) | CTH_CLVL | FK: → ZCN |
@@ -33,7 +33,7 @@ Todos os itens desta versão foram aprovados pelo Dennis em 2026-12-05.
 | SM2 | PTAX diário | M2_DATA | — |
 | SN1 | Ativo imobilizado (cadastro) | N1_FILIAL + N1_CBASE + N1_ITEM | FK: filial → SM0 |
 | ZCN | Canais de venda | ZCN_CODIGO | — |
-| ZGE | Gestores | ZGE_CODIGO | FK: ZGE_CUSTO → CTT |
+| ZGE | Gestores — v1 aprovada (D46–D52): 18 gestores, 4 níveis, alçada por nível | ZGE_CODIGO | FK: ZGE_CUSTO → CTT; ZGE_SUPER → ZGE |
 | ZVR | Versões e cenários (ORC, FC 3+9, REAL...) | ZVR_CODIGO | — |
 | ZOC | Contas orçamentárias e pacotes | ZOC_CODIGO | — |
 | ZIX | Índices macro (IPCA, IGP-M, CDI, PTAX) | ZIX_CODIGO | — |
@@ -141,5 +141,9 @@ No Excel, cada dimensão é um arquivo próprio; abas de referência só copiam 
 | ZGE.ZGE_CUSTO | CTT.CTT_CUSTO | N:1 | Centro de lotação do gestor; com CTT_RESP forma um ciclo: no Power BI, só uma das duas fica ativa (a outra via USERELATIONSHIP) |
 | CT1.CT1_CTASUP | CT1.CT1_CONTA | N:1 | Hierarquia do plano |
 | CT1.CT1_CTAORC | ZOC.ZOC_CODIGO | N:1 | Conta orçamentária |
+| ZGE.ZGE_SUPER | ZGE.ZGE_CODIGO | N:1 | Hierarquia de aprovação (escalada acima da alçada, D49) |
+| SB1.B1_ZEMPFI | SM0.EMPFIL | N:N | Estabelecimentos que usam o item (D55); o campo aceita lista ("0101;0102"): na silver, explodir em tabela ponte SB1 × SM0 |
+| SB1.B1_ZSKUMA | SB1.B1_COD | N:1 | Mercadoria de revenda (ME) → produto acabado (PA) de origem (D56) |
+| SB1.B1_CONTA | CT1.CT1_CONTA | N:1 | Conta de estoque (grupo 1103) |
 | Fatos (CT2, CT3, CTI, ZOR, ZJD, ZAJ) | CT1, CTT, SM0 (EMPFIL) | N:1 | Esquema estrela; dimensões filtram os fatos |
 

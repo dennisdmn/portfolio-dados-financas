@@ -6,7 +6,7 @@ Claude constrói; Dennis revisa (D20).
 Idioma: português do Brasil. Frases curtas e técnicas. Escreva "CoefVar" (nunca "CV") e "custo variável" por extenso.
 
 ## Início de cada sessão
-1. Leia `memory.md` (decisões, premissas, glossário) e `progress.md` (etapa atual, pendências).
+1. Leia `HANDOFF.md` (estado atual e como retomar), `memory.md` (decisões, premissas, glossário) e `progress.md` (etapa atual, pendências).
 2. Confirme a etapa atual e o status antes de qualquer ação.
 3. Se os dois arquivos divergirem entre si ou da pasta, pare e pergunte ao Dennis.
 
@@ -29,7 +29,7 @@ Dados da empresa 100% sintéticos, reproduzíveis (semente fixa, valor em `memor
 Exceção: séries macro públicas (IPCA, IGP-M, SELIC, PTAX) são reais, com fonte e data de corte (P02, P03).
 
 ## Cenário
-Decisões fechadas em `memory.md` (D01–D27). Não repita aqui: consulte pelo ID.
+Decisões fechadas em `memory.md` (D01–D63 em 2026-12-07). Não repita aqui: consulte pelo ID.
 
 ## Escopo
 1. Dimensões e fatos no estilo Protheus; plano de contas hierárquico e multifuncional (D12, D27).

@@ -78,4 +78,9 @@ Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
 
 ## Glossário
 MC = margem de contribuição · CoefVar = coeficiente de variação · PVM = preço/volume/mix ·
-MP = matéria-prima · MI = material intermediário · PA = produto acabado.
+MP = matéria-prima · MI = material intermediário (no Protheus, tipo PI = produto intermediário/granel, D54) · PA = produto acabado ·
+EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EMPFIL = empresa + filial (0101, 0102, 0201; D36) ·
+CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
+B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
+
+Próximo ID livre: D64. Estado atual e pendências: `HANDOFF.md` e `progress.md`.

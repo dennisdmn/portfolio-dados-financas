@@ -4,7 +4,7 @@ Projeto de portfólio com dados 100% sintéticos. Simula uma cervejaria artesana
 (Matriz, Filial e subsidiária comercial) para demonstrar Controladoria e FP&A com dados:
 contabilidade, custos, fiscal, orçamento, forecast, caixa, dívida e consolidação.
 
-> Status: planejamento concluído; modelo de dados em aprovação. Ver `progress.md`.
+> Status: Etapa 2 em andamento (dimensões CT1, SM0, CTT, ZGE e SB1 aprovadas). Ver `progress.md` e `HANDOFF.md`.
 
 ## O que o projeto cobre
 - Tabelas dimensão e fato no estilo Protheus.
