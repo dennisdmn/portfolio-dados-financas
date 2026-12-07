@@ -47,6 +47,13 @@
 | D43 | Centros de lucro e contas aceitas | Centros de lucro = unidades de venda 301101, 301201, 301301 (CTT_ZTPCR); prefixos do CT1 aceitos em CTT_ZGRCTA (301301: 3;4105;51, sem CPV de produção); grupo 6 só em 402101 (empresa 01) e 402301 (empresa 02) | Centro de lucro por canal ou produto (já em CTH/CTD) | Aprovada (Dennis, 2026-12-07) |
 | D44 | Rateio e gestores na CTT | Rateio documentado no cadastro (CTT_ZRATEI e CTT_ZBASRT): apoio → produtivos; produtivos → produtos; comercial e administrativo → centros de lucro só no gerencial. CTT_RESP com códigos G001–G017 reservados para a ZGE | Rateio só no orçamento; gestor em texto livre | Aprovada (Dennis, 2026-12-07) |
 | D45 | Abas de referência no Excel | Abas que copiam chaves de outra dimensão (CTT_ref na ZGE; SM0 em Premissas da CTT) ficam só para checagem de FK. A relação oficial é modelada na silver e no Power BI (modelo_dados, seção 7) | Vínculo entre pastas de trabalho; remover a aba | Aprovada (Dennis, 2026-12-07) |
+| D46 | Gestores da ZGE | 18 gestores: G001–G017 reservados na CTT v1 + G018 (coordenadora de FP&A), revisora das justificativas (ZJD_REVISOR) | Revisor fora da ZGE | Aprovada (Dennis, 2026-12-07) |
+| D47 | Vínculos ZGE × CTT | ZGE_CUSTO = centro de lotação do gestor (custo de pessoal); CTT_RESP = centros sob gestão | Um só campo para lotação e responsabilidade | Aprovada (Dennis, 2026-12-07) |
+| D48 | Lotação dos diretores | Centros já existentes: industrial 205101 (vai ao CPV pelo rateio), comercial 302101, adm-fin 402101, geral 401101 | Criar centros de diretoria (reabre a CTT v1) | Aprovada (Dennis, 2026-12-07) |
+| D49 | Hierarquia e alçada | 4 níveis (Diretoria geral, Diretoria, Gerência, Coordenação) com ZGE_SUPER; alçada por nível em Premissas (5 mi, 1 mi, 200 mil, 50 mil por ajuste). Fluxo como no Protheus: 1º aprovador = CTT_RESP do centro; acima da alçada sobe pelo ZGE_SUPER (organograma) | Hierarquia pela árvore de centros; alçada individual | Aprovada (Dennis, 2026-12-07) |
+| D50 | G008 | Coordenador de PCP (Campinas) e suprimentos (405101) reporta ao diretor industrial, embora 405101 esteja na área 4 | Reportar ao diretor adm-fin | Aprovada (Dennis, 2026-12-07) |
+| D51 | Histórico da ZGE | Sem vigência na v1: gestores no cargo antes de 01/2024 e ativos (ZGE_DTFIM vazio); troca de gestor pode entrar como evento de cenário | Simular troca em 2024–2026 (exigiria vigência na CTT_RESP) | Aprovada (Dennis, 2026-12-07) |
+| D52 | Dados pessoais fictícios | E-mails no domínio reservado lupularia.example (RFC 2606) e usuários Protheus 000101–000118 | Domínio .com.br | Aprovada (Dennis, 2026-12-07) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
