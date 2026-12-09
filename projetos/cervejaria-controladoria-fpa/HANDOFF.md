@@ -6,7 +6,7 @@ sem acesso às conversas anteriores. Leia este arquivo inteiro antes de agir.
 ## 1. Ordem de leitura
 1. `HANDOFF.md` (este arquivo): estado atual, como trabalhar, armadilhas.
 2. `agents.md`: papel, portões de aprovação, regras de construção (Excel, SQL, Python, GitHub).
-3. `memory.md`: decisões D01–D81, premissas P01–P04, glossário. Consulte pelo ID.
+3. `memory.md`: decisões D01–D92, premissas P01–P09, glossário. Consulte pelo ID.
 4. `progress.md`: etapa atual, pendências e log por data.
 5. `docs/modelo_dados.md`: dimensões, fatos, PK/FK e relações para a silver e o Power BI.
 
@@ -15,7 +15,7 @@ Precedência: instrução do Dennis na conversa > `agents.md` > `memory.md` > `p
 ## 2. Quem é quem
 - Dennis (GitHub `dennisdmn`): dono do projeto. Revisa e aprova. Fala português do Brasil.
 - Agente: constrói, valida e registra (D20). Não aprova nada sozinho.
-- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D82**).
+- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D93**).
 
 ## 3. Estado atual (2026-12-09)
 Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release publicada:
@@ -29,11 +29,12 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 | SB1 produtos | v1 | `SB1_produtos_v1.xlsx` | `etapa-2-sb1-v1` | D54–D63 | 62 itens: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME; B1_ZPERF liga ao Configurador de Tributos; cronograma LC 214/2025 em Premissas |
 | SE4 condições de pagamento | v1 | `SE4_condicoes_pagamento_v1.xlsx` | (a publicar) | D64–D72 | 12 condições 001–012 por canal (D03/D29); só tipo 1 (dias corridos, até 3 parcelas); E4_ZCANAL → ZCN (códigos 1–4 propostos); cartão 30 dias; juros em zero |
 | SA3 vendedores | v1 | `SA3_vendedores_v1.xlsx` | (a publicar) | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
+| SA1 clientes | v1 | `SA1_clientes_v1.xlsx` | (a publicar) | D82–D92 | 93 linhas (90 clientes, 3 lojas 02); cadastro compartilhado entre filiais; condição (SE4) e vendedor (SA3) do mesmo canal; segmento (ZSG) e região (ZRG) propostos; IBGE e Bacen NÃO verificados |
 
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-SA1 (clientes) com ZCN, ZSG, ZRG, CC2 e ZHC (em construção em 2026-12-09; A1_COND → SE4, A1_VEND → SA3); SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); ZCN (1–4), ZSG (01–08), ZRG (1–6), CC2, SYA e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 
@@ -42,7 +43,8 @@ pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
   mas os geradores da CTT, ZGE e SB1 usam INDEX/MATCH, porque o LibreOffice do ambiente de validação
   não calcula XLOOKUP. CT1 e SM0 usam XLOOKUP. Proposta: migrar para PROCX numa próxima versão e validar
   só no Excel 365, ou registrar exceção em nova decisão.
-- SE4 e SA3 usam INDEX/MATCH (mesmo conflito com D07). SE4 e SA3 v1 aprovadas sem release publicada; o Dennis roda o `gh release` quando pedir.
+- SE4 e SA3 usam INDEX/MATCH (mesmo conflito com D07). SE4, SA3 e SA1 v1 aprovadas sem release publicada (`etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1`); o Dennis roda o `gh release` quando pedir.
+- SA1: códigos IBGE e Bacen não verificados contra as tabelas oficiais. Fiscal simplificado por decisão do Dennis (portfólio). Premissas tributárias P06–P09 (CBS 10,5%, IBS 18,7%, IS cerveja 4,2%, IPI zero em 2027). Consolidação: nota em `docs/modelo_dados.md` seção 8 (roteiro CTB a confirmar).
 - CTT v1: a Checagem 16 (CTT_RESP existe na ZGE) ficou ALERTA no arquivo, porque a ZGE não existia.
   A Checagem 13 da ZGE v1 confirma o vínculo. Atualizar numa CTT v1.1.
 - SB1 v1: ALERTA conhecido de NCM sem IPI verificado; alíquotas de IBS/CBS sem fonte oficial ficam vazias.
@@ -80,8 +82,9 @@ python3 gera_zge.py CTT_centros_custo_v1.xlsx ZGE_gestores_v1.xlsx v1   # lê a 
 python3 gera_sb1.py CT1_plano_contas_v1.2.xlsx SB1_produtos_v1.xlsx v1  # lê a CT1
 python3 gera_se4.py SE4_condicoes_pagamento_v1.xlsx v1
 python3 gera_sa3.py ZGE_gestores_v1.xlsx SA3_vendedores_v1.xlsx v1       # lê a ZGE
+python3 gera_sa1.py SE4_condicoes_pagamento_v1.xlsx SA3_vendedores_v1.xlsx SA1_clientes_v1.xlsx v1   # lê SE4 e SA3
 ```
-Os cinco primeiros rodaram sem erro neste ambiente. Os arquivos gerados não têm valores calculados em cache:
+Os cinco primeiros rodaram (SE4, SA3 e SA1 foram validados no LibreOffice) sem erro neste ambiente. Os arquivos gerados não têm valores calculados em cache:
 abra no Excel 365 (ou recalcule) para ver as Checagens.
 
 ## 6. Preferências do Dennis (essenciais)

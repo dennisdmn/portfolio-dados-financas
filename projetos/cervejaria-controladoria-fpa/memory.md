@@ -83,6 +83,17 @@
 | D79 | Canal do vendedor | Um canal por vendedor (A3_ZCANAL) | Vendedor em vários canais | Aprovada (Dennis, 2026-12-09) |
 | D80 | Dados da SA3 | CPF fictício com dígito válido; e-mail lupularia.example; sem troca de vendedor em 2024–2026 | Histórico de carteira | Aprovada (Dennis, 2026-12-09) |
 | D81 | ZGE_ref na SA3 | Cópia da ZGE v1 só para checagem de FK; relação oficial na silver e no Power BI (D45) | FK só no Python | Aprovada (Dennis, 2026-12-09) |
+| D82 | SA1 compartilhada | A1_FILIAL vazio, compartilhada entre empresas e filiais (padrão do Protheus); quem fatura vem da nota (F2_FILIAL) | SA1 separada por empresa | Aprovada (Dennis, 2026-12-09) |
+| D83 | Chave da SA1 | A1_COD + A1_LOJA; faixas de código por canal; loja 02 = filial do mesmo grupo (3 distribuidores, mesma raiz de CNPJ) | Código sequencial único | Aprovada (Dennis, 2026-12-09) |
+| D84 | Elenco da SA1 | 93 linhas (90 clientes): 2 consumidores finais padrão (taproom e e-commerce, sem CPF), 12 distribuidores (+3 lojas), 70 entre bares, restaurantes e eventos, 6 importadores | Um cliente por consumidor do e-commerce | Aprovada (Dennis, 2026-12-09) |
+| D85 | Segmento e região na SA1 | ZSG (8) e ZRG (6) como no modelo 5.1, códigos propostos 01–08 e 1–6; A1_ZREG derivada do município (CC2) | Região digitada no cliente | Aprovada (Dennis, 2026-12-09) |
+| D86 | Municípios e países | 38 municípios + exterior (CC2_ref parcial); códigos IBGE (7 dígitos) e Bacen NÃO conferidos contra as tabelas oficiais (IBGE inacessível no ambiente) | Tabela completa de municípios | Aprovada (Dennis, 2026-12-09) |
+| D87 | Regras de A1_COND e A1_VEND | Condição e vendedor do mesmo canal do cliente; risco E só à vista; limite de crédito obrigatório a prazo nos canais 1, 2 e 4 | Condição livre | Aprovada (Dennis, 2026-12-09) |
+| D88 | Dados fictícios da SA1 | CNPJ/CPF e IE de SP com dígito válido (testado em rotina independente), ISENTO fora de SP, e-mail @cliente.example, endereço e CEP inventados | CNPJ sem dígito válido | Aprovada (Dennis, 2026-12-09) |
+| D89 | Histórico do cliente | SA1 guarda só o estado atual de segmento, município e canal; histórico na ZHC (D24), que nasce com uma linha por cliente em A1_DTCAD | Histórico na SA1 | Aprovada (Dennis, 2026-12-09) |
+| D90 | Exportação na SA1 | A1_EST = EX, A1_COD_MUN = 99999, A1_PAIS pelo código Bacen, sem CGC; região 6 (Exterior) | Município fictício no exterior | Aprovada (Dennis, 2026-12-09) |
+| D91 | Intercompany fora da SA1 | Empresas do grupo (Matriz → subsidiária) não são clientes da SA1 na v1; ficam na ZIC. Se a NF intercompany entrar na SF2, a SA1 ganha uma linha para a 0201 | Cadastrar a 0201 como cliente da 0101 | Aprovada (Dennis, 2026-12-09) |
+| D92 | A1_NATUREZ | Fora da v1; entra com a SED | Natureza fixa digitada | Aprovada (Dennis, 2026-12-09) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -93,6 +104,11 @@ Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
 | P02 | Séries macro reais | BCB/SGS: IPCA (433), IGP-M (189), SELIC meta (432), PTAX venda (1); data de corte registrada na aba Premissas | Confirmada (2026-12-06) |
 | P03 | Macro 2027–2029 | Mediana do Boletim Focus na data de corte; sem Focus para a série, premissa própria justificada na aba Decisoes | Confirmada (2026-12-06) |
 | P04 | Clone Git local | `C:\dev\portfolio-dados-financas` (fora do Google Drive); commits e push só a partir daqui | Confirmada (2026-12-06) |
+| P05 | Janela temporal | 36 meses de histórico real (2024–2026), orçamento 2027, forecast 2028–2029; jan–mar 2027 como realizado fictício (3+9) | Confirmada (2026-12-09) |
+| P06 | CBS | 10,5% (proposta do relator, reduzida de 11,3%); ainda não definitiva | Confirmada como premissa-base (2026-12-09) |
+| P07 | IBS | 18,7% (alíquota de referência do CG-IBS para 2027) | Confirmada como premissa-base (2026-12-09) |
+| P08 | Imposto Seletivo (cerveja) | 4,2% (MP de nov/2026, a converter em lei). Carga sobre cerveja em 2027 ≈ 33,4% (CBS + IBS + IS, com IPI zerado) | Confirmada como premissa-base (2026-12-09) |
+| P09 | IPI em 2027 | Alíquota zero para cerveja e insumos; TIPI continua válida para o histórico 2024–2026 | Confirmada (2026-12-09) |
 
 ## Glossário
 MC = margem de contribuição · CoefVar = coeficiente de variação · PVM = preço/volume/mix ·
@@ -101,4 +117,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D82. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D93. Estado atual e pendências: `HANDOFF.md` e `progress.md`.

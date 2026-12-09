@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1. Em construção: SA1 (depois SA2).
+Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Por fazer: SA2, ZCN, ZSG, ZRG, CC2 (e SYA, ZHC), SED, SF4.
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -23,6 +23,12 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - GitHub: tag `etapa-1-v0.1` não aplicada.
 - GitHub: pastas vazias (inputs, outputs, excel, data, databricks, powerbi) entram com o primeiro arquivo.
 
+- Releases não publicadas: `etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1` (o Dennis roda o `gh release`; ver `HANDOFF.md`, seção 7).
+- SA1: códigos IBGE (38 municípios) e Bacen (países) NÃO conferidos contra as tabelas oficiais; confirmar na CC2 completa e na SYA.
+- Fiscal simplificado por decisão do Dennis: portfólio sem detalhamento técnico fiscal excessivo (SE4 sem acréscimo financeiro, SA1 sem substituição tributária, sem natureza financeira até a SED).
+- Dimensões por fazer: SA2 (códigos 000001–000004 já reservados na SA3), ZCN (códigos 1–4), ZSG (01–08), ZRG (1–6), CC2, SYA, ZHC, SED, SF4.
+- Roteiro CTB da consolidação: a confirmar (D38 e nota em `docs/modelo_dados.md`).
+
 ## Log
 - 2026-12-05: planejamento fechado; estrutura local criada; esquema das tabelas apresentado para aprovação.
 - 2026-12-05: `docs/modelo_dados.md` v0.1 gravado, com ZJD (justificativas de desvios) e limites de materialidade em ZPR. Pendentes: proxy de produto (CTD/CTH) e regra de ZJD_QUALIDADE. GitHub só após OK da pasta local.
@@ -40,3 +46,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-07: SB1 v1 aprovada (62 produtos: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME com SKU-mãe; D54–D63) e CT1 v1.2 (D53: 110301006 e 110303001 renomeada). Reforma tributária na linha do Protheus (B1_ZPERF → Configurador de Tributos; D61). 19 checagens OK + alertas conhecidos (NCM sem IPI verificado; SG1 e fatos pendentes). Arquivos SB1_produtos_v1.xlsx e CT1_plano_contas_v1.2.xlsx na pasta excel/ do Drive e em Releases; gerador gera_sb1.py em excel/scripts/.
 - 2026-12-07: releases etapa-2-ct1-v1.2 e etapa-2-sb1-v1 publicadas (7 releases da Etapa 2 conferidas). Documentação de handoff: `HANDOFF.md` criado; `agents.md`, `progress.md`, `memory.md`, `docs/modelo_dados.md` e READMEs atualizados para outro agente retomar sem contexto.
 - 2026-12-09: SE4 v1 aprovada (12 condições por canal; D64–D72) e SA3 v1 aprovada (11 vendedores, comissão na baixa; D73–D81). Arquivos SE4_condicoes_pagamento_v1.xlsx e SA3_vendedores_v1.xlsx na pasta excel/ do Drive; geradores gera_se4.py e gera_sa3.py em excel/scripts/. Releases etapa-2-se4-v1 e etapa-2-sa3-v1 ainda não publicadas. Códigos de canal 1–4 propostos para a ZCN (D72). Próxima: SA1.
+- 2026-12-09: SA1 v1 aprovada (93 linhas, 90 clientes; cadastro compartilhado entre filiais; D82–D92). Arquivo SA1_clientes_v1.xlsx na pasta excel/ do Drive; gerador gera_sa1.py em excel/scripts/. Premissas fixadas: P05 janela 2024–2026 real, 2027 orçamento, 2028–2029 forecast; P06 CBS 10,5%; P07 IBS 18,7%; P08 IS cerveja 4,2%; P09 IPI zero em 2027. Nota de consolidação (CTBA220, MV_CONSOLD) em `docs/modelo_dados.md` seção 8. Encerrado o dia; retoma em 2026-12-10.

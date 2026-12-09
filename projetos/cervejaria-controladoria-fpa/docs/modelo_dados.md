@@ -1,24 +1,24 @@
-# Modelo de dados — v0.3
+# Modelo de dados — v0.4
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
 (SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
 Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
-Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7.
+Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8.
 
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
 |---|---|---|---|
 | SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) — v1 aprovada (D35–D39) | M0_CODIGO + M0_CODFIL (EMPFIL na silver, D36) | idx2: M0_CGC; M0_ZCONTR → SM0; M0_CODMUN → CC2 |
-| SA1 | Clientes (com segmento e município) | A1_COD + A1_LOJA | FK: A1_ZCANAL → ZCN; A1_ZSEG → ZSG; A1_EST + A1_COD_MUN → CC2; país → SYA |
+| SA1 | Clientes (com segmento e município) — v1 aprovada (D82–D92) | A1_COD + A1_LOJA | FK: A1_ZCANAL → ZCN; A1_ZSEG → ZSG; A1_EST + A1_COD_MUN → CC2; país → SYA |
 | ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, ZSG, CC2; ZHC_FIM (vazio = vigente) |
 | ZSG | Segmentos de cliente (8), subordinados ao canal | ZSG_CODIGO | FK: ZSG_CANAL → ZCN |
 | ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
 | CC2 | Municípios (UF, código IBGE) | CC2_EST + CC2_CODMUN | FK: CC2_REGIAO → ZRG |
 | SYA | Países (exportação) | YA_CODGI | FK: região = Exterior → ZRG |
 | SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
-| SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29 | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
-| SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30 | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
+| SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1 aprovada (D64–D72) | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
+| SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
@@ -147,3 +147,10 @@ No Excel, cada dimensão é um arquivo próprio; abas de referência só copiam 
 | SB1.B1_CONTA | CT1.CT1_CONTA | N:1 | Conta de estoque (grupo 1103) |
 | Fatos (CT2, CT3, CTI, ZOR, ZJD, ZAJ) | CT1, CTT, SM0 (EMPFIL) | N:1 | Esquema estrela; dimensões filtram os fatos |
 
+## 8. Consolidação no Protheus (nota, 2026-12-09)
+- Consolidação nativa do Protheus: rotina **CTBA220**, com o parâmetro **MV_CONSOLD** (a empresa consolidadora fica à parte das consolidadas).
+- **Consolidação Geral** exige o mesmo plano de contas, centro de custo, item contábil e classe de valor nas empresas (no projeto: CT1, CTT, CTD e CTH compartilhados).
+- **Consolidação Configurada** usa um roteiro de consolidação (**CTBA240**).
+- **ZIC** é tabela customizada do projeto (não nativa) para as eliminações intercompany (D38).
+- Roteiro CTB a usar: **a confirmar**. Fontes consultadas: TDN (CTB0017) e artigo da Central TOTVS sobre MV_CONSOLD. Não verificado na documentação oficial além dessas fontes.
+- Escopo: no portfólio a consolidação é feita na silver e no Power BI; esta nota só registra como o Protheus nativo faria.
