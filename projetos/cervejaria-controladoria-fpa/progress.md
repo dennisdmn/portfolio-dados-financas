@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Próxima dimensão: a definir com o Dennis (sugestões em `HANDOFF.md`).
+Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1. Em construção: SA1 (depois SA2).
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -16,7 +16,7 @@ Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1
 Critério de pronto de cada etapa: ver `agents.md`.
 
 ## Pendências
-- Fórmulas: geradores da CTT, ZGE e SB1 usam INDEX/MATCH (validação no LibreOffice), em conflito com D07 (PROCX). Decidir com o Dennis.
+- Fórmulas: geradores da CTT, ZGE, SB1, SE4 e SA3 usam INDEX/MATCH (validação no LibreOffice), em conflito com D07 (PROCX). Decidir com o Dennis.
 - CTT v1: Checagem 16 (CTT_RESP na ZGE) ainda ALERTA no arquivo; vínculo já confirmado pela Checagem 13 da ZGE v1. Corrigir numa CTT v1.1.
 - SB1 v1: NCM sem IPI verificado (ALERTA); alíquotas de IBS/CBS sem fonte oficial vazias.
 - GitHub: `.gitignore` (o upload pela web recusa arquivo oculto; enviar via git).
@@ -39,3 +39,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-07: ZGE v1 aprovada (18 gestores, 4 níveis, alçada por nível; D46–D52). 14 checagens OK; Checagem 13 da ZGE confirma que todo CTT_RESP existe na ZGE (fecha a Checagem 16 da CTT). Arquivo ZGE_gestores_v1.xlsx na pasta excel/ do Drive e em Releases; gerador gera_zge.py em excel/scripts/.
 - 2026-12-07: SB1 v1 aprovada (62 produtos: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME com SKU-mãe; D54–D63) e CT1 v1.2 (D53: 110301006 e 110303001 renomeada). Reforma tributária na linha do Protheus (B1_ZPERF → Configurador de Tributos; D61). 19 checagens OK + alertas conhecidos (NCM sem IPI verificado; SG1 e fatos pendentes). Arquivos SB1_produtos_v1.xlsx e CT1_plano_contas_v1.2.xlsx na pasta excel/ do Drive e em Releases; gerador gera_sb1.py em excel/scripts/.
 - 2026-12-07: releases etapa-2-ct1-v1.2 e etapa-2-sb1-v1 publicadas (7 releases da Etapa 2 conferidas). Documentação de handoff: `HANDOFF.md` criado; `agents.md`, `progress.md`, `memory.md`, `docs/modelo_dados.md` e READMEs atualizados para outro agente retomar sem contexto.
+- 2026-12-09: SE4 v1 aprovada (12 condições por canal; D64–D72) e SA3 v1 aprovada (11 vendedores, comissão na baixa; D73–D81). Arquivos SE4_condicoes_pagamento_v1.xlsx e SA3_vendedores_v1.xlsx na pasta excel/ do Drive; geradores gera_se4.py e gera_sa3.py em excel/scripts/. Releases etapa-2-se4-v1 e etapa-2-sa3-v1 ainda não publicadas. Códigos de canal 1–4 propostos para a ZCN (D72). Próxima: SA1.

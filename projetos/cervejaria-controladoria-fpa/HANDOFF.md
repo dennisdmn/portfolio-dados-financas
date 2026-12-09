@@ -1,12 +1,12 @@
 # HANDOFF — como retomar o projeto sem contexto anterior
 
-Atualizado em 2026-12-07. Escrito para qualquer agente (LLM) ou pessoa que assuma o projeto
+Atualizado em 2026-12-09. Escrito para qualquer agente (LLM) ou pessoa que assuma o projeto
 sem acesso às conversas anteriores. Leia este arquivo inteiro antes de agir.
 
 ## 1. Ordem de leitura
 1. `HANDOFF.md` (este arquivo): estado atual, como trabalhar, armadilhas.
 2. `agents.md`: papel, portões de aprovação, regras de construção (Excel, SQL, Python, GitHub).
-3. `memory.md`: decisões D01–D63, premissas P01–P04, glossário. Consulte pelo ID.
+3. `memory.md`: decisões D01–D81, premissas P01–P04, glossário. Consulte pelo ID.
 4. `progress.md`: etapa atual, pendências e log por data.
 5. `docs/modelo_dados.md`: dimensões, fatos, PK/FK e relações para a silver e o Power BI.
 
@@ -15,9 +15,9 @@ Precedência: instrução do Dennis na conversa > `agents.md` > `memory.md` > `p
 ## 2. Quem é quem
 - Dennis (GitHub `dennisdmn`): dono do projeto. Revisa e aprova. Fala português do Brasil.
 - Agente: constrói, valida e registra (D20). Não aprova nada sozinho.
-- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D64**).
+- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D82**).
 
-## 3. Estado atual (2026-12-07)
+## 3. Estado atual (2026-12-09)
 Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release publicada:
 
 | Dimensão | Versão | Arquivo | Release (tag) | Decisões | Resumo |
@@ -27,12 +27,13 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 | CTT centros de custo | v1 | `CTT_centros_custo_v1.xlsx` | `etapa-2-ctt-v1` | D41–D45 | 48 centros (28 analíticos), máscara 1-2-3; lotação em CTT_ZEMPFI; centros de lucro 301101/301201/301301 |
 | ZGE gestores | v1 | `ZGE_gestores_v1.xlsx` | `etapa-2-zge-v1` | D46–D52 | 18 gestores, 4 níveis, alçada por nível; aprovação por CTT_RESP com escalada por ZGE_SUPER (como no Protheus) |
 | SB1 produtos | v1 | `SB1_produtos_v1.xlsx` | `etapa-2-sb1-v1` | D54–D63 | 62 itens: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME; B1_ZPERF liga ao Configurador de Tributos; cronograma LC 214/2025 em Premissas |
+| SE4 condições de pagamento | v1 | `SE4_condicoes_pagamento_v1.xlsx` | (a publicar) | D64–D72 | 12 condições 001–012 por canal (D03/D29); só tipo 1 (dias corridos, até 3 parcelas); E4_ZCANAL → ZCN (códigos 1–4 propostos); cartão 30 dias; juros em zero |
+| SA3 vendedores | v1 | `SA3_vendedores_v1.xlsx` | (a publicar) | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
 
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-SA1 (clientes) com ZCN, ZSG, ZRG, CC2 e ZHC; SA2 (fornecedores); SF4 (TES); SE4 (condições de pagamento);
-SA3 (vendedores); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+SA1 (clientes) com ZCN, ZSG, ZRG, CC2 e ZHC (em construção em 2026-12-09; A1_COND → SE4, A1_VEND → SA3); SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 
@@ -41,6 +42,7 @@ pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
   mas os geradores da CTT, ZGE e SB1 usam INDEX/MATCH, porque o LibreOffice do ambiente de validação
   não calcula XLOOKUP. CT1 e SM0 usam XLOOKUP. Proposta: migrar para PROCX numa próxima versão e validar
   só no Excel 365, ou registrar exceção em nova decisão.
+- SE4 e SA3 usam INDEX/MATCH (mesmo conflito com D07). SE4 e SA3 v1 aprovadas sem release publicada; o Dennis roda o `gh release` quando pedir.
 - CTT v1: a Checagem 16 (CTT_RESP existe na ZGE) ficou ALERTA no arquivo, porque a ZGE não existia.
   A Checagem 13 da ZGE v1 confirma o vínculo. Atualizar numa CTT v1.1.
 - SB1 v1: ALERTA conhecido de NCM sem IPI verificado; alíquotas de IBS/CBS sem fonte oficial ficam vazias.
@@ -76,8 +78,10 @@ python3 gera_sm0.py SM0_empresas_filiais_v1.xlsx
 python3 gera_ctt.py CTT_centros_custo_v1.xlsx
 python3 gera_zge.py CTT_centros_custo_v1.xlsx ZGE_gestores_v1.xlsx v1   # lê a CTT
 python3 gera_sb1.py CT1_plano_contas_v1.2.xlsx SB1_produtos_v1.xlsx v1  # lê a CT1
+python3 gera_se4.py SE4_condicoes_pagamento_v1.xlsx v1
+python3 gera_sa3.py ZGE_gestores_v1.xlsx SA3_vendedores_v1.xlsx v1       # lê a ZGE
 ```
-Os cinco rodaram sem erro neste ambiente. Os arquivos gerados não têm valores calculados em cache:
+Os cinco primeiros rodaram sem erro neste ambiente. Os arquivos gerados não têm valores calculados em cache:
 abra no Excel 365 (ou recalcule) para ver as Checagens.
 
 ## 6. Preferências do Dennis (essenciais)

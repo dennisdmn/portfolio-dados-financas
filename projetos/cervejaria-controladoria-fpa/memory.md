@@ -74,6 +74,15 @@
 | D70 | Exportação na SE4 | 60 dias (câmbio a prazo) ou antecipada; moeda e câmbio na SE1/SM2 (Etapa 3) | Moeda na SE4 | Aprovada (Dennis, 2026-12-09) |
 | D71 | Prazo médio contratado | Média simples das parcelas; base de comparação com o PMR real (SE1/SE5) | Ponderar por valor | Aprovada (Dennis, 2026-12-09) |
 | D72 | Códigos de canal | 1 Distribuidores, 2 Bares e restaurantes, 3 Taproom e e-commerce, 4 Exportação (propostos; ZCN a construir) | Siglas alfabéticas | Aprovada (Dennis, 2026-12-09) |
+| D73 | Elenco da SA3 | 11 vendedores: taproom e e-commerce (pontos de venda direta), 2 key accounts de distribuidores, 6 de bares (3 externos, 3 internos) e 1 agente de exportação | Um vendedor por cliente | Aprovada (Dennis, 2026-12-09) |
+| D74 | SA3 compartilhada | A3_FILIAL vazio, com A3_ZEMPFI (empresa de lotação) | SA3 por filial | Aprovada (Dennis, 2026-12-09) |
+| D75 | Comissão na baixa | A3_ALEMISS = 0 e A3_ALBAIXA = 100 (D30), soma verificada por checagem | Comissão na emissão | Aprovada (Dennis, 2026-12-09) |
+| D76 | Teto de comissão por canal | Premissas: distribuidores 2%, bares 5%, exportação 3%, taproom e e-commerce 0% (taproom 0% é proposta; D30 só cita o e-commerce) | Comissão única | Aprovada (Dennis, 2026-12-09) |
+| D77 | Interno × externo | Interno recebe pela folha (3%); externo é representante autônomo pago por título na SE2 (A3_FORNECE/A3_LOJA; fornecedores 000001–000004 reservados para a SA2) | Todos como fornecedor | Aprovada (Dennis, 2026-12-09) |
+| D78 | Gestor na SA3 | A3_ZGESTOR (FK ZGE) restrito a G002 e subordinados diretos (G009, G010, G011); não usa A3_GEREN | Sem gestor no vendedor | Aprovada (Dennis, 2026-12-09) |
+| D79 | Canal do vendedor | Um canal por vendedor (A3_ZCANAL) | Vendedor em vários canais | Aprovada (Dennis, 2026-12-09) |
+| D80 | Dados da SA3 | CPF fictício com dígito válido; e-mail lupularia.example; sem troca de vendedor em 2024–2026 | Histórico de carteira | Aprovada (Dennis, 2026-12-09) |
+| D81 | ZGE_ref na SA3 | Cópia da ZGE v1 só para checagem de FK; relação oficial na silver e no Power BI (D45) | FK só no Python | Aprovada (Dennis, 2026-12-09) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -92,4 +101,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D73. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D82. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
