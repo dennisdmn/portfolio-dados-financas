@@ -65,6 +65,15 @@
 | D61 | Reforma tributária na SB1 | Linha do Protheus: SB1 guarda NCM saneada, CEST, origem, grupo tributário (ICMS/IPI atuais) e perfil de produto B1_ZPERF (P001–P004), que liga o item ao Configurador de Tributos. cClassTrib e alíquotas de IBS/CBS no Configurador; Imposto Seletivo como tributo próprio (2027). Cronograma LC 214/2025 2026–2033 em Premissas; alíquotas sem fonte ficam vazias | Campos de cClassTrib, IS e teor alcoólico no cadastro | Aprovada (Dennis, 2026-12-07) |
 | D62 | Lote e validade | B1_RASTRO = L em PA, PI, ME e insumos perecíveis; validade em dias (lata/long neck 120–180, chope 30, granel 30). Embalagens e água sem lote | Lote em tudo ou em nada | Aprovada (Dennis, 2026-12-07) |
 | D63 | Armazéns | Armazém padrão por tipo: 01 MP, 02 EM, 03 PI, 04 PA, 05 ME. Cadastro NNR fica para depois | Armazém único | Aprovada (Dennis, 2026-12-07) |
+| D64 | Condições de pagamento (SE4) | 12 condições 001–012 (4 canais da D03 e prazos da D29); 013–099 reservados | Uma condição por cliente | Aprovada (Dennis, 2026-12-09) |
+| D65 | SE4 tipo 1 | Só tipo 1 do Protheus: prazos em dias corridos em E4_COND, até 3 parcelas iguais; tipos 2–9 não verificados | Tipos 2–9 | Aprovada (Dennis, 2026-12-09) |
+| D66 | SE4 compartilhada | E4_FILIAL vazio (mesmo critério de CT1, CTT e ZGE) | SE4 por filial | Aprovada (Dennis, 2026-12-09) |
+| D67 | Canal na SE4 | Campo customizado E4_ZCANAL (FK ZCN) com prazo máximo por canal em Premissas | Sem canal na SE4 | Aprovada (Dennis, 2026-12-09) |
+| D68 | Cartão de crédito | 30 dias, recebível da adquirente (110201003); taxa da adquirente é despesa variável (D31), fora da SE4 | Taxa em E4_ACRSFIN | Aprovada (Dennis, 2026-12-09) |
+| D69 | Acréscimo financeiro | E4_ACRSFIN = 0; juro embutido no preço de lista | Juro de 1% a.m. | Aprovada (Dennis, 2026-12-09) |
+| D70 | Exportação na SE4 | 60 dias (câmbio a prazo) ou antecipada; moeda e câmbio na SE1/SM2 (Etapa 3) | Moeda na SE4 | Aprovada (Dennis, 2026-12-09) |
+| D71 | Prazo médio contratado | Média simples das parcelas; base de comparação com o PMR real (SE1/SE5) | Ponderar por valor | Aprovada (Dennis, 2026-12-09) |
+| D72 | Códigos de canal | 1 Distribuidores, 2 Bares e restaurantes, 3 Taproom e e-commerce, 4 Exportação (propostos; ZCN a construir) | Siglas alfabéticas | Aprovada (Dennis, 2026-12-09) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -83,4 +92,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D64. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D73. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
