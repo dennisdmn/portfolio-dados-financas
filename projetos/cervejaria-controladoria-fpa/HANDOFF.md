@@ -30,11 +30,12 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 | SE4 condições de pagamento | v1 | `SE4_condicoes_pagamento_v1.xlsx` | (a publicar) | D64–D72 | 12 condições 001–012 por canal (D03/D29); só tipo 1 (dias corridos, até 3 parcelas); E4_ZCANAL → ZCN (códigos 1–4 propostos); cartão 30 dias; juros em zero |
 | SA3 vendedores | v1 | `SA3_vendedores_v1.xlsx` | (a publicar) | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
 | SA1 clientes | v1 | `SA1_clientes_v1.xlsx` | (a publicar) | D82–D92 | 93 linhas (90 clientes, 3 lojas 02); cadastro compartilhado entre filiais; condição (SE4) e vendedor (SA3) do mesmo canal; segmento (ZSG) e região (ZRG) propostos; IBGE e Bacen NÃO verificados |
+| SA2 fornecedores | v1 | `SA2_fornecedores_v1.xlsx` | (a publicar) | D98–D106 | 40 fornecedores (4 representantes da SA3 + 36 por categoria); compartilhada; A2_CONTA nacional/estrangeiro (CT1); A2_NATUREZ → SED; condições de compra 013–018 pendentes na SE4 v1.2; só 10 campos A2_* confirmados na TOTVS |
 
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); CTH com os 4 canais e SX5 SG com os 8 segmentos (D93–D97; sem ZCN nem ZSG), ZRG (1–6) e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+SE4 v1.2 (condições de compra 013–018 da SA2); CTH com os 4 canais e SX5 SG com os 8 segmentos (D93–D97; sem ZCN nem ZSG), ZRG (1–6) e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 

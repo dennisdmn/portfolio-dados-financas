@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Aprovada em 2026-12-10, sem release: CC2 v1 (D107–D112). Aprovada em 2026-12-10, sem release: SED v1 (D116–D124). Por fazer: SA2 (r1 aprovada em outra thread), ZRG, ZHC, SF4.
+Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Aprovada em 2026-12-10, sem release: CC2 v1 (D107–D112). Aprovada em 2026-12-10, sem release: SED v1 (D116–D124). Aprovada em 2026-12-10, sem release: SA2 v1 (D98–D106). Por fazer: ZRG, ZHC, SF4, SE4 v1.2 (condições de compra 013–018).
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -26,7 +26,7 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - Releases não publicadas: `etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1` (o Dennis roda o `gh release`; ver `HANDOFF.md`, seção 7).
 - SA1: códigos IBGE (38 municípios) e Bacen (países) NÃO conferidos contra as tabelas oficiais; confirmar na CC2 completa e na SYA.
 - Fiscal simplificado por decisão do Dennis: portfólio sem detalhamento técnico fiscal excessivo (SE4 sem acréscimo financeiro, SA1 sem substituição tributária, sem natureza financeira até a SED).
-- Dimensões por fazer: SA2 (códigos 000001–000004 já reservados na SA3), CTH (canais 1–4) e SX5 SG (segmentos 101–408) no lugar de ZCN e ZSG, ZRG (1–6), ZHC, SF4.
+- Dimensões por fazer: CTH (canais 1–4) e SX5 SG (segmentos 101–408) no lugar de ZCN e ZSG, ZRG (1–6), ZHC, SF4.
 - Roteiro CTB da consolidação: a confirmar (D38 e nota em `docs/modelo_dados.md`).
 
 ## Log
@@ -51,3 +51,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-10: CC2 v1 aprovada (43 linhas: 42 municípios + Exterior; chave UF + código de 5 dígitos; D107–D112). IBGE de 7 dígitos fica na silver (D108/D109). TDN lida pelo navegador do Dennis (boletim 118756). Arquivo CC2_municipios_v1.xlsx na pasta excel/ do Drive; gerador gera_cc2.py em excel/scripts/. Release etapa-2-cc2-v1 não publicada.
 - 2026-12-10: SYA v1 aprovada (7 países usados em SA1/SA2; campos nativos YA_FILIAL, YA_CODGI, YA_SIGLA, YA_DESCR; D113–D115). Códigos Bacen e siglas ISO não verificados online. Arquivo SYA_paises_v1.xlsx na pasta excel/ do Drive; gerador gera_sya.py em excel/scripts/. Release etapa-2-sya-v1 não publicada.
 - 2026-12-10: SED v1 aprovada (38 naturezas, 21 analíticas, máscara 9.99.99; D116–D124). Nenhum A2_NATUREZ da SA2 muda. ED_ZDFC: juros pagos = Financiamento; rendimento só vira Investimento se a aplicação não for equivalente de caixa (CPC 03 R2). TDN FINA010 lida; nomes ED_* além de ED_CODIGO NÃO CONFIRMADOS. Arquivo SED_naturezas_v1.xlsx em excel/ e na pasta excel do Drive; gerador gera_sed.py em excel/scripts/. Release etapa-2-sed-v1 não publicada.
+- 2026-12-10: SA2 v1 aprovada (40 fornecedores: 4 representantes da SA3 + 36 por categoria MP/EMB/UTIL/SERV/IND; cadastro compartilhado; D98–D106; 12 checagens OK). A2_NATUREZ liga à SED v1 e nenhum código mudou (D124); texto da D104 ajustado. Campos A2_* além de 10 NÃO CONFIRMADOS na TOTVS (D105). Pendente: SE4 v1.2 com condições de compra 013–018 (D103). Arquivo SA2_fornecedores_v1.xlsx em excel/ e na pasta excel do Drive; gerador gera_sa2.py em excel/scripts/. Release etapa-2-sa2-v1 não publicada.

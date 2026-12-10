@@ -15,7 +15,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
 | CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | FK: CC2_ZREGIAO → ZRG |
 | SYA | Países — v1 aprovada (D113–D115; 7 países de SA1/SA2) | YA_CODGI | FK: A1_PAIS e A2_PAIS → SYA; região = Exterior (UF EX) → ZRG |
-| SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
+| SA2 | Fornecedores — v1 aprovada (D98–D106): 40 fornecedores (4 representantes da SA3 + 36 em MP, EMB, UTIL, SERV, IND), compartilhada; A2_ZCATEG customizado | A2_COD + A2_LOJA | idx2: A2_CGC; FK: A2_COND → SE4 (013–018 a incluir na SE4 v1.2); A2_CONTA → CT1; A2_NATUREZ → SED; A2_COD_MUN → CC2; A2_PAIS → SYA; A3_FORNECE (SA3) → SA2 |
 | SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1 aprovada (D64–D72) | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |

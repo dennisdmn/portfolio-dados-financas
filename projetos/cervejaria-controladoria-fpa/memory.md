@@ -99,6 +99,15 @@
 | D95 | Campos de canal e segmento | A1_ZSEG, ZHC_SEGMENTO e ZDR_SEGMENTO passam de 2 para 3 posições; A1_ZCANAL, E4_ZCANAL e A3_ZCANAL mantêm o nome e apontam para a CTH | Renomear todos os campos | Aprovada (Dennis, 2026-12-10) |
 | D96 | Hierarquia canal → segmento | Mantida pela 1ª posição da chave; checagem A1_ZCANAL = 1ª posição de A1_ZSEG | Segmento também na CTH via Cl. Superior | Aprovada (Dennis, 2026-12-10) |
 | D97 | Revisões das dimensões | v1 preservadas; SA1, SE4 e SA3 ganham v1.1 (Drive e project-files) | Alterar as v1 | Aprovada (Dennis, 2026-12-10) |
+| D98 | SA2 compartilhada | A2_FILIAL vazio, como SA1 (D82): um fornecedor atende as 3 empresas; compartilhamento NÃO CONFIRMADO na TOTVS | SA2 por empresa | Aprovada (Dennis, 2026-12-10) |
+| D99 | Chave da SA2 | A2_COD + A2_LOJA; loja 01 em todos os 40 fornecedores da v1 | Lojas extras | Aprovada (Dennis, 2026-12-10) |
+| D100 | Representantes na SA2 | Fornecedores 000001–000004 = os 4 vendedores externos da SA3 v1.1 (mesmo nome e CPF); comissão paga por título a pagar (D30) | Criar representantes novos | Aprovada (Dennis, 2026-12-10) |
+| D101 | A2_ZCATEG (customizado) | Categoria de compra: MP, EMB, UTIL, SERV, IND, REP (40 fornecedores: 4 REP + 8 MP + 9 EMB + 4 UTIL + 9 SERV + 6 IND, incluindo 2 do exterior) | Sem categoria | Aprovada (Dennis, 2026-12-10) |
+| D102 | A2_CONTA | 210101001 fornecedores nacionais; 210101002 estrangeiros (CT1 v1.2); 210101003 intercompany sem fornecedor na v1 | Conta única | Aprovada (Dennis, 2026-12-10) |
+| D103 | Condições de compra | SE4 recebe 013 à vista, 014 15d, 015 28d, 016 30d, 017 30/60d, 018 60d; a SA2 usa cópia em SE4_ref. Pendente: SE4 v1.2 com essas condições | Tabela própria de compras | Aprovada (Dennis, 2026-12-10) |
+| D104 | A2_NATUREZ | Por categoria, de 2.01.01 a 2.05.01, FK para a SED v1 (D116–D124); a SED confirmou que nenhum código da SA2 muda (D124). Sem retenções nem detalhe fiscal na SA2 (D122). A2_NATUREZ NÃO CONFIRMADO na TOTVS além do título do artigo | Modelar a SED dentro da SA2; campos fiscais | Aprovada (Dennis, 2026-12-10) |
+| D105 | Fonte TOTVS da SA2 | Central de Atendimento TOTVS confirmou 10 campos: A2_COD, A2_LOJA, A2_NOME, A2_NREDUZ, A2_END, A2_BAIRRO, A2_EST, A2_MUN, A2_TIPO, A2_CGC. Demais NÃO CONFIRMADOS (TDN indisponível na consulta); conferir A2_COND, A2_CONTA, A2_BANCO | Propor sem conferir | Aprovada (Dennis, 2026-12-10) |
+| D106 | Dados fictícios da SA2 | CNPJ/CPF e IE de SP com dígito válido, e-mail @fornecedor.example; exterior sem documento nem banco; A2_COD_MUN com 7 dígitos (D108) | CNPJ sem dígito | Aprovada (Dennis, 2026-12-10) |
 | D107 | CC2 compartilhada | CC2_FILIAL vazio, como SA1/SA2; compartilhamento NÃO CONFIRMADO na TOTVS | CC2 por empresa | Aprovada (Dennis, 2026-12-10) |
 | D108 | Código do município | CC2_CODMUN com 5 dígitos (IBGE sem a UF), chave CC2_EST + CC2_CODMUN (TDN boletim 118756: A1/A2_COD_MUN tam. 05, ExistCpo na CC2; boletim é da localização Colômbia). Resolvida: IBGE de 7 dígitos é enriquecimento da silver, SA1 v1.1 e SA2 mantêm 7 dígitos e a silver padroniza | SA1 v1.2 / SA2 r2 por causa do IBGE | Aprovada (Dennis, 2026-12-10) |
 | D109 | IBGE de 7 dígitos | Gerado na silver (Databricks, Etapa 5): código IBGE da UF + CC2_CODMUN. Sem CC2_ZIBGE na CC2 | Campo customizado CC2_ZIBGE | Aprovada (Dennis, 2026-12-10) |
@@ -140,4 +149,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D125 (D98–D106 são da SA2, ainda não gravadas aqui). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D125 (D98–D106 são da SA2). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
