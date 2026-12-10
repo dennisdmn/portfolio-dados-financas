@@ -1,4 +1,4 @@
-# Modelo de dados — v0.5
+# Modelo de dados — v0.6
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
@@ -12,9 +12,8 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) — v1 aprovada (D35–D39) | M0_CODIGO + M0_CODFIL (EMPFIL na silver, D36) | idx2: M0_CGC; M0_ZCONTR → SM0; M0_CODMUN → CC2 |
 | SA1 | Clientes (com segmento e município) — v1 aprovada (D82–D92) | A1_COD + A1_LOJA | FK: A1_ZCANAL → CTH; A1_ZSEG → SX5 (SG, 3 posições); A1_EST + A1_COD_MUN → CC2; país → SYA |
 | ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, SX5 (SG), CTH, CC2; ZHC_FIM (vazio = vigente) |
-| ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
-| CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | FK: CC2_ZREGIAO → ZRG |
-| SYA | Países — v1 aprovada (D113–D115; 7 países de SA1/SA2) | YA_CODGI | FK: A1_PAIS e A2_PAIS → SYA; região = Exterior (UF EX) → ZRG |
+| CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | CC2_ZREGIAO: domínio de 6 regiões na Premissas da CC2 (ZRG extinta, D138) |
+| SYA | Países — v1 aprovada (D113–D115; 7 países de SA1/SA2) | YA_CODGI | FK: A1_PAIS e A2_PAIS → SYA; região = Exterior (UF EX) = domínio de regiões da CC2 (D138) |
 | SA2 | Fornecedores — v1.1 aprovada (D98–D106, D137): 40 fornecedores (4 representantes da SA3 + 36 em MP, EMB, UTIL, SERV, IND), compartilhada; A2_ZCATEG customizado | A2_COD + A2_LOJA | idx2: A2_CGC; FK: A2_COND → SE4 (compras 013, 014, 016, 017, 018; sem 015); A2_CONTA → CT1; A2_NATUREZ → SED; A2_COD_MUN → CC2; A2_PAIS → SYA; A3_FORNECE (SA3) → SA2 |
 | SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1.2 aprovada (D64–D72, D93–D97, D132–D137): 12 de venda (001–012, canal CTH) + 5 de compra (013, 014, 016, 017, 018; E4_ZCANAL vazio; finalidade = canal vazio, na silver derivar do uso) | E4_CODIGO | usada em A1_COND (venda), A2_COND (compra), F2_COND, E1 (parcelas) |
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
@@ -79,15 +78,12 @@ Removida na v0.2: ZCO (ajustes de cut-off), pela D32.
 | Tabela | Descrição | PK | FK / secundárias |
 |---|---|---|---|
 | ZIV | Séries macro | ZIV_INDICE + ZIV_DATA | ZIX |
-| ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, SX5 (SG), ZRG, SB1 |
+| ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, SX5 (SG), domínio de regiões da CC2 (D138), SB1 |
 | ZOR | Orçamento e forecast mensal (+ ZOR_ITEM e ZOR_CLVL em receita, CPV e despesas variáveis de venda — D31) | ZOR_VERSAO + ZOR_ANOMES + ZOR_FILIAL + ZOR_CONTA + ZOR_CUSTO | ZVR, CT1, CTT, CTD, CTH |
 | ZPR | Premissas versionadas (com justificativa e **limites de materialidade**) | ZPR_VERSAO + ZPR_ID | ZVR |
-| ZAJ | Ajustes de gestores (saving, imprevisto, remanejamento, pedido de verba) | ZAJ_ID + ZAJ_ANOMES | ZGE, ZVR (origem e destino), CT1, CTT; status (sem alçada, D125) |
-| ZSV | Pipeline de savings (prometido x realizado) | ZSV_ID + ZSV_ANOMES | ZGE, ZAJ |
-| ZPA | Metas e plano de ação | ZPA_ID | ZGE |
 | ZCX | Projetos de CAPEX | ZCX_PROJ | SM0 |
 | ZCF | Fluxo do CAPEX (TIR, VPL, payback) | ZCX_PROJ + ZCF_ANOMES | ZCX |
-| ZJD | Justificativas de desvios (ver seção 5) | ZJD_ID | ver seção 5 |
+| ZJD | Justificativas de desvios, enxuta (D141; seção 5); ZAJ, ZSV e ZPA extintas (D139, D140) | ZJD_ID | ver seção 5 |
 
 ## 5. ZJD — Justificativas de desvios
 Grão: desvio (mês × conta × centro de custo × par de versões) × efeito. Um desvio pode ter várias linhas.
@@ -100,7 +96,7 @@ Grão: desvio (mês × conta × centro de custo × par de versões) × efeito. U
 | ZJD_VERSAO_BASE, ZJD_VERSAO_COMP | FK → ZVR |
 | ZJD_ITEM e ZJD_CLVL (receita, CPV e despesas variáveis de venda — D31) | FK → CTD (proxy de produto) e CTH (canal) |
 | ZJD_GESTOR, ZJD_REVISOR | FK → ZGE |
-| ZJD_AJUSTE, ZJD_PLANOACAO | FK → ZAJ, ZPA |
+| ZJD_PLANOACAO | Texto livre do plano de ação (ZPA extinta, D140); ZJD_AJUSTE removido (ZAJ extinta, D139) |
 | ZJD_TABORIG + ZJD_CHAVEORIG | Referência ao documento de origem (drill-through) |
 | ZJD_VLRBASE, ZJD_VLRCOMP, ZJD_DESVIO, ZJD_VLRJUST | Valores (foto do desvio e parcela explicada) |
 | ZJD_EFEITO | Volume, preço/taxa, custo variável, custo fixo, timing, evento, mix, câmbio, reclassificação |
@@ -125,7 +121,7 @@ aging das pendentes por gestor.
 ## 6. Ligações principais
 - Receita e custo: SD2 → SB1/SA1/CTH/SF4 → CT2 (CT2_ORIGEM) → CT1/CTT.
 - Caixa: SE1 e SE2 → SE5 (baixa) → SED (classe do DFC).
-- Orçamento: ZOR e ZDR → ZVR (versão); ZAJ muda a versão.
+- Orçamento: ZOR e ZDR → ZVR (versão); ajuste de gestor = nova versão no ZVR (ZAJ extinta, D139).
 - Drill-through no Power BI: CT3/CTI → CT2 → documento de origem (SD2, SD1, SD3); desvio → ZJD.
 
 ## 7. Relações a modelar na silver e no Power BI (D45)
@@ -142,7 +138,7 @@ No Excel, cada dimensão é um arquivo próprio; abas de referência só copiam 
 | SB1.B1_ZEMPFI | SM0.EMPFIL | N:N | Estabelecimentos que usam o item (D55); o campo aceita lista ("0101;0102"): na silver, explodir em tabela ponte SB1 × SM0 |
 | SB1.B1_ZSKUMA | SB1.B1_COD | N:1 | Mercadoria de revenda (ME) → produto acabado (PA) de origem (D56) |
 | SB1.B1_CONTA | CT1.CT1_CONTA | N:1 | Conta de estoque (grupo 1103) |
-| Fatos (CT2, CT3, CTI, ZOR, ZJD, ZAJ) | CT1, CTT, SM0 (EMPFIL) | N:1 | Esquema estrela; dimensões filtram os fatos |
+| Fatos (CT2, CT3, CTI, ZOR, ZJD) | CT1, CTT, SM0 (EMPFIL) | N:1 | Esquema estrela; dimensões filtram os fatos |
 
 Orçado × realizado (D126): usa as tabelas nativas do SIGAPCO (TDN, lista de tabelas pageId 271667086): AK5 contas orçamentárias, AK6 classes, AK1 planilha, AK3 estrutura, AK2 itens, AKE revisões, AKD lançamentos (movimentos e realizado), AL2 tipos de saldo, com CTT e CT1. O responsável por centro vem da CTT (CTT_RESP → ZGE). Alçada de aprovação (SAL/SAK em Compras; ALK/ALL/ALM no PCO) fora do escopo (D125). Campos dessas tabelas NÃO CONFIRMADOS: só os nomes foram lidos no TDN.
 

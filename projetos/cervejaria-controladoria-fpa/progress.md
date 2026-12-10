@@ -26,7 +26,7 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - Releases não publicadas: `etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1` (o Dennis roda o `gh release`; ver `HANDOFF.md`, seção 7).
 - SA1: códigos IBGE (38 municípios) e Bacen (países) NÃO conferidos contra as tabelas oficiais; confirmar na CC2 completa e na SYA.
 - Fiscal simplificado por decisão do Dennis: portfólio sem detalhamento técnico fiscal excessivo (SE4 sem acréscimo financeiro, SA1 sem substituição tributária, sem natureza financeira até a SED).
-- Dimensões por fazer: CTH (canais 1–4) e SX5 SG (segmentos 101–408) no lugar de ZCN e ZSG, ZRG (1–6), ZHC, SF4.
+- Dimensões por fazer: CTH (canais 1–4) e SX5 SG (segmentos 101–408) no lugar de ZCN e ZSG, ZHC, SF4.
 - Roteiro CTB da consolidação: a confirmar (D38 e nota em `docs/modelo_dados.md`).
 
 ## Log
@@ -54,3 +54,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-10: SA2 v1 aprovada (40 fornecedores: 4 representantes da SA3 + 36 por categoria MP/EMB/UTIL/SERV/IND; cadastro compartilhado; D98–D106; 12 checagens OK). A2_NATUREZ liga à SED v1 e nenhum código mudou (D124); texto da D104 ajustado. Campos A2_* além de 10 NÃO CONFIRMADOS na TOTVS (D105). Pendente: SE4 v1.2 com condições de compra 013–018 (D103). Arquivo SA2_fornecedores_v1.xlsx em excel/ e na pasta excel do Drive; gerador gera_sa2.py em excel/scripts/. Release etapa-2-sa2-v1 não publicada.
 - 2026-12-10: CTH v1 e SX5 v1 aprovadas (4 canais e 8 segmentos; D127–D131; sem ZCN nem ZSG). Confirmado na TDN: chave e campos da CTH, CT2_CLVLDB/CT2_CLVLCR (não CT2_CLVL), campos da SX5. NÃO CONFIRMADO: máscara e compartilhamento da CTH, código SG. Checagens de FK de SA1, SE4 e SA3 sem divergência. Arquivos CTH_classes_valor_v1.xlsx e SX5_segmentos_v1.xlsx em excel/ e na pasta excel do Drive; gerador gera_cth_sx5.py em excel/scripts/. Release não publicada.
 - 2026-12-10: SE4 v1.2 aprovada (17 condições: 12 de venda + 5 de compra; 015 descartado sem renumerar; D132–D137) e SA2 v1.1 aprovada (5 fornecedores 015 → 016; condição padrão da EMB 016). 10 checagens OK + ALERTA SE1 na SE4; 12 OK na SA2. SE4 v1.1 e SA2 v1 substituídas. Arquivos SE4_condicoes_pagamento_v1.2.xlsx e SA2_fornecedores_v1.1.xlsx em excel/ e na pasta excel do Drive; scripts de edição edita_se4_v12.py e edita_sa2_v11.py em excel/scripts/. Releases não publicadas.
+- 2026-12-10: Cortes aprovados (D138–D141): ZRG, ZAJ, ZSV e ZPA extintas; ZJD mantida enxuta (fato da Etapa 3, não construída). CC2 v1.1 e SA1 v1.2 (só texto, ZRG virou domínio; 11 checagens CC2 com o ALERTA antigo de 6 municípios sem uso; SA1 14 OK). modelo_dados v0.6. Gerador excel/scripts/edita_zrg_d138.py. Dimensões ainda listadas por fazer em progress.md: ZHC, SF4 (decidir se fecham a Etapa 2).
