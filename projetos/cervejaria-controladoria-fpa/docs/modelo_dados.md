@@ -1,18 +1,17 @@
-# Modelo de dados — v0.4
+# Modelo de dados — v0.5
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
 (SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
 Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
-Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8.
+Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97).
 
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
 |---|---|---|---|
 | SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) — v1 aprovada (D35–D39) | M0_CODIGO + M0_CODFIL (EMPFIL na silver, D36) | idx2: M0_CGC; M0_ZCONTR → SM0; M0_CODMUN → CC2 |
-| SA1 | Clientes (com segmento e município) — v1 aprovada (D82–D92) | A1_COD + A1_LOJA | FK: A1_ZCANAL → ZCN; A1_ZSEG → ZSG; A1_EST + A1_COD_MUN → CC2; país → SYA |
-| ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, ZSG, CC2; ZHC_FIM (vazio = vigente) |
-| ZSG | Segmentos de cliente (8), subordinados ao canal | ZSG_CODIGO | FK: ZSG_CANAL → ZCN |
+| SA1 | Clientes (com segmento e município) — v1 aprovada (D82–D92) | A1_COD + A1_LOJA | FK: A1_ZCANAL → CTH; A1_ZSEG → SX5 (SG, 3 posições); A1_EST + A1_COD_MUN → CC2; país → SYA |
+| ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, SX5 (SG), CTH, CC2; ZHC_FIM (vazio = vigente) |
 | ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
 | CC2 | Municípios (UF, código IBGE) | CC2_EST + CC2_CODMUN | FK: CC2_REGIAO → ZRG |
 | SYA | Países (exportação) | YA_CODGI | FK: região = Exterior → ZRG |
@@ -22,17 +21,16 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
-| SX5 | Tabelas genéricas: CFOP, CST, natureza | X5_TABELA + X5_CHAVE | — |
+| SX5 | Tabelas genéricas: CFOP, CST, natureza e SG (segmentos de cliente; chave de 3 posições = canal + segmento; D94) | X5_TABELA + X5_CHAVE | 1ª posição de X5_CHAVE → CTH_CLVL |
 | CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
 | CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE; CTT_ZEMPFI → SM0 (EMPFIL) |
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
-| CTH | Classe de valor = canal na contabilidade (mesmo código de ZCN) | CTH_CLVL | FK: → ZCN |
+| CTH | Classe de valor = canal de venda (códigos 1–4; D93), também a classe dos lançamentos | CTH_CLVL | — |
 | CTS | Layout de BP, DRE e DFC (visões) | CTS_CODPLA + CTS_ORDEM | faixa de contas → CT1 |
 | SED | Naturezas financeiras (classe do DFC) | ED_CODIGO | — |
 | SA6 | Bancos | A6_COD + A6_AGENCIA + A6_NUMCON | — |
 | SM2 | PTAX diário | M2_DATA | — |
 | SN1 | Ativo imobilizado (cadastro) | N1_FILIAL + N1_CBASE + N1_ITEM | FK: filial → SM0 |
-| ZCN | Canais de venda | ZCN_CODIGO | — |
 | ZGE | Gestores — v1 aprovada (D46–D52): 18 gestores, 4 níveis, alçada por nível | ZGE_CODIGO | FK: ZGE_CUSTO → CTT; ZGE_SUPER → ZGE |
 | ZVR | Versões e cenários (ORC, FC 3+9, REAL...) | ZVR_CODIGO | — |
 | ZOC | Contas orçamentárias e pacotes | ZOC_CODIGO | — |
@@ -81,7 +79,7 @@ Removida na v0.2: ZCO (ajustes de cut-off), pela D32.
 | Tabela | Descrição | PK | FK / secundárias |
 |---|---|---|---|
 | ZIV | Séries macro | ZIV_INDICE + ZIV_DATA | ZIX |
-| ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, ZSG, ZRG, SB1 |
+| ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, SX5 (SG), ZRG, SB1 |
 | ZOR | Orçamento e forecast mensal (+ ZOR_ITEM e ZOR_CLVL em receita, CPV e despesas variáveis de venda — D31) | ZOR_VERSAO + ZOR_ANOMES + ZOR_FILIAL + ZOR_CONTA + ZOR_CUSTO | ZVR, CT1, CTT, CTD, CTH |
 | ZPR | Premissas versionadas (com justificativa e **limites de materialidade**) | ZPR_VERSAO + ZPR_ID | ZVR |
 | ZAJ | Ajustes de gestores (saving, imprevisto, remanejamento, pedido de verba) | ZAJ_ID + ZAJ_ANOMES | ZGE, ZVR (origem e destino), CT1, CTT; status e alçada |
@@ -125,7 +123,7 @@ aging das pendentes por gestor.
 - Regiões iniciais (6): Grande SP; Interior e litoral de SP; Sudeste (exceto SP); Sul; Centro-Oeste/Nordeste/Norte; Exterior.
 
 ## 6. Ligações principais
-- Receita e custo: SD2 → SB1/SA1/ZCN/SF4 → CT2 (CT2_ORIGEM) → CT1/CTT.
+- Receita e custo: SD2 → SB1/SA1/CTH/SF4 → CT2 (CT2_ORIGEM) → CT1/CTT.
 - Caixa: SE1 e SE2 → SE5 (baixa) → SED (classe do DFC).
 - Orçamento: ZOR e ZDR → ZVR (versão); ZAJ muda a versão.
 - Drill-through no Power BI: CT3/CTI → CT2 → documento de origem (SD2, SD1, SD3); desvio → ZJD.

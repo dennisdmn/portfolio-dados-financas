@@ -68,12 +68,12 @@
 | D64 | Condições de pagamento (SE4) | 12 condições 001–012 (4 canais da D03 e prazos da D29); 013–099 reservados | Uma condição por cliente | Aprovada (Dennis, 2026-12-09) |
 | D65 | SE4 tipo 1 | Só tipo 1 do Protheus: prazos em dias corridos em E4_COND, até 3 parcelas iguais; tipos 2–9 não verificados | Tipos 2–9 | Aprovada (Dennis, 2026-12-09) |
 | D66 | SE4 compartilhada | E4_FILIAL vazio (mesmo critério de CT1, CTT e ZGE) | SE4 por filial | Aprovada (Dennis, 2026-12-09) |
-| D67 | Canal na SE4 | Campo customizado E4_ZCANAL (FK ZCN) com prazo máximo por canal em Premissas | Sem canal na SE4 | Aprovada (Dennis, 2026-12-09) |
+| D67 | Canal na SE4 | Campo customizado E4_ZCANAL (FK CTH desde D93) com prazo máximo por canal em Premissas | Sem canal na SE4 | Aprovada (Dennis, 2026-12-09) |
 | D68 | Cartão de crédito | 30 dias, recebível da adquirente (110201003); taxa da adquirente é despesa variável (D31), fora da SE4 | Taxa em E4_ACRSFIN | Aprovada (Dennis, 2026-12-09) |
 | D69 | Acréscimo financeiro | E4_ACRSFIN = 0; juro embutido no preço de lista | Juro de 1% a.m. | Aprovada (Dennis, 2026-12-09) |
 | D70 | Exportação na SE4 | 60 dias (câmbio a prazo) ou antecipada; moeda e câmbio na SE1/SM2 (Etapa 3) | Moeda na SE4 | Aprovada (Dennis, 2026-12-09) |
 | D71 | Prazo médio contratado | Média simples das parcelas; base de comparação com o PMR real (SE1/SE5) | Ponderar por valor | Aprovada (Dennis, 2026-12-09) |
-| D72 | Códigos de canal | 1 Distribuidores, 2 Bares e restaurantes, 3 Taproom e e-commerce, 4 Exportação (propostos; ZCN a construir) | Siglas alfabéticas | Aprovada (Dennis, 2026-12-09) |
+| D72 | Códigos de canal | 1 Distribuidores, 2 Bares e restaurantes, 3 Taproom e e-commerce, 4 Exportação (propostos; agora são CTH_CLVL, D93) | Siglas alfabéticas | Aprovada (Dennis, 2026-12-09) |
 | D73 | Elenco da SA3 | 11 vendedores: taproom e e-commerce (pontos de venda direta), 2 key accounts de distribuidores, 6 de bares (3 externos, 3 internos) e 1 agente de exportação | Um vendedor por cliente | Aprovada (Dennis, 2026-12-09) |
 | D74 | SA3 compartilhada | A3_FILIAL vazio, com A3_ZEMPFI (empresa de lotação) | SA3 por filial | Aprovada (Dennis, 2026-12-09) |
 | D75 | Comissão na baixa | A3_ALEMISS = 0 e A3_ALBAIXA = 100 (D30), soma verificada por checagem | Comissão na emissão | Aprovada (Dennis, 2026-12-09) |
@@ -94,6 +94,11 @@
 | D90 | Exportação na SA1 | A1_EST = EX, A1_COD_MUN = 99999, A1_PAIS pelo código Bacen, sem CGC; região 6 (Exterior) | Município fictício no exterior | Aprovada (Dennis, 2026-12-09) |
 | D91 | Intercompany fora da SA1 | Empresas do grupo (Matriz → subsidiária) não são clientes da SA1 na v1; ficam na ZIC. Se a NF intercompany entrar na SF2, a SA1 ganha uma linha para a 0201 | Cadastrar a 0201 como cliente da 0101 | Aprovada (Dennis, 2026-12-09) |
 | D92 | A1_NATUREZ | Fora da v1; entra com a SED | Natureza fixa digitada | Aprovada (Dennis, 2026-12-09) |
+| D93 | Canal na classe de valor | Canal = CTH_CLVL (códigos 1–4); ZCN extinta. Limite a prazo, prazo máximo e teto de comissão ficam em Premissas | Manter ZCN | Aprovada (Dennis, 2026-12-10) |
+| D94 | Segmento na SX5 | Segmentos em tabela genérica SX5 (código SG provisório), chave de 3 posições = canal + segmento (ex.: 306); ZSG extinta | Manter ZSG | Aprovada (Dennis, 2026-12-10) |
+| D95 | Campos de canal e segmento | A1_ZSEG, ZHC_SEGMENTO e ZDR_SEGMENTO passam de 2 para 3 posições; A1_ZCANAL, E4_ZCANAL e A3_ZCANAL mantêm o nome e apontam para a CTH | Renomear todos os campos | Aprovada (Dennis, 2026-12-10) |
+| D96 | Hierarquia canal → segmento | Mantida pela 1ª posição da chave; checagem A1_ZCANAL = 1ª posição de A1_ZSEG | Segmento também na CTH via Cl. Superior | Aprovada (Dennis, 2026-12-10) |
+| D97 | Revisões das dimensões | v1 preservadas; SA1, SE4 e SA3 ganham v1.1 (Drive e project-files) | Alterar as v1 | Aprovada (Dennis, 2026-12-10) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -117,4 +122,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D93. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D98. Estado atual e pendências: `HANDOFF.md` e `progress.md`.

@@ -6,7 +6,7 @@ sem acesso às conversas anteriores. Leia este arquivo inteiro antes de agir.
 ## 1. Ordem de leitura
 1. `HANDOFF.md` (este arquivo): estado atual, como trabalhar, armadilhas.
 2. `agents.md`: papel, portões de aprovação, regras de construção (Excel, SQL, Python, GitHub).
-3. `memory.md`: decisões D01–D92, premissas P01–P09, glossário. Consulte pelo ID.
+3. `memory.md`: decisões D01–D97, premissas P01–P09, glossário. Consulte pelo ID.
 4. `progress.md`: etapa atual, pendências e log por data.
 5. `docs/modelo_dados.md`: dimensões, fatos, PK/FK e relações para a silver e o Power BI.
 
@@ -15,7 +15,7 @@ Precedência: instrução do Dennis na conversa > `agents.md` > `memory.md` > `p
 ## 2. Quem é quem
 - Dennis (GitHub `dennisdmn`): dono do projeto. Revisa e aprova. Fala português do Brasil.
 - Agente: constrói, valida e registra (D20). Não aprova nada sozinho.
-- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D93**).
+- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D98**).
 
 ## 3. Estado atual (2026-12-09)
 Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release publicada:
@@ -34,7 +34,7 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); ZCN (1–4), ZSG (01–08), ZRG (1–6), CC2, SYA e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); CTH com os 4 canais e SX5 SG com os 8 segmentos (D93–D97; sem ZCN nem ZSG), ZRG (1–6), CC2, SYA e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 

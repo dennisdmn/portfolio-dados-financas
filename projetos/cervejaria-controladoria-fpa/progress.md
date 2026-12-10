@@ -26,7 +26,7 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - Releases não publicadas: `etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1` (o Dennis roda o `gh release`; ver `HANDOFF.md`, seção 7).
 - SA1: códigos IBGE (38 municípios) e Bacen (países) NÃO conferidos contra as tabelas oficiais; confirmar na CC2 completa e na SYA.
 - Fiscal simplificado por decisão do Dennis: portfólio sem detalhamento técnico fiscal excessivo (SE4 sem acréscimo financeiro, SA1 sem substituição tributária, sem natureza financeira até a SED).
-- Dimensões por fazer: SA2 (códigos 000001–000004 já reservados na SA3), ZCN (códigos 1–4), ZSG (01–08), ZRG (1–6), CC2, SYA, ZHC, SED, SF4.
+- Dimensões por fazer: SA2 (códigos 000001–000004 já reservados na SA3), CTH (canais 1–4) e SX5 SG (segmentos 101–408) no lugar de ZCN e ZSG, ZRG (1–6), CC2, SYA, ZHC, SED, SF4.
 - Roteiro CTB da consolidação: a confirmar (D38 e nota em `docs/modelo_dados.md`).
 
 ## Log
@@ -47,3 +47,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-07: releases etapa-2-ct1-v1.2 e etapa-2-sb1-v1 publicadas (7 releases da Etapa 2 conferidas). Documentação de handoff: `HANDOFF.md` criado; `agents.md`, `progress.md`, `memory.md`, `docs/modelo_dados.md` e READMEs atualizados para outro agente retomar sem contexto.
 - 2026-12-09: SE4 v1 aprovada (12 condições por canal; D64–D72) e SA3 v1 aprovada (11 vendedores, comissão na baixa; D73–D81). Arquivos SE4_condicoes_pagamento_v1.xlsx e SA3_vendedores_v1.xlsx na pasta excel/ do Drive; geradores gera_se4.py e gera_sa3.py em excel/scripts/. Releases etapa-2-se4-v1 e etapa-2-sa3-v1 ainda não publicadas. Códigos de canal 1–4 propostos para a ZCN (D72). Próxima: SA1.
 - 2026-12-09: SA1 v1 aprovada (93 linhas, 90 clientes; cadastro compartilhado entre filiais; D82–D92). Arquivo SA1_clientes_v1.xlsx na pasta excel/ do Drive; gerador gera_sa1.py em excel/scripts/. Premissas fixadas: P05 janela 2024–2026 real, 2027 orçamento, 2028–2029 forecast; P06 CBS 10,5%; P07 IBS 18,7%; P08 IS cerveja 4,2%; P09 IPI zero em 2027. Nota de consolidação (CTBA220, MV_CONSOLD) em `docs/modelo_dados.md` seção 8. Encerrado o dia; retoma em 2026-12-10.
+- 2026-12-10: D93–D97 aprovadas (canal na CTH, segmento na SX5 tabela SG). Revisões SA1, SE4 e SA3 v1.1 no Drive; proposta em CANAL_SEGMENTO_CTH_SX5_r3.xlsx. Fontes oficiais lidas: TDN (SX5, compartilhamento da SX5, classe de valor) e Central de Atendimento (CTBA060). Não confirmado: máscara e compartilhamento da CTH, código da tabela SX5, uso em CT2_CLVL. Releases v1.1 não publicadas.
