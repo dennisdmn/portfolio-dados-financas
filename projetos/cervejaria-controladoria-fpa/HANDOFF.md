@@ -34,7 +34,7 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); CTH com os 4 canais e SX5 SG com os 8 segmentos (D93–D97; sem ZCN nem ZSG), ZRG (1–6), CC2, SYA e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+SA2 (fornecedores; códigos 000001–000004 já reservados na SA3); CTH com os 4 canais e SX5 SG com os 8 segmentos (D93–D97; sem ZCN nem ZSG), ZRG (1–6) e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 

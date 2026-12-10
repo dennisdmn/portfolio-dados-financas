@@ -108,6 +108,15 @@
 | D113 | SYA compartilhada | YA_FILIAL vazio, como SA1/SA2/CC2; compartilhamento NÃO CONFIRMADO na TOTVS | SYA por empresa | Aprovada (Dennis, 2026-12-10) |
 | D114 | Escopo e campos da SYA | Só os 7 países de SA1/SA2 (BR, US, PT, AR, UY, PY, DE) e campos nativos YA_FILIAL, YA_CODGI, YA_SIGLA, YA_DESCR (TDN TSS0076 e buscas); exportação entra quando houver cliente de fato; flags e regiões na silver | 21 países com exportação especulativa; campos Z | Aprovada (Dennis, 2026-12-10) |
 | D115 | Código do país | Bacen de 3 dígitos (105 Brasil), já usado em A1_PAIS/A2_PAIS; YA_SISEXP não preenchido. Códigos Bacen e siglas ISO NÃO VERIFICADOS online | Código ISO numérico | Aprovada (Dennis, 2026-12-10) |
+| D116 | SED compartilhada | ED_FILIAL vazio, como SA1/SA2/CC2; compartilhamento NÃO CONFIRMADO na TOTVS | SED por empresa | Aprovada (Dennis, 2026-12-10) |
+| D117 | Máscara e grupos | MV_MASCNAT=122 (9.99.99): 1 Receitas, 2 Pagamentos operacionais, 3 Financiamento, 4 Investimentos, 5 Transferências; preserva os códigos 2.01.01–2.05.01 da SA2 (TDN FINA010) | Máscara plana ou 4 níveis | Aprovada (Dennis, 2026-12-10) |
+| D118 | Sintéticas e analíticas | ED_TIPO + ED_PAI com MV_NATSINT=1: 38 naturezas, 21 analíticas. Nomes ED_* além de ED_CODIGO, ED_DEBITO e ED_CREDIT NÃO CONFIRMADOS | Só analíticas | Aprovada (Dennis, 2026-12-10) |
+| D119 | Receitas por canal | 1.01.01–1.01.04 = canais 1–4 da CTH; ligação na silver | Campo de canal na SED | Aprovada (Dennis, 2026-12-10) |
+| D120 | ED_CONTA | Só em 7 naturezas com conta única na CT1 v1.2; as demais definidas na silver | Mapear toda natureza | Aprovada (Dennis, 2026-12-10) |
+| D121 | ED_ZDFC (customizado) | O/I/F/T/E. Juros pagos = F; rendimento de aplicação que não é equivalente de caixa = I; CDB com liquidez diária = E (sem linha própria na DFC). CPC 03 (R2) itens 31–33 | DFC só pela conta | Aprovada (Dennis, 2026-12-10) |
+| D122 | Retenções | Sem naturezas de IRF, ISS e INSS (MV_IRF, MV_ISS, MV_INSS) nem detalhe fiscal; entram se contas a pagar pedir | Modelar retenções | Aprovada (Dennis, 2026-12-10) |
+| D123 | Fonte TOTVS da SED | TDN "Naturezas - FINA010 - Financeiro - P12" lido no navegador do Dennis; domínios 0–3 de uso e 1/2 de tipo NÃO CONFIRMADOS (conferir na SX3) | Propor sem conferir | Aprovada (Dennis, 2026-12-10) |
+| D124 | Impacto na SA2 | Nenhum A2_NATUREZ muda; só o texto da D104 da SA2 passa a dizer que a SED está definida (ajuste na revisão da SA2) | Trocar os códigos da SA2 | Aprovada (Dennis, 2026-12-10) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -131,4 +140,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D116 (D98–D106 são da SA2, ainda não gravadas aqui). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D125 (D98–D106 são da SA2, ainda não gravadas aqui). Estado atual e pendências: `HANDOFF.md` e `progress.md`.

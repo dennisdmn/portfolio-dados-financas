@@ -27,7 +27,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
 | CTH | Classe de valor = canal de venda (códigos 1–4; D93), também a classe dos lançamentos | CTH_CLVL | — |
 | CTS | Layout de BP, DRE e DFC (visões) | CTS_CODPLA + CTS_ORDEM | faixa de contas → CT1 |
-| SED | Naturezas financeiras (classe do DFC) | ED_CODIGO | — |
+| SED | Naturezas financeiras — v1 aprovada (D116–D124): 38 naturezas, 21 analíticas, máscara 9.99.99; ED_ZDFC = grupo do DFC | ED_CODIGO | FK: ED_PAI → SED; ED_CONTA → CT1 (7 naturezas); A2_NATUREZ (SA2) → SED; receitas 1.01.01–04 ↔ CTH 1–4 (silver) |
 | SA6 | Bancos | A6_COD + A6_AGENCIA + A6_NUMCON | — |
 | SM2 | PTAX diário | M2_DATA | — |
 | SN1 | Ativo imobilizado (cadastro) | N1_FILIAL + N1_CBASE + N1_ITEM | FK: filial → SM0 |
