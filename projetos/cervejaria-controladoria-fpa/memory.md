@@ -105,6 +105,9 @@
 | D110 | Escopo da CC2 | 42 municípios usados em SA1/SA2/SM0 + Exterior (43 linhas); códigos IBGE não conferidos online, dígito verificador validado por fórmula | Carga completa de 5.570 municípios | Aprovada (Dennis, 2026-12-10) |
 | D111 | Região no município | CC2_ZREGIAO (1–6) como FK da ZRG, ainda a construir | Região só na SA1 | Aprovada (Dennis, 2026-12-10) |
 | D112 | Exterior | CC2_EST = EX, CC2_CODMUN = 99999; países na SYA. NÃO CONFIRMADO na TOTVS | Países na CC2 | Aprovada (Dennis, 2026-12-10) |
+| D113 | SYA compartilhada | YA_FILIAL vazio, como SA1/SA2/CC2; compartilhamento NÃO CONFIRMADO na TOTVS | SYA por empresa | Aprovada (Dennis, 2026-12-10) |
+| D114 | Escopo e campos da SYA | Só os 7 países de SA1/SA2 (BR, US, PT, AR, UY, PY, DE) e campos nativos YA_FILIAL, YA_CODGI, YA_SIGLA, YA_DESCR (TDN TSS0076 e buscas); exportação entra quando houver cliente de fato; flags e regiões na silver | 21 países com exportação especulativa; campos Z | Aprovada (Dennis, 2026-12-10) |
+| D115 | Código do país | Bacen de 3 dígitos (105 Brasil), já usado em A1_PAIS/A2_PAIS; YA_SISEXP não preenchido. Códigos Bacen e siglas ISO NÃO VERIFICADOS online | Código ISO numérico | Aprovada (Dennis, 2026-12-10) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -128,4 +131,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D113 (D98–D106 são da SA2, ainda não gravadas aqui). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D116 (D98–D106 são da SA2, ainda não gravadas aqui). Estado atual e pendências: `HANDOFF.md` e `progress.md`.

@@ -14,7 +14,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, SX5 (SG), CTH, CC2; ZHC_FIM (vazio = vigente) |
 | ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
 | CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | FK: CC2_ZREGIAO → ZRG |
-| SYA | Países (exportação) | YA_CODGI | FK: região = Exterior → ZRG |
+| SYA | Países — v1 aprovada (D113–D115; 7 países de SA1/SA2) | YA_CODGI | FK: A1_PAIS e A2_PAIS → SYA; região = Exterior (UF EX) → ZRG |
 | SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
 | SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1 aprovada (D64–D72) | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
