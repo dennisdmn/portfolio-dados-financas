@@ -21,11 +21,11 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
-| SX5 | Tabelas genéricas: CFOP, CST, natureza e SG (segmentos de cliente; chave de 3 posições = canal + segmento; D94) | X5_TABELA + X5_CHAVE | 1ª posição de X5_CHAVE → CTH_CLVL |
+| SX5 | Tabelas genéricas: CFOP, CST, natureza e SG (segmentos de cliente — v1 aprovada, 8 segmentos, D130–D131; código SG provisório; chave de 3 posições = canal + segmento; D94) | X5_TABELA + X5_CHAVE | 1ª posição de X5_CHAVE → CTH_CLVL |
 | CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
 | CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE (CTT_RESP é campo customizado, sem equivalente nativo confirmado, D126); CTT_ZEMPFI → SM0 (EMPFIL) |
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
-| CTH | Classe de valor = canal de venda (códigos 1–4; D93), também a classe dos lançamentos | CTH_CLVL | — |
+| CTH | Classe de valor = canal de venda — v1 aprovada (D127–D129): 4 classes analíticas 1–4, compartilhada; lançamentos ligam por CT2_CLVLDB/CT2_CLVLCR (não CT2_CLVL) | CTH_FILIAL + CTH_CLVL | — |
 | CTS | Layout de BP, DRE e DFC (visões) | CTS_CODPLA + CTS_ORDEM | faixa de contas → CT1 |
 | SED | Naturezas financeiras — v1 aprovada (D116–D124): 38 naturezas, 21 analíticas, máscara 9.99.99; ED_ZDFC = grupo do DFC | ED_CODIGO | FK: ED_PAI → SED; ED_CONTA → CT1 (7 naturezas); A2_NATUREZ (SA2) → SED; receitas 1.01.01–04 ↔ CTH 1–4 (silver) |
 | SA6 | Bancos | A6_COD + A6_AGENCIA + A6_NUMCON | — |
