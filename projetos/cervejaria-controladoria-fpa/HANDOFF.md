@@ -25,7 +25,7 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 | CT1 plano de contas | v1.2 | `CT1_plano_contas_v1.2.xlsx` | `etapa-2-ct1-v1.2` | D33, D34, D40, D53 | 288 contas (287 da v1 + 110301006); máscara 11223; grupos 1 Ativo, 2 Passivo/PL, 3 Receitas, 4 Custos, 5 Despesas, 6 Financeiro e IR; CMV da revenda em 4105 |
 | SM0 empresas e filiais | v1 | `SM0_empresas_filiais_v1.xlsx` | `etapa-2-sm0-v1` | D35–D39 | 0101 Matriz Campinas/SP, 0102 Filial Ribeirão Preto/SP, 0201 Subsidiária comercial São Paulo/SP; empresa 01 Lucro Real, 02 Presumido; chave EMPFIL |
 | CTT centros de custo | v1 | `CTT_centros_custo_v1.xlsx` | `etapa-2-ctt-v1` | D41–D45 | 48 centros (28 analíticos), máscara 1-2-3; lotação em CTT_ZEMPFI; centros de lucro 301101/301201/301301 |
-| ZGE gestores | v1 | `ZGE_gestores_v1.xlsx` | `etapa-2-zge-v1` | D46–D52 | 18 gestores, 4 níveis, alçada por nível; aprovação por CTT_RESP com escalada por ZGE_SUPER (como no Protheus) |
+| ZGE gestores | v2 (cadastro mínimo, sem alçada) | `ZGE_gestores_v2.xlsx` | (a publicar: `etapa-2-zge-v2`); v1 = `etapa-2-zge-v1` (histórico) | D46–D52, D125, D126 | 18 gestores: código, nome, cargo, lotação, e-mail, usuário; sem níveis, limites nem ZGE_SUPER; CTT_RESP é campo customizado (D126) |
 | SB1 produtos | v1 | `SB1_produtos_v1.xlsx` | `etapa-2-sb1-v1` | D54–D63 | 62 itens: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME; B1_ZPERF liga ao Configurador de Tributos; cronograma LC 214/2025 em Premissas |
 | SE4 condições de pagamento | v1 | `SE4_condicoes_pagamento_v1.xlsx` | (a publicar) | D64–D72 | 12 condições 001–012 por canal (D03/D29); só tipo 1 (dias corridos, até 3 parcelas); E4_ZCANAL → ZCN (códigos 1–4 propostos); cartão 30 dias; juros em zero |
 | SA3 vendedores | v1 | `SA3_vendedores_v1.xlsx` | (a publicar) | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
@@ -79,7 +79,7 @@ cd excel/scripts
 python3 gera_ct1.py CT1_plano_contas_v1.2.xlsx
 python3 gera_sm0.py SM0_empresas_filiais_v1.xlsx
 python3 gera_ctt.py CTT_centros_custo_v1.xlsx
-python3 gera_zge.py CTT_centros_custo_v1.xlsx ZGE_gestores_v1.xlsx v1   # lê a CTT
+python3 gera_zge.py CTT_centros_custo_v1.xlsx ZGE_gestores_v2.xlsx v2   # lê a CTT (v1: gera_zge_v1.py)
 python3 gera_sb1.py CT1_plano_contas_v1.2.xlsx SB1_produtos_v1.xlsx v1  # lê a CT1
 python3 gera_se4.py SE4_condicoes_pagamento_v1.xlsx v1
 python3 gera_sa3.py ZGE_gestores_v1.xlsx SA3_vendedores_v1.xlsx v1       # lê a ZGE

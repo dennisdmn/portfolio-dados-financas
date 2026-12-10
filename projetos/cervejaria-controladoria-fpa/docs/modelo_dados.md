@@ -4,7 +4,7 @@ Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave e
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
 (SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
 Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
-Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97).
+Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97). v0.6 (2026-12-10): ZGE v2 mínima sem alçada nem hierarquia (D125); CTT_RESP customizado e mapa nativo do orçamento (D126, seção 7).
 
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
@@ -23,7 +23,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
 | SX5 | Tabelas genéricas: CFOP, CST, natureza e SG (segmentos de cliente; chave de 3 posições = canal + segmento; D94) | X5_TABELA + X5_CHAVE | 1ª posição de X5_CHAVE → CTH_CLVL |
 | CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
-| CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE; CTT_ZEMPFI → SM0 (EMPFIL) |
+| CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE (CTT_RESP é campo customizado, sem equivalente nativo confirmado, D126); CTT_ZEMPFI → SM0 (EMPFIL) |
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
 | CTH | Classe de valor = canal de venda (códigos 1–4; D93), também a classe dos lançamentos | CTH_CLVL | — |
 | CTS | Layout de BP, DRE e DFC (visões) | CTS_CODPLA + CTS_ORDEM | faixa de contas → CT1 |
@@ -31,7 +31,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SA6 | Bancos | A6_COD + A6_AGENCIA + A6_NUMCON | — |
 | SM2 | PTAX diário | M2_DATA | — |
 | SN1 | Ativo imobilizado (cadastro) | N1_FILIAL + N1_CBASE + N1_ITEM | FK: filial → SM0 |
-| ZGE | Gestores — v1 aprovada (D46–D52): 18 gestores, 4 níveis, alçada por nível | ZGE_CODIGO | FK: ZGE_CUSTO → CTT; ZGE_SUPER → ZGE |
+| ZGE | Gestores (responsáveis) — v2 mínima (D125): 18 gestores, sem alçada nem hierarquia | ZGE_CODIGO | FK: ZGE_CUSTO → CTT |
 | ZVR | Versões e cenários (ORC, FC 3+9, REAL...) | ZVR_CODIGO | — |
 | ZOC | Contas orçamentárias e pacotes | ZOC_CODIGO | — |
 | ZIX | Índices macro (IPCA, IGP-M, CDI, PTAX) | ZIX_CODIGO | — |
@@ -82,7 +82,7 @@ Removida na v0.2: ZCO (ajustes de cut-off), pela D32.
 | ZDR | Drivers de preço e volume (grão segmento × região × produto; canal vem do segmento; ~11 mil linhas) | ZDR_VERSAO + ZDR_ANOMES + ZDR_FILIAL + ZDR_SEGMENTO + ZDR_REGIAO + ZDR_PRODUTO | ZVR, SM0, SX5 (SG), ZRG, SB1 |
 | ZOR | Orçamento e forecast mensal (+ ZOR_ITEM e ZOR_CLVL em receita, CPV e despesas variáveis de venda — D31) | ZOR_VERSAO + ZOR_ANOMES + ZOR_FILIAL + ZOR_CONTA + ZOR_CUSTO | ZVR, CT1, CTT, CTD, CTH |
 | ZPR | Premissas versionadas (com justificativa e **limites de materialidade**) | ZPR_VERSAO + ZPR_ID | ZVR |
-| ZAJ | Ajustes de gestores (saving, imprevisto, remanejamento, pedido de verba) | ZAJ_ID + ZAJ_ANOMES | ZGE, ZVR (origem e destino), CT1, CTT; status e alçada |
+| ZAJ | Ajustes de gestores (saving, imprevisto, remanejamento, pedido de verba) | ZAJ_ID + ZAJ_ANOMES | ZGE, ZVR (origem e destino), CT1, CTT; status (sem alçada, D125) |
 | ZSV | Pipeline de savings (prometido x realizado) | ZSV_ID + ZSV_ANOMES | ZGE, ZAJ |
 | ZPA | Metas e plano de ação | ZPA_ID | ZGE |
 | ZCX | Projetos de CAPEX | ZCX_PROJ | SM0 |
@@ -139,11 +139,12 @@ No Excel, cada dimensão é um arquivo próprio; abas de referência só copiam 
 | ZGE.ZGE_CUSTO | CTT.CTT_CUSTO | N:1 | Centro de lotação do gestor; com CTT_RESP forma um ciclo: no Power BI, só uma das duas fica ativa (a outra via USERELATIONSHIP) |
 | CT1.CT1_CTASUP | CT1.CT1_CONTA | N:1 | Hierarquia do plano |
 | CT1.CT1_CTAORC | ZOC.ZOC_CODIGO | N:1 | Conta orçamentária |
-| ZGE.ZGE_SUPER | ZGE.ZGE_CODIGO | N:1 | Hierarquia de aprovação (escalada acima da alçada, D49) |
 | SB1.B1_ZEMPFI | SM0.EMPFIL | N:N | Estabelecimentos que usam o item (D55); o campo aceita lista ("0101;0102"): na silver, explodir em tabela ponte SB1 × SM0 |
 | SB1.B1_ZSKUMA | SB1.B1_COD | N:1 | Mercadoria de revenda (ME) → produto acabado (PA) de origem (D56) |
 | SB1.B1_CONTA | CT1.CT1_CONTA | N:1 | Conta de estoque (grupo 1103) |
 | Fatos (CT2, CT3, CTI, ZOR, ZJD, ZAJ) | CT1, CTT, SM0 (EMPFIL) | N:1 | Esquema estrela; dimensões filtram os fatos |
+
+Orçado × realizado (D126): usa as tabelas nativas do SIGAPCO (TDN, lista de tabelas pageId 271667086): AK5 contas orçamentárias, AK6 classes, AK1 planilha, AK3 estrutura, AK2 itens, AKE revisões, AKD lançamentos (movimentos e realizado), AL2 tipos de saldo, com CTT e CT1. O responsável por centro vem da CTT (CTT_RESP → ZGE). Alçada de aprovação (SAL/SAK em Compras; ALK/ALL/ALM no PCO) fora do escopo (D125). Campos dessas tabelas NÃO CONFIRMADOS: só os nomes foram lidos no TDN.
 
 ## 8. Consolidação no Protheus (nota, 2026-12-09)
 - Consolidação nativa do Protheus: rotina **CTBA220**, com o parâmetro **MV_CONSOLD** (a empresa consolidadora fica à parte das consolidadas).

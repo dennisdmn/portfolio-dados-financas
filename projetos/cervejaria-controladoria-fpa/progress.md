@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Aprovada em 2026-12-10, sem release: CC2 v1 (D107–D112). Aprovada em 2026-12-10, sem release: SED v1 (D116–D124). Aprovada em 2026-12-10, sem release: SA2 v1 (D98–D106). Por fazer: ZRG, ZHC, SF4, SE4 v1.2 (condições de compra 013–018).
+Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1 (substituída pela v2 mínima em 2026-12-10, D125; v2 sem release), SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Aprovada em 2026-12-10, sem release: CC2 v1 (D107–D112). Aprovada em 2026-12-10, sem release: SED v1 (D116–D124). Aprovada em 2026-12-10, sem release: SA2 v1 (D98–D106). Por fazer: ZRG, ZHC, SF4, SE4 v1.2 (condições de compra 013–018).
 
 | Etapa | Entrega | Status |
 |---|---|---|
