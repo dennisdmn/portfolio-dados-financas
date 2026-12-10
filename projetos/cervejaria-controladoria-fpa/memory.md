@@ -25,7 +25,7 @@
 | D21 | Justificativas de desvios | Tabela fato ZJD no grão conta × centro de custo × mês × efeito; canal e produto só em receita e CPV | Texto livre fora do modelo |
 | D22 | Materialidade | Limites (% e R$) por grupo de contas em Premissas (ZPR) | Sem limite |
 | D23 | Segmento e região | ZSG (8 segmentos sob o canal), ZRG (6 regiões), CC2 (municípios); ZDR no grão segmento × região × produto; fora do razão contábil | Só canal |
-| D24 | Segmento e região nas fatos | Fatos levam só a chave do cliente; segmento e região vêm da ZHC (histórico com vigência) pela data da NF | Gravar na NF; join com cadastro atual (distorce histórico) |
+| D24 | Segmento e região nas fatos | Fatos levam só a chave do cliente; segmento e região vêm da ZHC (histórico com vigência) pela data da NF | Gravar na NF; join com cadastro atual (distorce histórico) | REVISADA pela D142: ZHC extinta; fatos usam segmento e região atuais da SA1 e da CC2 |
 | D25 | Proxy de produto e canal na contabilidade | Item contábil (CTD) = produto + COMUM; classe de valor (CTH) = canal; em CT2, CTI, ZOR (receita e CPV) e ZJD | Conta por produto |
 | D26 | Qualidade da justificativa | ZJD_QUALIDADE (Boa, Vaga, Sem evidência) por 3 critérios, fórmula + ajuste manual | Só status |
 | D27 | Nomes de campos | Nomes do Protheus no bronze; nomes amigáveis no Power BI; chaves SK na silver | Nomes amigáveis em toda a cadeia |
@@ -71,6 +71,7 @@
 | D139 | ZAJ e ZSV extintas | Ajuste de gestor = diferença entre versões do ZOR/ZVR; motivo e tipo (saving, imprevisto, remanejamento) em ZJD_EFEITO e ZJD_TEXTO. Pedido de verba nativo = contingência PCO (ALI/ALJ, workflow MV_PCOWFC, TDN 423943977), não usada por depender de alçada (D125). Pipeline de savings sem nativa: vira efeito "saving" na ZJD | Ajustes e pipeline como tabelas | Aprovada (Dennis, 2026-12-10) |
 | D140 | ZPA extinta | Metas = o próprio ZOR; plano de ação = texto em ZJD_PLANOACAO. TDN: "Plano de Ação" (SGAA090) é do SIGAMDT (segurança do trabalho), não serve; nativa de FP&A NÃO ENCONTRADA | Tabela de metas e planos | Aprovada (Dennis, 2026-12-10) |
 | D141 | ZJD mantida, enxuta (fato da Etapa 3, não construída na Etapa 2) | Sai ZJD_AJUSTE (FK da ZAJ) e a FK de ZJD_PLANOACAO para ZPA (vira texto). Ficam grão, valores, efeito, natureza, status, qualidade (D26), gestor e revisor (FK ZGE v2). TDN tem tela "Justificativa Orçamentária" (pageId 270085893) com orçado × realizado por centro de custo ou conta; produto e tabela de gravação NÃO CONFIRMADOS como Protheus | ZJD completa; nativa | Aprovada (Dennis, 2026-12-10) |
+| D142 | ZHC extinta; SF4 passa para a Etapa 3 | ZHC (customizada) seria cópia da SA1, que não tem troca de segmento na v1: fatos levam só a chave do cliente e usam segmento, município e região atuais (SA1 e CC2). SF4 (TES, nativa) sai da Etapa 2 e entra na Etapa 3 junto com a SD2; escopo previsto: venda, devolução de venda, bonificação, compra de MP e embalagem, devolução de compra e transferência entre filiais. Campos da SF4 (inclusive CBS/IBS/IS) a CONFIRMAR no TDN antes de construir. SA1 e demais planilhas ainda citam ZHC em texto histórico (corrigir na próxima revisão de cada uma) | Manter a ZHC; SF4 na Etapa 2 | Aprovada (Dennis, 2026-12-10) |
 | D53 | CT1 v1.2 (estoques × SB1) | Nova analítica 110301006 "Água, adjuntos e aditivos" (reduzido 00168, no fim da sequência, sem renumerar as demais) e 110303001 renomeada para "Cervejas e chope (produtos acabados)" | Lançar água, gritz e aditivos em "Malte"; manter "Cerveja em garrafa 600 ml" | Aprovada (Dennis, 2026-12-07) |
 | D54 | Tipos de produto (SB1) | Tipos padrão do Protheus: PA, PI (granel; o "MI" da D04), MP, EM e ME (mercadoria para revenda). MC = material de consumo, no domínio sem itens | MC para revenda; MI para granel | Aprovada (Dennis, 2026-12-07) |
 | D55 | SB1 compartilhada | Um cadastro (B1_FILIAL vazio) com B1_ZEMPFI: produção só em 0101/0102, revenda (ME) só em 0201. A silver separa por EMPFIL se precisar reproduzir SB1010/SB1020 | Uma SB1 por empresa | Aprovada (Dennis, 2026-12-07) |
@@ -107,13 +108,13 @@
 | D86 | Municípios e países | 38 municípios + exterior (CC2_ref parcial); códigos IBGE (7 dígitos) e Bacen NÃO conferidos contra as tabelas oficiais (IBGE inacessível no ambiente) | Tabela completa de municípios | Aprovada (Dennis, 2026-12-09) |
 | D87 | Regras de A1_COND e A1_VEND | Condição e vendedor do mesmo canal do cliente; risco E só à vista; limite de crédito obrigatório a prazo nos canais 1, 2 e 4 | Condição livre | Aprovada (Dennis, 2026-12-09) |
 | D88 | Dados fictícios da SA1 | CNPJ/CPF e IE de SP com dígito válido (testado em rotina independente), ISENTO fora de SP, e-mail @cliente.example, endereço e CEP inventados | CNPJ sem dígito válido | Aprovada (Dennis, 2026-12-09) |
-| D89 | Histórico do cliente | SA1 guarda só o estado atual de segmento, município e canal; histórico na ZHC (D24), que nasce com uma linha por cliente em A1_DTCAD | Histórico na SA1 | Aprovada (Dennis, 2026-12-09) |
+| D89 | Histórico do cliente | SA1 guarda só o estado atual de segmento, município e canal; sem histórico: ZHC extinta pela D142 (o texto original previa a ZHC, uma linha por cliente em A1_DTCAD) | Histórico na SA1 | Aprovada (Dennis, 2026-12-09) |
 | D90 | Exportação na SA1 | A1_EST = EX, A1_COD_MUN = 99999, A1_PAIS pelo código Bacen, sem CGC; região 6 (Exterior) | Município fictício no exterior | Aprovada (Dennis, 2026-12-09) |
 | D91 | Intercompany fora da SA1 | Empresas do grupo (Matriz → subsidiária) não são clientes da SA1 na v1; ficam na ZIC. Se a NF intercompany entrar na SF2, a SA1 ganha uma linha para a 0201 | Cadastrar a 0201 como cliente da 0101 | Aprovada (Dennis, 2026-12-09) |
 | D92 | A1_NATUREZ | Fora da v1; entra com a SED | Natureza fixa digitada | Aprovada (Dennis, 2026-12-09) |
 | D93 | Canal na classe de valor | Canal = CTH_CLVL (códigos 1–4); ZCN extinta. Limite a prazo, prazo máximo e teto de comissão ficam em Premissas | Manter ZCN | Aprovada (Dennis, 2026-12-10) |
 | D94 | Segmento na SX5 | Segmentos em tabela genérica SX5 (código SG provisório), chave de 3 posições = canal + segmento (ex.: 306); ZSG extinta | Manter ZSG | Aprovada (Dennis, 2026-12-10) |
-| D95 | Campos de canal e segmento | A1_ZSEG, ZHC_SEGMENTO e ZDR_SEGMENTO passam de 2 para 3 posições; A1_ZCANAL, E4_ZCANAL e A3_ZCANAL mantêm o nome e apontam para a CTH | Renomear todos os campos | Aprovada (Dennis, 2026-12-10) |
+| D95 | Campos de canal e segmento | A1_ZSEG e ZDR_SEGMENTO (ZHC_SEGMENTO saiu com a ZHC, D142) passam de 2 para 3 posições; A1_ZCANAL, E4_ZCANAL e A3_ZCANAL mantêm o nome e apontam para a CTH | Renomear todos os campos | Aprovada (Dennis, 2026-12-10) |
 | D96 | Hierarquia canal → segmento | Mantida pela 1ª posição da chave; checagem A1_ZCANAL = 1ª posição de A1_ZSEG | Segmento também na CTH via Cl. Superior | Aprovada (Dennis, 2026-12-10) |
 | D97 | Revisões das dimensões | v1 preservadas; SA1, SE4 e SA3 ganham v1.1 (Drive e project-files) | Alterar as v1 | Aprovada (Dennis, 2026-12-10) |
 | D98 | SA2 compartilhada | A2_FILIAL vazio, como SA1 (D82): um fornecedor atende as 3 empresas; compartilhamento NÃO CONFIRMADO na TOTVS | SA2 por empresa | Aprovada (Dennis, 2026-12-10) |
@@ -166,6 +167,6 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49; fora do escopo desde a D125).
 
-Próximo ID livre: D142 (D98–D106 são da SA2; D132–D137 da SE4 v1.2; D138–D141 cortes ZRG/ZAJ/ZSV/ZPA e ZJD). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D143 (D98–D106 são da SA2; D132–D137 da SE4 v1.2; D138–D141 cortes ZRG/ZAJ/ZSV/ZPA e ZJD). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
 
 **Pendências de verificação em ambiente real (CTH e SX5):** (1) se a CTH é compartilhada ou exclusiva (D127); (2) se o código "SG" já é tabela padrão da TOTVS (D131). Também NÃO CONFIRMADOS: máscara da CTH e valores de CTH_CLASSE (D128).

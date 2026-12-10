@@ -37,7 +37,7 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+(ZHC extinta, D142); SF4 (TES) movida para a Etapa 3 com a SD2 (D142): confirmar campos no TDN antes; escopo previsto: venda, devolução de venda, bonificação, compra de MP e embalagem, devolução de compra e transferência entre filiais; tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 

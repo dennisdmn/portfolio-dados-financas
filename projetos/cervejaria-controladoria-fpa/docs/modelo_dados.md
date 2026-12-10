@@ -1,4 +1,4 @@
-# Modelo de dados — v0.6
+# Modelo de dados — v0.7
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
@@ -11,7 +11,6 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 |---|---|---|---|
 | SM0 | Empresas e filiais (01-01 Matriz, 01-02 Filial, 02-01 subsidiária) — v1 aprovada (D35–D39) | M0_CODIGO + M0_CODFIL (EMPFIL na silver, D36) | idx2: M0_CGC; M0_ZCONTR → SM0; M0_CODMUN → CC2 |
 | SA1 | Clientes (com segmento e município) — v1 aprovada (D82–D92) | A1_COD + A1_LOJA | FK: A1_ZCANAL → CTH; A1_ZSEG → SX5 (SG, 3 posições); A1_EST + A1_COD_MUN → CC2; país → SYA |
-| ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, SX5 (SG), CTH, CC2; ZHC_FIM (vazio = vigente) |
 | CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | CC2_ZREGIAO: domínio de 6 regiões na Premissas da CC2 (ZRG extinta, D138) |
 | SYA | Países — v1 aprovada (D113–D115; 7 países de SA1/SA2) | YA_CODGI | FK: A1_PAIS e A2_PAIS → SYA; região = Exterior (UF EX) = domínio de regiões da CC2 (D138) |
 | SA2 | Fornecedores — v1.1 aprovada (D98–D106, D137): 40 fornecedores (4 representantes da SA3 + 36 em MP, EMB, UTIL, SERV, IND), compartilhada; A2_ZCATEG customizado | A2_COD + A2_LOJA | idx2: A2_CGC; FK: A2_COND → SE4 (compras 013, 014, 016, 017, 018; sem 015); A2_CONTA → CT1; A2_NATUREZ → SED; A2_COD_MUN → CC2; A2_PAIS → SYA; A3_FORNECE (SA3) → SA2 |
@@ -19,7 +18,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
-| SF4 | TES (campos CBS/IBS/IS) | F4_CODIGO | — |
+| SF4 | TES, nativa; sai da Etapa 2 e entra na Etapa 3 com a SD2 (D142); campos a confirmar no TDN | F4_CODIGO | — |
 | SX5 | Tabelas genéricas: CFOP, CST, natureza e SG (segmentos de cliente — v1 aprovada, 8 segmentos, D130–D131; código SG provisório; chave de 3 posições = canal + segmento; D94) | X5_TABELA + X5_CHAVE | 1ª posição de X5_CHAVE → CTH_CLVL |
 | CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
 | CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE (CTT_RESP é campo customizado, sem equivalente nativo confirmado, D126); CTT_ZEMPFI → SM0 (EMPFIL) |
@@ -40,7 +39,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 ## 2. Fatos operacionais e fiscais
 | Tabela | Descrição | PK | FK / secundárias | Linhas (completo → Excel) |
 |---|---|---|---|---|
-| SF2 | NF de saída, cabeçalho | F2_FILIAL + F2_DOC + F2_SERIE + F2_CLIENTE + F2_LOJA | SA1 (segmento e região via ZHC pela data da NF) | ~40 mil → agregado |
+| SF2 | NF de saída, cabeçalho | F2_FILIAL + F2_DOC + F2_SERIE + F2_CLIENTE + F2_LOJA | SA1 (segmento e região atuais, ZHC extinta, D142) | ~40 mil → agregado |
 | SD2 | NF de saída, itens (CPV, CBS, IBS, IS) | D2_FILIAL + D2_DOC + D2_SERIE + D2_CLIENTE + D2_LOJA + D2_ITEM | SF2, SB1, SF4, CTT, lote; idx2: D2_COD + D2_EMISSAO | ~150 mil → ~1,3 mil |
 | SF1 | NF de entrada, cabeçalho | F1_FILIAL + F1_DOC + F1_SERIE + F1_FORNECE + F1_LOJA | SA2 | ~15 mil → agregado |
 | SD1 | NF de entrada, itens | D1_FILIAL + D1_DOC + D1_SERIE + D1_FORNECE + D1_LOJA + D1_ITEM | SF1, SB1, SF4 | ~40 mil → agregado |
@@ -112,7 +111,7 @@ aging das pendentes por gestor.
 
 ## 5.1 Segmento e região
 - Hierarquias: Canal → Segmento → Cliente; Região → UF → Município → Cliente (exportação: país).
-- Fatos fiscais e comerciais (SF2, SD2, SF3, SFT) levam só a chave do cliente. Segmento, município e região vêm da ZHC, pela data da NF (histórico estável).
+- Fatos fiscais e comerciais (SF2, SD2, SF3, SFT) levam só a chave do cliente. Segmento, município e região vêm da SA1 e da CC2 (estado atual; ZHC extinta, D142).
 - O razão contábil (CT2, CTI) **não** carrega segmento nem região: só produto (item) e canal (classe de valor), em receita, CPV e despesas variáveis de venda (D25 + D31).
   Rentabilidade por segmento e região sai da fato comercial (SD2 + ZCU).
 - Segmentos iniciais (8): atacadista regional, distribuidor exclusivo, bar, restaurante, casa de eventos, taproom, e-commerce, importador.
