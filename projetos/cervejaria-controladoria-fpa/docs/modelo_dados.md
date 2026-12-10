@@ -4,7 +4,7 @@ Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave e
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
 (SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
 Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
-Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97). v0.6 (2026-12-10): ZGE v2 mínima sem alçada nem hierarquia (D125); CTT_RESP customizado e mapa nativo do orçamento (D126, seção 7).
+Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97). v0.6 (2026-12-10): ZGE v2 mínima sem alçada nem hierarquia (D125); CTT_RESP customizado e mapa nativo do orçamento (D126, seção 7). v0.7 (2026-12-10): SE4 v1.2 com condições de compra (D132–D137) e SA2 v1.1 (condição 015 → 016).
 
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
@@ -15,8 +15,8 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
 | CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | FK: CC2_ZREGIAO → ZRG |
 | SYA | Países — v1 aprovada (D113–D115; 7 países de SA1/SA2) | YA_CODGI | FK: A1_PAIS e A2_PAIS → SYA; região = Exterior (UF EX) → ZRG |
-| SA2 | Fornecedores — v1 aprovada (D98–D106): 40 fornecedores (4 representantes da SA3 + 36 em MP, EMB, UTIL, SERV, IND), compartilhada; A2_ZCATEG customizado | A2_COD + A2_LOJA | idx2: A2_CGC; FK: A2_COND → SE4 (013–018 a incluir na SE4 v1.2); A2_CONTA → CT1; A2_NATUREZ → SED; A2_COD_MUN → CC2; A2_PAIS → SYA; A3_FORNECE (SA3) → SA2 |
-| SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1 aprovada (D64–D72) | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |
+| SA2 | Fornecedores — v1.1 aprovada (D98–D106, D137): 40 fornecedores (4 representantes da SA3 + 36 em MP, EMB, UTIL, SERV, IND), compartilhada; A2_ZCATEG customizado | A2_COD + A2_LOJA | idx2: A2_CGC; FK: A2_COND → SE4 (compras 013, 014, 016, 017, 018; sem 015); A2_CONTA → CT1; A2_NATUREZ → SED; A2_COD_MUN → CC2; A2_PAIS → SYA; A3_FORNECE (SA3) → SA2 |
+| SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1.2 aprovada (D64–D72, D93–D97, D132–D137): 12 de venda (001–012, canal CTH) + 5 de compra (013, 014, 016, 017, 018; E4_ZCANAL vazio; finalidade = canal vazio, na silver derivar do uso) | E4_CODIGO | usada em A1_COND (venda), A2_COND (compra), F2_COND, E1 (parcelas) |
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
 | SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |

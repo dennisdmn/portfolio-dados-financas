@@ -61,6 +61,12 @@
 | D129 | Campo do lançamento | O lançamento liga à CTH por CT2_CLVLDB e CT2_CLVLCR (9 posições), confirmado na TDN (CTBA102). CT2_CLVL não existe: corrige premissa anterior | CT2_CLVL | Aprovada (Dennis, 2026-12-10) |
 | D130 | Segmentos da SX5 | 8 segmentos já usados na SA1 v1.1 (101, 102, 203, 204, 205, 306, 307, 408); chave 1ª posição = canal, 2ª–3ª = sequência geral; nenhum segmento sem cliente; canal derivado na silver (LEFT(X5_CHAVE,1)) | Segmentos novos | Aprovada (Dennis, 2026-12-10) |
 | D131 | Código da tabela SX5 | "SG" mantido provisório. NÃO CONFIRMADO se já é tabela padrão TOTVS; conferir na SX5 do ambiente real. Constante única na aba Checagens da SX5 | Trocar já | Aprovada (Dennis, 2026-12-10) |
+| D132 | Condições de compra na SE4 | 013 à vista (PIX), 014 15 dias, 016 30 dias, 017 30/60 dias (2x), 018 60 dias (boleto): só as que a SA2 usa (013: 2 fornecedores, 014: 2, 016: 32, 017: 1, 018: 3). SE4 é única para compras e vendas (TDN FAT0089); 019–099 reservados | Tabela própria de compras; prazos sem fornecedor | Aprovada (Dennis, 2026-12-10) |
+| D133 | E4_ZCANAL nas compras | Vazio: canal é FK para a CTH e um código "0" ou "N/A" quebraria a FK. Prazo máximo de compra (60 dias) em Premissas da SE4 | Valor "0" ou "N/A" | Aprovada (Dennis, 2026-12-10) |
+| D134 | Venda × compra na SE4 | Finalidade derivada do canal (vazio = compra), coluna calculada, sem campo novo. Convenção frágil: na silver (Etapa 5), derivar a finalidade do uso real (A1_COND = venda, A2_COND = compra). Campo nativo de finalidade NÃO CONFIRMADO | Campo E4_ZUSO; faixa de código | Aprovada (Dennis, 2026-12-10) |
+| D135 | Meio e prazo das compras | 013 PIX / dinheiro; 014–018 boleto; dias corridos, tipo 1, como na venda | Novos meios (TED, cartão corporativo) | Aprovada (Dennis, 2026-12-10) |
+| D136 | Sem amarração SE4 × SED | A natureza fica em A2_NATUREZ (SA2) e no título; não depende do prazo | E4_ZNATUR | Aprovada (Dennis, 2026-12-10) |
+| D137 | Sem condição de 28 dias | Código 015 descartado, sem renumerar 016–018 (código estável; 015 não será reutilizado). Os 5 fornecedores da SA2 que usavam 015 (000011, 000012, 000018, 000031, 000032) e a condição padrão da categoria EMB passam para 016: SA2 v1.1 | Renumerar 016–018 | Aprovada (Dennis, 2026-12-10) |
 | D53 | CT1 v1.2 (estoques × SB1) | Nova analítica 110301006 "Água, adjuntos e aditivos" (reduzido 00168, no fim da sequência, sem renumerar as demais) e 110303001 renomeada para "Cervejas e chope (produtos acabados)" | Lançar água, gritz e aditivos em "Malte"; manter "Cerveja em garrafa 600 ml" | Aprovada (Dennis, 2026-12-07) |
 | D54 | Tipos de produto (SB1) | Tipos padrão do Protheus: PA, PI (granel; o "MI" da D04), MP, EM e ME (mercadoria para revenda). MC = material de consumo, no domínio sem itens | MC para revenda; MI para granel | Aprovada (Dennis, 2026-12-07) |
 | D55 | SB1 compartilhada | Um cadastro (B1_FILIAL vazio) com B1_ZEMPFI: produção só em 0101/0102, revenda (ME) só em 0201. A silver separa por EMPFIL se precisar reproduzir SB1010/SB1020 | Uma SB1 por empresa | Aprovada (Dennis, 2026-12-07) |
@@ -156,6 +162,6 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49; fora do escopo desde a D125).
 
-Próximo ID livre: D132 (D98–D106 são da SA2). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D138 (D98–D106 são da SA2; D132–D137 da SE4 v1.2). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
 
 **Pendências de verificação em ambiente real (CTH e SX5):** (1) se a CTH é compartilhada ou exclusiva (D127); (2) se o código "SG" já é tabela padrão da TOTVS (D131). Também NÃO CONFIRMADOS: máscara da CTH e valores de CTH_CLASSE (D128).

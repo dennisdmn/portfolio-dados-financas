@@ -15,7 +15,7 @@ Precedência: instrução do Dennis na conversa > `agents.md` > `memory.md` > `p
 ## 2. Quem é quem
 - Dennis (GitHub `dennisdmn`): dono do projeto. Revisa e aprova. Fala português do Brasil.
 - Agente: constrói, valida e registra (D20). Não aprova nada sozinho.
-- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D132**).
+- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D138**).
 
 ## 3. Estado atual (2026-12-09)
 Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release publicada:
@@ -27,17 +27,17 @@ Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release pu
 | CTT centros de custo | v1 | `CTT_centros_custo_v1.xlsx` | `etapa-2-ctt-v1` | D41–D45 | 48 centros (28 analíticos), máscara 1-2-3; lotação em CTT_ZEMPFI; centros de lucro 301101/301201/301301 |
 | ZGE gestores | v2 (cadastro mínimo, sem alçada) | `ZGE_gestores_v2.xlsx` | (a publicar: `etapa-2-zge-v2`); v1 = `etapa-2-zge-v1` (histórico) | D46–D52, D125, D126 | 18 gestores: código, nome, cargo, lotação, e-mail, usuário; sem níveis, limites nem ZGE_SUPER; CTT_RESP é campo customizado (D126) |
 | SB1 produtos | v1 | `SB1_produtos_v1.xlsx` | `etapa-2-sb1-v1` | D54–D63 | 62 itens: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME; B1_ZPERF liga ao Configurador de Tributos; cronograma LC 214/2025 em Premissas |
-| SE4 condições de pagamento | v1 | `SE4_condicoes_pagamento_v1.xlsx` | (a publicar) | D64–D72 | 12 condições 001–012 por canal (D03/D29); só tipo 1 (dias corridos, até 3 parcelas); E4_ZCANAL → ZCN (códigos 1–4 propostos); cartão 30 dias; juros em zero |
+| SE4 condições de pagamento | v1.2 | `SE4_condicoes_pagamento_v1.2.xlsx` | (a publicar) | D64–D72, D93–D97, D132–D137 | 12 condições de venda (001–012, canal CTH) + 5 de compra (013, 014, 016, 017, 018; E4_ZCANAL vazio; 015 descartado sem renumerar); finalidade derivada do canal (na silver, do uso real); aba FK_ref confere A1_COND e A2_COND |
 | SA3 vendedores | v1 | `SA3_vendedores_v1.xlsx` | (a publicar) | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
 | SA1 clientes | v1 | `SA1_clientes_v1.xlsx` | (a publicar) | D82–D92 | 93 linhas (90 clientes, 3 lojas 02); cadastro compartilhado entre filiais; condição (SE4) e vendedor (SA3) do mesmo canal; segmento (ZSG) e região (ZRG) propostos; IBGE e Bacen NÃO verificados |
 | CTH classes de valor (canal) | v1 | `CTH_classes_valor_v1.xlsx` | (a publicar) | D127–D129 | 4 canais 1–4, compartilhada; lançamento liga por CT2_CLVLDB/CLVLCR; máscara e compartilhamento NÃO CONFIRMADOS na TOTVS |
 | SX5 segmentos (tabela SG) | v1 | `SX5_segmentos_v1.xlsx` | (a publicar) | D130–D131 | 8 segmentos de 3 posições (1ª = canal); código SG provisório NÃO CONFIRMADO |
-| SA2 fornecedores | v1 | `SA2_fornecedores_v1.xlsx` | (a publicar) | D98–D106 | 40 fornecedores (4 representantes da SA3 + 36 por categoria); compartilhada; A2_CONTA nacional/estrangeiro (CT1); A2_NATUREZ → SED; condições de compra 013–018 pendentes na SE4 v1.2; só 10 campos A2_* confirmados na TOTVS |
+| SA2 fornecedores | v1.1 | `SA2_fornecedores_v1.1.xlsx` | (a publicar) | D98–D106, D137 | 40 fornecedores (4 representantes da SA3 + 36 por categoria); compartilhada; A2_CONTA nacional/estrangeiro (CT1); A2_NATUREZ → SED; A2_COND → SE4 compras (016 tem 32 fornecedores); só 10 campos A2_* confirmados na TOTVS |
 
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
 ### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-SE4 v1.2 (condições de compra 013–018 da SA2); ZRG (1–6) e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
+ZRG (1–6) e ZHC (códigos já usados na SA1, SE4 e SA3); SF4 (TES); tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
 Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
 pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
 
