@@ -1,6 +1,6 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Por fazer: SA2, ZCN, ZSG, ZRG, CC2 (e SYA, ZHC), SED, SF4.
+Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1, SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Aprovada em 2026-12-10, sem release: CC2 v1 (D107–D112). Por fazer: SA2 (r1 aprovada em outra thread), ZRG, SYA, ZHC, SED, SF4.
 
 | Etapa | Entrega | Status |
 |---|---|---|
@@ -48,3 +48,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-09: SE4 v1 aprovada (12 condições por canal; D64–D72) e SA3 v1 aprovada (11 vendedores, comissão na baixa; D73–D81). Arquivos SE4_condicoes_pagamento_v1.xlsx e SA3_vendedores_v1.xlsx na pasta excel/ do Drive; geradores gera_se4.py e gera_sa3.py em excel/scripts/. Releases etapa-2-se4-v1 e etapa-2-sa3-v1 ainda não publicadas. Códigos de canal 1–4 propostos para a ZCN (D72). Próxima: SA1.
 - 2026-12-09: SA1 v1 aprovada (93 linhas, 90 clientes; cadastro compartilhado entre filiais; D82–D92). Arquivo SA1_clientes_v1.xlsx na pasta excel/ do Drive; gerador gera_sa1.py em excel/scripts/. Premissas fixadas: P05 janela 2024–2026 real, 2027 orçamento, 2028–2029 forecast; P06 CBS 10,5%; P07 IBS 18,7%; P08 IS cerveja 4,2%; P09 IPI zero em 2027. Nota de consolidação (CTBA220, MV_CONSOLD) em `docs/modelo_dados.md` seção 8. Encerrado o dia; retoma em 2026-12-10.
 - 2026-12-10: D93–D97 aprovadas (canal na CTH, segmento na SX5 tabela SG). Revisões SA1, SE4 e SA3 v1.1 no Drive; proposta em CANAL_SEGMENTO_CTH_SX5_r3.xlsx. Fontes oficiais lidas: TDN (SX5, compartilhamento da SX5, classe de valor) e Central de Atendimento (CTBA060). Não confirmado: máscara e compartilhamento da CTH, código da tabela SX5, uso em CT2_CLVL. Releases v1.1 não publicadas.
+- 2026-12-10: CC2 v1 aprovada (43 linhas: 42 municípios + Exterior; chave UF + código de 5 dígitos; D107–D112). IBGE de 7 dígitos fica na silver (D108/D109). TDN lida pelo navegador do Dennis (boletim 118756). Arquivo CC2_municipios_v1.xlsx na pasta excel/ do Drive; gerador gera_cc2.py em excel/scripts/. Release etapa-2-cc2-v1 não publicada.

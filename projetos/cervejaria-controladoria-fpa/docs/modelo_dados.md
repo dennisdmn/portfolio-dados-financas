@@ -13,7 +13,7 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SA1 | Clientes (com segmento e município) — v1 aprovada (D82–D92) | A1_COD + A1_LOJA | FK: A1_ZCANAL → CTH; A1_ZSEG → SX5 (SG, 3 posições); A1_EST + A1_COD_MUN → CC2; país → SYA |
 | ZHC | Histórico do cliente com vigência (segmento, município, canal); join com SD2/SFT/SF3 pela data da NF | ZHC_CLIENTE + ZHC_LOJA + ZHC_INICIO | FK: SA1, SX5 (SG), CTH, CC2; ZHC_FIM (vazio = vigente) |
 | ZRG | Regiões comerciais (6) | ZRG_CODIGO | — |
-| CC2 | Municípios (UF, código IBGE) | CC2_EST + CC2_CODMUN | FK: CC2_REGIAO → ZRG |
+| CC2 | Municípios — v1 aprovada (D107–D112); CC2_CODMUN com 5 dígitos, IBGE de 7 na silver | CC2_EST + CC2_CODMUN | FK: CC2_ZREGIAO → ZRG |
 | SYA | Países (exportação) | YA_CODGI | FK: região = Exterior → ZRG |
 | SA2 | Fornecedores | A2_COD + A2_LOJA | idx2: A2_CGC |
 | SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1 aprovada (D64–D72) | E4_CODIGO | usada em A1_COND, F2_COND, E1 (parcelas) |

@@ -99,6 +99,12 @@
 | D95 | Campos de canal e segmento | A1_ZSEG, ZHC_SEGMENTO e ZDR_SEGMENTO passam de 2 para 3 posições; A1_ZCANAL, E4_ZCANAL e A3_ZCANAL mantêm o nome e apontam para a CTH | Renomear todos os campos | Aprovada (Dennis, 2026-12-10) |
 | D96 | Hierarquia canal → segmento | Mantida pela 1ª posição da chave; checagem A1_ZCANAL = 1ª posição de A1_ZSEG | Segmento também na CTH via Cl. Superior | Aprovada (Dennis, 2026-12-10) |
 | D97 | Revisões das dimensões | v1 preservadas; SA1, SE4 e SA3 ganham v1.1 (Drive e project-files) | Alterar as v1 | Aprovada (Dennis, 2026-12-10) |
+| D107 | CC2 compartilhada | CC2_FILIAL vazio, como SA1/SA2; compartilhamento NÃO CONFIRMADO na TOTVS | CC2 por empresa | Aprovada (Dennis, 2026-12-10) |
+| D108 | Código do município | CC2_CODMUN com 5 dígitos (IBGE sem a UF), chave CC2_EST + CC2_CODMUN (TDN boletim 118756: A1/A2_COD_MUN tam. 05, ExistCpo na CC2; boletim é da localização Colômbia). Resolvida: IBGE de 7 dígitos é enriquecimento da silver, SA1 v1.1 e SA2 mantêm 7 dígitos e a silver padroniza | SA1 v1.2 / SA2 r2 por causa do IBGE | Aprovada (Dennis, 2026-12-10) |
+| D109 | IBGE de 7 dígitos | Gerado na silver (Databricks, Etapa 5): código IBGE da UF + CC2_CODMUN. Sem CC2_ZIBGE na CC2 | Campo customizado CC2_ZIBGE | Aprovada (Dennis, 2026-12-10) |
+| D110 | Escopo da CC2 | 42 municípios usados em SA1/SA2/SM0 + Exterior (43 linhas); códigos IBGE não conferidos online, dígito verificador validado por fórmula | Carga completa de 5.570 municípios | Aprovada (Dennis, 2026-12-10) |
+| D111 | Região no município | CC2_ZREGIAO (1–6) como FK da ZRG, ainda a construir | Região só na SA1 | Aprovada (Dennis, 2026-12-10) |
+| D112 | Exterior | CC2_EST = EX, CC2_CODMUN = 99999; países na SYA. NÃO CONFIRMADO na TOTVS | Países na CC2 | Aprovada (Dennis, 2026-12-10) |
 
 ## Premissas fixas (Pxx)
 Status: "proposta" = sugerida pelo Claude, aguarda confirmação do Dennis.
@@ -122,4 +128,4 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49).
 
-Próximo ID livre: D98. Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D113 (D98–D106 são da SA2, ainda não gravadas aqui). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
