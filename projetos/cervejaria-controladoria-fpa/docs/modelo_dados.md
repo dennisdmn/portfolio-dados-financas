@@ -1,10 +1,10 @@
-# Modelo de dados — v0.7
+# Modelo de dados — v0.8
 
 Convenções: **PK** = chave primária (índice 1 do Protheus). **FK** = chave estrangeira.
 Secundárias = FKs + índices alternativos (ordem 2 e 3, como o SIX). Códigos reais do Protheus
 (SA1, SD2...). **Z*** = tabela customizada. Toda tabela transacional leva a FILIAL na PK.
 Camada silver gera chaves inteiras (SK) para o modelo estrela do Power BI.
-Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97). v0.6 (2026-12-10): ZGE v2 mínima sem alçada nem hierarquia (D125); CTT_RESP customizado e mapa nativo do orçamento (D126, seção 7). v0.7 (2026-12-10): SE4 v1.2 com condições de compra (D132–D137) e SA2 v1.1 (condição 015 → 016).
+Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das dimensões da Etapa 2 (CT1 v1.2, SM0, CTT, ZGE e SB1 v1) e relações da SB1 na seção 7. v0.4 (2026-12-09): SE4, SA3 e SA1 v1 aprovadas (D64–D92) e nota de consolidação na seção 8. v0.5 (2026-12-10): canal = CTH e segmento = SX5 (tabela SG), sem ZCN nem ZSG (D93–D97). v0.6 (2026-12-10): ZGE v2 mínima sem alçada nem hierarquia (D125); CTT_RESP customizado e mapa nativo do orçamento (D126, seção 7). v0.8 (2026-12-11): SF4 v1 aprovada na Etapa 2 (D143–D165), SG1 v1 aprovada (D166–D174), ZOC removida (conta orçamentária = PCOA010). v0.7 (2026-12-10): SE4 v1.2 com condições de compra (D132–D137) e SA2 v1.1 (condição 015 → 016).
 
 ## 1. Dimensões
 | Tabela | Descrição | PK | FK / secundárias |
@@ -17,10 +17,10 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SE4 | Condições de pagamento (à vista, a prazo, parcelas) — D29; v1.2 aprovada (D64–D72, D93–D97, D132–D137): 12 de venda (001–012, canal CTH) + 5 de compra (013, 014, 016, 017, 018; E4_ZCANAL vazio; finalidade = canal vazio, na silver derivar do uso) | E4_CODIGO | usada em A1_COND (venda), A2_COND (compra), F2_COND, E1 (parcelas) |
 | SA3 | Vendedores e representantes (A3_ALEMISS, A3_ALBAIXA) — D30; v1 aprovada (D73–D81) | A3_COD | FK: A1_VEND → SA3; F2_VEND1 → SA3 |
 | SB1 | Produtos — v1 aprovada (D54–D63): 62 itens, tipos PA, PI, MP, EM, ME | B1_COD | idx2: B1_TIPO + B1_GRUPO; B1_ZEMPFI → SM0 (EMPFIL); B1_ZSKUMA → SB1 (ME → PA); B1_CONTA → CT1; B1_ZPERF → perfil do Configurador de Tributos |
-| SG1 | Estrutura (BOM) | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1 |
-| SF4 | TES, nativa; sai da Etapa 2 e entra na Etapa 3 com a SD2 (D142); campos a confirmar no TDN | F4_CODIGO | — |
+| SG1 | Estrutura de produto, nativa (MATA200/PCPA200, TDN) — v1 aprovada (D166–D174): 89 linhas, 2 níveis (PA → PI + embalagens; PI → MP), receita por 1.000 L, perdas em G1_PERDA, vigência G1_INI/G1_FIM; sem campo Z | G1_COD + G1_COMP + G1_TRT | FK: G1_COD, G1_COMP → SB1; consumida por ordem de produção e custeio (Etapa 3) |
+| SF4 | TES, nativa — v1 aprovada na Etapa 2 (D143–D165): 19 TES, 13 colunas; conta contábil e sinal NÃO se modelam na SF4 (D165), ficam no lançamento padrão e na silver; campos CBS/IBS/IS na SF4 NÃO CONFIRMADOS no TDN | F4_CODIGO | F2_/D2_TES e D1_TES → SF4 |
 | SX5 | Tabelas genéricas: CFOP, CST, natureza e SG (segmentos de cliente — v1 aprovada, 8 segmentos, D130–D131; código SG provisório; chave de 3 posições = canal + segmento; D94) | X5_TABELA + X5_CHAVE | 1ª posição de X5_CHAVE → CTH_CLVL |
-| CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → ZOC |
+| CT1 | Plano de contas — v1.2 aprovada (D33, D34, D40, D53): 288 contas, máscara 11223 — multifuncional (BP, DRE gerencial e societária, CPC 51, DFC, EBITDA, IFRS 16, conta orçamentária, pacote) | CT1_CONTA | FK: CT1_CTASUP → CT1; CT1_CTAORC → conta orçamentária do PCO (PCOA010; tabela AK5 NÃO CONFIRMADA) |
 | CTT | Centros de custo e de lucro — v1 aprovada (D41–D44): 48 centros, máscara 1-2-3 | CTT_CUSTO | FK: CTT_CCSUP → CTT; CTT_RESP → ZGE (CTT_RESP é campo customizado, sem equivalente nativo confirmado, D126); CTT_ZEMPFI → SM0 (EMPFIL) |
 | CTD | Item contábil = proxy de centro de resultado por produto (mais "COMUM" para indiretos) | CTD_ITEM | FK: CTD_PRODUTO → SB1 |
 | CTH | Classe de valor = canal de venda — v1 aprovada (D127–D129): 4 classes analíticas 1–4, compartilhada; lançamentos ligam por CT2_CLVLDB/CT2_CLVLCR (não CT2_CLVL) | CTH_FILIAL + CTH_CLVL | — |
@@ -31,7 +31,6 @@ Itens da v0.1 aprovados pelo Dennis em 2026-12-05. v0.3 (2026-12-07): status das
 | SN1 | Ativo imobilizado (cadastro) | N1_FILIAL + N1_CBASE + N1_ITEM | FK: filial → SM0 |
 | ZGE | Gestores (responsáveis) — v2 mínima (D125): 18 gestores, sem alçada nem hierarquia | ZGE_CODIGO | FK: ZGE_CUSTO → CTT |
 | ZVR | Versões e cenários (ORC, FC 3+9, REAL...) | ZVR_CODIGO | — |
-| ZOC | Contas orçamentárias e pacotes | ZOC_CODIGO | — |
 | ZIX | Índices macro (IPCA, IGP-M, CDI, PTAX) | ZIX_CODIGO | — |
 | ZTR | Alíquotas por tributo, ano e UF de destino (ICMS interestadual; IBS no destino) | ZTR_TRIBUTO + ZTR_ANO + ZTR_UF + ZTR_CST | FK: CST → SX5; UF → CC2 |
 | DIM_TEMPO | Calendário | DATA | ano, mês, trimestre |
@@ -133,7 +132,7 @@ No Excel, cada dimensão é um arquivo próprio; abas de referência só copiam 
 | CTT.CTT_RESP | ZGE.ZGE_CODIGO | N:1 | Gestor responsável pelo centro |
 | ZGE.ZGE_CUSTO | CTT.CTT_CUSTO | N:1 | Centro de lotação do gestor; com CTT_RESP forma um ciclo: no Power BI, só uma das duas fica ativa (a outra via USERELATIONSHIP) |
 | CT1.CT1_CTASUP | CT1.CT1_CONTA | N:1 | Hierarquia do plano |
-| CT1.CT1_CTAORC | ZOC.ZOC_CODIGO | N:1 | Conta orçamentária |
+| CT1.CT1_CTAORC | conta orçamentária do PCO (PCOA010) | N:1 | Conta orçamentária; ZOC extinta em 2026-12-10, tabela do PCOA010 NÃO CONFIRMADA |
 | SB1.B1_ZEMPFI | SM0.EMPFIL | N:N | Estabelecimentos que usam o item (D55); o campo aceita lista ("0101;0102"): na silver, explodir em tabela ponte SB1 × SM0 |
 | SB1.B1_ZSKUMA | SB1.B1_COD | N:1 | Mercadoria de revenda (ME) → produto acabado (PA) de origem (D56) |
 | SB1.B1_CONTA | CT1.CT1_CONTA | N:1 | Conta de estoque (grupo 1103) |
