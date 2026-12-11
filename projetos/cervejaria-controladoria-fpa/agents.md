@@ -71,6 +71,12 @@ Sem SQLite. README em português, sem versão bilíngue.
 - Versão ao fim de cada etapa (v1, v2...). Nunca sobrescreva a anterior.
 - Correção em arquivo existente: edição pontual, não reescrita total.
 - Meta: no máximo ~50 mil linhas por fato no Excel; arquivo abaixo de ~25 MB.
+- TDN obrigatório: antes de propor qualquer tabela, campo ou rotina nativa do Protheus, consulte a TDN e os documentos oficiais da TOTVS. Fonte de terceiros só como apoio, marcada "NÃO CONFIRMADO". Se não houver acesso à TDN, diga isso em vez de supor campos.
+- Nada de campo customizado Z onde existe campo nativo. Conta contábil e sinal não se modelam em dimensão.
+- Não aprofunde além do necessário: só o que o projeto usa, sem abas nem decisões redundantes. Não aprofunde em benefícios e exceções fiscais (use alíquotas cheias).
+- Limite de 10 minutos por rodada em respostas complexas (5 nas demais): entregue o que tiver e diga o que faltou.
+- Bug do Excel: nunca grave comentário com texto vazio nem deixe coluna separadora sem cabeçalho; isso gera `<t></t>` em `xl/comments*.xml` e o Excel abre com "Encontramos um problema em um conteúdo" (o LibreOffice não acusa). Antes de publicar, confira o zip do .xlsx (procure `<t></t>` e `<t/>`).
+- Percentual é gravado como fração com formato de porcentagem, nunca como número puro.
 
 ## Regras de SQL e Python
 - SQL: dialeto Spark SQL (Databricks). Vírgula à esquerda; FROM/WHERE/GROUP BY em linha própria; AND indentado;

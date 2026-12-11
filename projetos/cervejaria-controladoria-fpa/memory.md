@@ -199,6 +199,6 @@ EM = embalagem · ME = mercadoria para revenda · MC = material de consumo · EM
 CPV = custo dos produtos vendidos (fábricas) · CMV = custo das mercadorias vendidas (revenda na 0201; D40) ·
 B1_ZPERF = perfil tributário do produto (P001–P004), ligado ao Configurador de Tributos (D61) · alçada = limite de aprovação por nível (D49; fora do escopo desde a D125).
 
-Próximo ID livre: D143 (D98–D106 são da SA2; D132–D137 da SE4 v1.2; D138–D141 cortes ZRG/ZAJ/ZSV/ZPA e ZJD). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
+Próximo ID livre: D175 (D98–D106 são da SA2; D132–D137 da SE4 v1.2; D138–D141 cortes ZRG/ZAJ/ZSV/ZPA e ZJD; D143–D165 da SF4; D166–D174 da SG1). Estado atual e pendências: `HANDOFF.md` e `progress.md`.
 
 **Pendências de verificação em ambiente real (CTH e SX5):** (1) se a CTH é compartilhada ou exclusiva (D127); (2) se o código "SG" já é tabela padrão da TOTVS (D131). Também NÃO CONFIRMADOS: máscara da CTH e valores de CTH_CLASSE (D128).

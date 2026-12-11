@@ -15,38 +15,41 @@ Precedência: instrução do Dennis na conversa > `agents.md` > `memory.md` > `p
 ## 2. Quem é quem
 - Dennis (GitHub `dennisdmn`): dono do projeto. Revisa e aprova. Fala português do Brasil.
 - Agente: constrói, valida e registra (D20). Não aprova nada sozinho.
-- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D138**).
+- Toda decisão nova vira Dxx em `memory.md` (próximo ID livre: **D175**).
 
-## 3. Estado atual (2026-12-09)
-Etapa 2 (Excel v1, cadastros) em andamento. Dimensões aprovadas, com release publicada:
+## 3. Estado atual (2026-12-11)
+Etapa 2 (Excel v1, cadastros) ENCERRADA. Dimensões aprovadas, todas com release publicada:
 
 | Dimensão | Versão | Arquivo | Release (tag) | Decisões | Resumo |
 |---|---|---|---|---|---|
 | CT1 plano de contas | v1.2 | `CT1_plano_contas_v1.2.xlsx` | `etapa-2-ct1-v1.2` | D33, D34, D40, D53 | 288 contas (287 da v1 + 110301006); máscara 11223; grupos 1 Ativo, 2 Passivo/PL, 3 Receitas, 4 Custos, 5 Despesas, 6 Financeiro e IR; CMV da revenda em 4105 |
 | SM0 empresas e filiais | v1 | `SM0_empresas_filiais_v1.xlsx` | `etapa-2-sm0-v1` | D35–D39 | 0101 Matriz Campinas/SP, 0102 Filial Ribeirão Preto/SP, 0201 Subsidiária comercial São Paulo/SP; empresa 01 Lucro Real, 02 Presumido; chave EMPFIL |
 | CTT centros de custo | v1 | `CTT_centros_custo_v1.xlsx` | `etapa-2-ctt-v1` | D41–D45 | 48 centros (28 analíticos), máscara 1-2-3; lotação em CTT_ZEMPFI; centros de lucro 301101/301201/301301 |
-| ZGE gestores | v2 (cadastro mínimo, sem alçada) | `ZGE_gestores_v2.xlsx` | (a publicar: `etapa-2-zge-v2`); v1 = `etapa-2-zge-v1` (histórico) | D46–D52, D125, D126 | 18 gestores: código, nome, cargo, lotação, e-mail, usuário; sem níveis, limites nem ZGE_SUPER; CTT_RESP é campo customizado (D126) |
+| ZGE gestores | v2 (cadastro mínimo, sem alçada) | `ZGE_gestores_v2.xlsx` | `etapa-2-zge-v2`; v1 = `etapa-2-zge-v1` (histórico) | D46–D52, D125, D126 | 18 gestores: código, nome, cargo, lotação, e-mail, usuário; sem níveis, limites nem ZGE_SUPER; CTT_RESP é campo customizado (D126) |
 | SB1 produtos | v1 | `SB1_produtos_v1.xlsx` | `etapa-2-sb1-v1` | D54–D63 | 62 itens: 14 PA, 4 PI, 15 MP, 16 EM, 13 ME; B1_ZPERF liga ao Configurador de Tributos; cronograma LC 214/2025 em Premissas |
-| SE4 condições de pagamento | v1.2 | `SE4_condicoes_pagamento_v1.2.xlsx` | (a publicar) | D64–D72, D93–D97, D132–D137 | 12 condições de venda (001–012, canal CTH) + 5 de compra (013, 014, 016, 017, 018; E4_ZCANAL vazio; 015 descartado sem renumerar); finalidade derivada do canal (na silver, do uso real); aba FK_ref confere A1_COND e A2_COND |
-| SA3 vendedores | v1 | `SA3_vendedores_v1.xlsx` | (a publicar) | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
-| SA1 clientes | v1 | `SA1_clientes_v1.xlsx` | (a publicar) | D82–D92 | 93 linhas (90 clientes, 3 lojas 02); cadastro compartilhado entre filiais; condição (SE4) e vendedor (SA3) do mesmo canal; segmento (ZSG) e região (ZRG) propostos; IBGE e Bacen NÃO verificados |
-| CTH classes de valor (canal) | v1 | `CTH_classes_valor_v1.xlsx` | (a publicar) | D127–D129 | 4 canais 1–4, compartilhada; lançamento liga por CT2_CLVLDB/CLVLCR; máscara e compartilhamento NÃO CONFIRMADOS na TOTVS |
-| SX5 segmentos (tabela SG) | v1 | `SX5_segmentos_v1.xlsx` | (a publicar) | D130–D131 | 8 segmentos de 3 posições (1ª = canal); código SG provisório NÃO CONFIRMADO |
-| SA2 fornecedores | v1.1 | `SA2_fornecedores_v1.1.xlsx` | (a publicar) | D98–D106, D137 | 40 fornecedores (4 representantes da SA3 + 36 por categoria); compartilhada; A2_CONTA nacional/estrangeiro (CT1); A2_NATUREZ → SED; A2_COND → SE4 compras (016 tem 32 fornecedores); só 10 campos A2_* confirmados na TOTVS |
+| SE4 condições de pagamento | v1.2 | `SE4_condicoes_pagamento_v1.2.xlsx` | `etapa-2-se4-v1.2` | D64–D72, D93–D97, D132–D137 | 12 condições de venda (001–012, canal CTH) + 5 de compra (013, 014, 016, 017, 018; E4_ZCANAL vazio; 015 descartado sem renumerar); finalidade derivada do canal (na silver, do uso real); aba FK_ref confere A1_COND e A2_COND |
+| SA3 vendedores | v1.1 | `SA3_vendedores_v1.1.xlsx` | `etapa-2-sa3-v1.1` | D73–D81 | 11 vendedores (7 internos, 4 externos com fornecedor reservado na SA2); comissão paga na baixa (D30); teto por canal em Premissas; A3_ZGESTOR → ZGE |
+| SA1 clientes | v1.2 | `SA1_clientes_v1.2.xlsx` | `etapa-2-sa1-v1.2` | D82–D92 | 93 linhas (90 clientes, 3 lojas 02); cadastro compartilhado entre filiais; condição (SE4) e vendedor (SA3) do mesmo canal; segmento (ZSG) e região (ZRG) propostos; IBGE e Bacen NÃO verificados |
+| CTH classes de valor (canal) | v1 | `CTH_classes_valor_v1.xlsx` | `etapa-2-cth-v1` | D127–D129 | 4 canais 1–4, compartilhada; lançamento liga por CT2_CLVLDB/CLVLCR; máscara e compartilhamento NÃO CONFIRMADOS na TOTVS |
+| SX5 segmentos (tabela SG) | v1 | `SX5_segmentos_v1.xlsx` | `etapa-2-sx5-v1` | D130–D131 | 8 segmentos de 3 posições (1ª = canal); código SG provisório NÃO CONFIRMADO |
+| SA2 fornecedores | v1.1 | `SA2_fornecedores_v1.1.xlsx` | `etapa-2-sa2-v1.1` | D98–D106, D137 | 40 fornecedores (4 representantes da SA3 + 36 por categoria); compartilhada; A2_CONTA nacional/estrangeiro (CT1); A2_NATUREZ → SED; A2_COND → SE4 compras (016 tem 32 fornecedores); só 10 campos A2_* confirmados na TOTVS |
+| CC2 municípios | v1.1 | `CC2_municipios_v1.1.xlsx` | `etapa-2-cc2-v1.1` | D107–D112 | 42 municípios + Exterior; chave UF + código de 5 dígitos; IBGE de 7 dígitos fica na silver |
+| SYA países | v1 | `SYA_paises_v1.xlsx` | `etapa-2-sya-v1` | — | só os países presentes na SA1/SA2 |
+| SED naturezas | v1 | `SED_naturezas_v1.xlsx` | `etapa-2-sed-v1` | D116–D124 | 38 naturezas, 21 analíticas, máscara 9.99.99 |
+| SF4 TES | v1 | `SF4_tes_v1.xlsx` | `etapa-2-sf4-v1` | D143–D165 | 19 TES, 13 colunas; conta contábil e sinal fora da SF4 (D165); campos CBS/IBS/IS NÃO CONFIRMADOS no TDN |
+| SG1 estrutura de produto | v1 | `SG1_estrutura_v1.xlsx` | `etapa-2-sg1-bom-v1` | D166–D174 | 89 linhas, 2 níveis (PA → PI + embalagens; PI → MP); receita por 1.000 L; perdas em G1_PERDA; campos G1_* confirmados no TDN; a `etapa-2-sg1-v1` é a SG1 de 08/12 |
 
 Versões anteriores ainda em Releases: `etapa-2-ct1-v1`, `etapa-2-ct1-v1.1`.
 
-### Próximas dimensões sugeridas (ordem a confirmar com o Dennis)
-(ZHC extinta, D142); SF4 (TES) movida para a Etapa 3 com a SD2 (D142): confirmar campos no TDN antes; escopo previsto: venda, devolução de venda, bonificação, compra de MP e embalagem, devolução de compra e transferência entre filiais; tabelas do Configurador de Tributos (perfis P001–P004 da SB1; nomes das tabelas do
-Protheus **não verificados**: confirmar na documentação TOTVS antes de usar); SG1 (estrutura/BOM, adiada
-pelo Dennis); NNR (armazéns, D63). Nenhuma começa sem o Dennis escolher.
+### Próximos passos
+Etapa 3 (gerador Python: fatos, semente 42). Ficam para a Etapa 3: NNR (armazéns, D63), a ZJD enxuta e o Configurador de Tributos (FISA170; perfis P001–P004 da SB1; tabelas já verificadas no TDN em 2026-12-10). Nada começa sem o "pode iniciar" do Dennis.
 
 ### Pendências abertas
 - **Conflito de fórmula (decidir com o Dennis):** `agents.md` e D07 pedem PROCX e proíbem ÍNDICE/CORRESP,
   mas os geradores da CTT, ZGE e SB1 usam INDEX/MATCH, porque o LibreOffice do ambiente de validação
   não calcula XLOOKUP. CT1 e SM0 usam XLOOKUP. Proposta: migrar para PROCX numa próxima versão e validar
   só no Excel 365, ou registrar exceção em nova decisão.
-- SE4 e SA3 usam INDEX/MATCH (mesmo conflito com D07). SE4, SA3 e SA1 v1 aprovadas sem release publicada (`etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1`); o Dennis roda o `gh release` quando pedir.
+- SE4 e SA3 usam INDEX/MATCH (mesmo conflito com D07). Todas as releases da Etapa 2 foram publicadas em 2026-12-11.
 - SA1: códigos IBGE e Bacen não verificados contra as tabelas oficiais. Fiscal simplificado por decisão do Dennis (portfólio). Premissas tributárias P06–P09 (CBS 10,5%, IBS 18,7%, IS cerveja 4,2%, IPI zero em 2027). Consolidação: nota em `docs/modelo_dados.md` seção 8 (roteiro CTB a confirmar).
 - CTT v1: a Checagem 16 (CTT_RESP existe na ZGE) ficou ALERTA no arquivo, porque a ZGE não existia.
   A Checagem 13 da ZGE v1 confirma o vínculo. Atualizar numa CTT v1.1.

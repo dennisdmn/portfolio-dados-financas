@@ -1,12 +1,12 @@
 # Progresso
 
-Etapa atual: 2 em andamento (dimensões uma a uma). Aprovadas e em Releases: CT1 v1.2, SM0 v1, CTT v1, ZGE v1 (substituída pela v2 mínima em 2026-12-10, D125; v2 sem release), SB1 v1. Aprovadas em 2026-12-09, sem release ainda: SE4 v1, SA3 v1, SA1 v1. Aprovada em 2026-12-10, sem release: CC2 v1 (D107–D112). Aprovada em 2026-12-10, sem release: SED v1 (D116–D124). Aprovada em 2026-12-10, sem release: SA2 v1 (D98–D106). Aprovadas em 2026-12-10, sem release: SE4 v1.2 (condições de compra 013, 014, 016, 017, 018; D132–D137) e SA2 v1.1 (A2_COND 015 → 016, D137). Por fazer: ZRG, ZHC, SF4.
+Etapa atual: 2 ENCERRADA em 2026-12-11; próxima, Etapa 3 (gerador Python: fatos, semente 42). Dimensões vigentes, todas com release publicada: CT1 v1.2, SM0 v1, CTT v1, ZGE v2 (mínima), SB1 v1.2, SE4 v1.2, SA3 v1.1, SA1 v1.2, SA2 v1.1, CC2 v1.1, SYA v1, SED v1, CTH v1, SX5 v1, SF4 v1 (19 TES, D143–D165) e SG1 v1 (89 linhas, D166–D174; tag `etapa-2-sg1-bom-v1`, a `etapa-2-sg1-v1` é a SG1 de 08/12). Próximo ID livre: D175.
 
 | Etapa | Entrega | Status |
 |---|---|---|
 | 0 | Planejamento e decisões (ver `memory.md`) | Concluída |
 | 1 | Modelo de dados: dimensões, fatos, PK e FK (`docs/modelo_dados.md`) | Concluída (v0.1 aprovada) |
-| 2 | Excel v1: cadastros, plano de contas, premissas | Em andamento |
+| 2 | Excel v1: cadastros, plano de contas, premissas | Concluída (2026-12-11) |
 | 3 | Gerador Python: dimensões e fatos | Pendente |
 | 4 | Excel: orçamento, DRE, DFC, BP, dívida, CAPEX, IFRS 16 | Pendente |
 | 5 | Databricks: bronze, silver e gold | Pendente |
@@ -23,10 +23,10 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - GitHub: tag `etapa-1-v0.1` não aplicada.
 - GitHub: pastas vazias (inputs, outputs, excel, data, databricks, powerbi) entram com o primeiro arquivo.
 
-- Releases não publicadas: `etapa-2-se4-v1`, `etapa-2-sa3-v1`, `etapa-2-sa1-v1` (o Dennis roda o `gh release`; ver `HANDOFF.md`, seção 7).
+- Releases da Etapa 2: todas publicadas em 2026-12-11 (ver `HANDOFF.md`).
 - SA1: códigos IBGE (38 municípios) e Bacen (países) NÃO conferidos contra as tabelas oficiais; confirmar na CC2 completa e na SYA.
 - Fiscal simplificado por decisão do Dennis: portfólio sem detalhamento técnico fiscal excessivo (SE4 sem acréscimo financeiro, SA1 sem substituição tributária, sem natureza financeira até a SED).
-- Dimensões por fazer: CTH (canais 1–4) e SX5 SG (segmentos 101–408) no lugar de ZCN e ZSG (feitas). ZHC extinta (D142); SF4 passou para a Etapa 3.
+- Dimensões da Etapa 2: nenhuma por fazer. CTH e SX5 SG no lugar de ZCN e ZSG; ZHC extinta (D142); SF4 e SG1 construídas em 2026-12-11.
 - Roteiro CTB da consolidação: a confirmar (D38 e nota em `docs/modelo_dados.md`).
 
 ## Log
@@ -56,3 +56,4 @@ Critério de pronto de cada etapa: ver `agents.md`.
 - 2026-12-10: SE4 v1.2 aprovada (17 condições: 12 de venda + 5 de compra; 015 descartado sem renumerar; D132–D137) e SA2 v1.1 aprovada (5 fornecedores 015 → 016; condição padrão da EMB 016). 10 checagens OK + ALERTA SE1 na SE4; 12 OK na SA2. SE4 v1.1 e SA2 v1 substituídas. Arquivos SE4_condicoes_pagamento_v1.2.xlsx e SA2_fornecedores_v1.1.xlsx em excel/ e na pasta excel do Drive; scripts de edição edita_se4_v12.py e edita_sa2_v11.py em excel/scripts/. Releases não publicadas.
 - 2026-12-10: Cortes aprovados (D138–D141): ZRG, ZAJ, ZSV e ZPA extintas; ZJD mantida enxuta (fato da Etapa 3, não construída). CC2 v1.1 e SA1 v1.2 (só texto, ZRG virou domínio; 11 checagens CC2 com o ALERTA antigo de 6 municípios sem uso; SA1 14 OK). modelo_dados v0.6. Gerador excel/scripts/edita_zrg_d138.py. Dimensões ainda listadas por fazer em progress.md: ZHC, SF4 (decidir se fecham a Etapa 2).
 - 2026-12-10: ZHC extinta (D142). SF4 (TES) sai da Etapa 2 e entra na Etapa 3 com a SD2: confirmar os campos no TDN antes de construir; escopo previsto = venda, devolução de venda, bonificação, compra de MP e embalagem, devolução de compra, transferência entre filiais. Modelo de dados v0.7. Etapa 2 sem dimensões pendentes.
+- 2026-12-11: SF4 v1 aprovada (19 TES, 13 colunas; D143–D165; conta contábil e sinal fora da SF4, D165) e SG1 v1 aprovada (89 linhas em 2 níveis, campos G1_* confirmados no TDN, receita por 1.000 L, perdas em G1_PERDA; D166–D174). Etapa 2 encerrada. `modelo_dados.md` v0.8: ZOC removida (conta orçamentária = PCOA010). Commits `4ead075` e `3f03104`; releases SE4 v1.2, SA1 v1.2, SA2 v1.1, CC2 v1.1, SYA v1, SED v1, ZGE v2, CTH v1, SX5 v1, SF4 v1, SA3 v1.1 e SG1 (`etapa-2-sg1-bom-v1`) publicadas.
