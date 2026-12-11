@@ -1,0 +1,11 @@
+# Fontes de terceiros (dicionário sem licença confirmada) — não versionar
+_fontes/
+# Python / ambiente
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.token
+# Dados grandes
+data/large/
+*.zip
