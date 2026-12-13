@@ -1,0 +1,27 @@
+{
+  "repository": "Johnnni/protheus-dicionario",
+  "commit": "bdefa039ced1ff5ca68cf72b0be77e980ec62f42",
+  "schema_version": "1.0.0",
+  "tables": {
+    "NNR": {
+      "count": 14,
+      "git_blob": "915267c0e4de78a55453cf4724bff4841dde6554"
+    },
+    "SA1": {
+      "count": 259,
+      "git_blob": "74ca3976b07f1c981aab31d2333ce958e92961b5"
+    },
+    "SA2": {
+      "count": 241,
+      "git_blob": "f2f354b329d9fdc0764d56375874ebc0fd4abd28"
+    },
+    "SB1": {
+      "count": 290,
+      "git_blob": "a54edf8f071cef72abea4d19142aaa2d39e3ff03"
+    },
+    "SG1": {
+      "count": 26,
+      "git_blob": "8f841b865de366c9442d90cb92d829d2411b8b25"
+    }
+  }
+}

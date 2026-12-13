@@ -1,22 +1,27 @@
-# PROJECT_STATE
-## Fontes
-- Dicionário: Johnnni/protheus-dicionario @ bdefa03 (2026-03-12). 10.630 tabelas. Sem LICENSE. Release 12.1.2610 não confirmada.
-- Pasta local: C:\Projetos\protheus-food-industry-lakehouse (dicionário em _fontes\protheus-dicionario, fora do Git).
-- Repositório: monorepo dennisdmn/portfolio-dados-financas, pasta projetos/protheus-food-industry-lakehouse/ (repositório PÚBLICO, licença MIT).
+# Estado do projeto | Alimenta Brasil S.A.
 
-## Etapa 1 — Ambiente Databricks + dicionário (notebook 00_setup_ambiente)  [CONCLUÍDA]
-- Catálogo protheus_lab, schemas metadata/bronze/silver/gold, volume metadata.landing; 5 JSONs (SB1, SA1, SA2, NNR, SG1) extraídos. Validado pelo usuário.
+**Retomada — Etapa 3, validação no Databricks.** O DDL foi implementado e testado em Python. Não há confirmação de execução desta revisão no workspace.
 
-## Etapa 2 — metadata.dict_fields  [CONCLUÍDA]
-- 830 campos (NNR 14, SA1 259, SA2 241, SB1 290, SG1 26); sem duplicidade; posições 1..N. Validado.
+## Próxima sessão com Dennis
 
-## Etapa 3 — Tipos Spark e DDL Bronze  [EM ANDAMENTO]
-- Próximo: mapeamento C/D/M->STRING, N->DECIMAL(p,s), L->BOOLEAN; DDL com colunas de sistema.
+**Primeira ação do tutor** — peça a Dennis que abra o próprio [notebook 00](notebooks/00_setup_ambiente.ipynb) e mostre a última célula executada e a saída. Aguarde. Siga o [guia de aprendizagem](docs/APRENDIZADO.md) durante todo o projeto.
 
-## Plano das próximas etapas
-2 metadata.dict_fields (PySpark) -> 3 DDL Bronze -> 4 cadastros (NNR, SB1, SA1, SA2) -> 5 SG1 (BOM) -> 6 testes SQL.
+O último commit didático contém o CASE para SG1 e a consulta de tipos. Ainda falta confirmar o ponto exato no Databricks. O material de referência está separado do notebook original. Dennis implementará manualmente as verificações, o DDL e o histórico, com orientação de uma ação por interação. Não importar ou executar a referência por ele.
 
-## Limitações conhecidas
-- JSON não traz D_E_L_E_T_/R_E_C_N_O_/R_E_C_D_E_L_ (colunas de sistema a adicionar).
-- `relacionamentos` do JSON = domínios SX9, não FKs.
-- Tabelas-pai ainda inexistentes: SBM, SM0, SE4, SAH, CT1.
+Depois das duas execuções manuais guiadas, registrar as evidências da [validação](docs/VALIDACAO.md). Só então encerrar a etapa 3 e iniciar NNR na etapa 4. Definir com Dennis a granularidade por filial, o código de local e as regras de unicidade antes de gerar dados.
+
+## Evidências disponíveis
+
+| Etapa | Estado |
+|---|---|
+| 1. Ambiente | Execução anterior validada pelo usuário em protheus_lab, schemas metadata, bronze, silver e gold, volume metadata.landing |
+| 2. Dicionário | Execução anterior validada com 830 campos únicos por tabela e posições contínuas. Contagens reconfirmadas localmente |
+| 3. DDL | Oito testes Python passaram com os arquivos fixados. Células Python compiladas. Spark, Delta e permissões pendentes |
+| 4 a 16 | [Planejamento e critérios de aceite](docs/ROADMAP.md) |
+
+## Decisões e limites
+
+- Fonte Johnnni/protheus-dicionario, commit bdefa03. O [manifesto](knowledge/sources.json) é a referência de versão. A release 12.1.2610 e a licença da fonte não foram confirmadas.
+- A referência técnica usa download direto de cada arquivo, validação de blob, pasta exclusiva, prévia e histórico por versão. O histórico começa na primeira aplicação desta revisão. Não reconstrói cargas anteriores.
+- Os três campos de sistema são acréscimos do simulador. As relações do JSON são domínios SX9. SBM, SM0, SE4, SAH e CT1 ainda não estão implementadas neste projeto.
+- A pasta _fontes/ é local e ignorada pelo Git. Não publicar o dicionário bruto.
