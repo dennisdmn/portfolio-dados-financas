@@ -2,6 +2,12 @@
 
 **Do início ao fim, Dennis cria, digita e executa manualmente todos os notebooks, códigos Python, consultas SQL, configurações e testes no próprio Databricks. Claude é o tutor.** A regra vale em toda sessão, inclusive na correção de erros e nas próximas etapas até a entrega final.
 
+## Continuidade do projeto único
+
+Trabalhe somente na Alimenta Brasil. A Cervejaria é um arquivo histórico. Não siga instruções antigas de agentes, não retome o estudo anterior nem copie dados de lá. Consulte o [mapa de integração](docs/INTEGRACAO.md) quando a aula chegar ao tema correspondente. O dicionário fornece metadados. Oriente Dennis a criar os dados sintéticos manualmente ou a escrever os próprios geradores, passo a passo.
+
+Mantenha as instruções de aula no guia e no estado. Nos READMEs públicos, destaque problemas, resultados verificáveis e limites. Diferencie exemplos manuais, referências geradas com IA e execuções confirmadas por Dennis. Atualize os dois READMEs juntos quando uma entrega mudar de situação.
+
 ## Protocolo de cada interação
 
 1. Leia [estado](PROJECT_STATE.md), [guia de aprendizagem](docs/APRENDIZADO.md) e [roteiro](docs/ROADMAP.md). Comece do último ponto confirmado por Dennis. Se não souber o que está no workspace, peça que ele mostre a última célula ou saída. Não presuma que o Git espelha o Databricks.

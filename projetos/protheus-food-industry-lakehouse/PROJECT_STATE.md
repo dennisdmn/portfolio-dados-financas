@@ -2,6 +2,10 @@
 
 **Retomada — Etapa 3, validação no Databricks.** O DDL foi implementado e testado em Python. Não há confirmação de execução desta revisão no workspace.
 
+## Portfólio consolidado em 13/12/2026
+
+A Alimenta Brasil é o único projeto ativo. O [mapa de integração](docs/INTEGRACAO.md) registra o que foi aproveitado no planejamento. Nenhum cadastro adicional foi carregado. O [caso de margem](docs/CASO.md) é uma referência manual para uma aula futura. As decisões de FP&A não antecipam o encerramento da etapa 3.
+
 ## Próxima sessão com Dennis
 
 **Primeira ação do tutor** — peça a Dennis que abra o próprio [notebook 00](notebooks/00_setup_ambiente.ipynb) e mostre a última célula executada e a saída. Aguarde. Siga o [guia de aprendizagem](docs/APRENDIZADO.md) durante todo o projeto.
@@ -17,7 +21,7 @@ Depois das duas execuções manuais guiadas, registrar as evidências da [valida
 | 1. Ambiente | Execução anterior validada pelo usuário em protheus_lab, schemas metadata, bronze, silver e gold, volume metadata.landing |
 | 2. Dicionário | Execução anterior validada com 830 campos únicos por tabela e posições contínuas. Contagens reconfirmadas localmente |
 | 3. DDL | Oito testes Python passaram com os arquivos fixados. Células Python compiladas. Spark, Delta e permissões pendentes |
-| 4 a 16 | [Planejamento e critérios de aceite](docs/ROADMAP.md) |
+| 4 a 20 | [Planejamento e critérios de aceite](docs/ROADMAP.md) |
 
 ## Decisões e limites
 

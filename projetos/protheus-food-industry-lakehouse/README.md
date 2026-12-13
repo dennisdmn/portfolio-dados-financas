@@ -1,27 +1,39 @@
-# Alimenta Brasil S.A. | Lakehouse industrial
+[Portfólio de Dennis](../../README.md) / Controladoria industrial
 
-**Quanto custa produzir e vender um lote de alimentos?** Este laboratório usa dados sintéticos para estudar como compras, estoque, produção e vendas afetam o custo e a margem. A meta é fechar um mês e reconciliar os movimentos com a DRE gerencial.
+# Alimenta Brasil S.A. | Do estoque à margem
 
-Simulador educacional inspirado no TOTVS Protheus, sem vínculo oficial ou garantia de compatibilidade com uma release. A empresa é fictícia.
+Uma compra mais cara pode reduzir a margem deste mês e ainda afetar os próximos. Para separar esses efeitos, o projeto acompanha o custo desde o recebimento de um insumo até a venda do produto acabado.
 
-**Estágio atual** — Etapa 3. O código gera DDL para cinco tabelas Delta. Os testes locais passaram. A execução da nova versão no Databricks ainda precisa ser confirmada. Consulte o [estado do projeto](PROJECT_STATE.md) e o [roteiro de entregas](docs/ROADMAP.md).
+**Primeiro objetivo de negócio** — fechar um mês de uma fábrica fictícia e reconciliar o saldo de estoque, a produção em andamento, o custo dos produtos vendidos (CPV) e a demonstração do resultado (DRE).
 
-## Arquitetura e escopo
+[Exemplo numérico](docs/CASO.md) · [Evidências técnicas](docs/VALIDACAO.md) · [Plano de entregas](docs/ROADMAP.md)
+
+## Situação das entregas
+
+| Situação | Evidência |
+|---|---|
+| Validado localmente | [Gerador de definições de tabelas em Python](src/dictionary_ddl.py) e [oito testes](tests/test_dictionary.py) com a versão fixada do dicionário |
+| Em validação no Databricks | A configuração e a leitura do dicionário foram confirmadas na etapa anterior. Falta criar e conferir as cinco tabelas Delta em duas execuções |
+| Planejado | Movimentos sintéticos, estrutura multinível, custeio por absorção, fechamento, Power BI e planejamento financeiro |
+
+## Como os dados sustentam a análise
 
 ```mermaid
 flowchart TD
-    A["Dicionário fixado"] --> B["Metadata · campos e versões"]
-    B --> C["DDL Bronze · 5 tabelas"]
-    D["Cadastros e movimentos sintéticos"] -.-> C
-    C -.-> E["Silver · regras e integração"]
-    E -.-> F["Estoque, produção e custos"]
-    E -.-> G["Financeiro e contabilidade"]
-    F -.-> H["Gold · fechamento e margens"]
+    A["Dicionário versionado"] --> B["Conferência dos arquivos e campos"]
+    B --> C["Python · definição de cinco tabelas"]
+    C -.-> D["Bronze · estruturas Delta"]
+    E["Operações sintéticas"] -.-> D
+    D -.-> F["Silver · estoque e produção"]
+    D -.-> G["Silver · vendas e contabilidade"]
+    F -.-> H["Gold · fechamento conciliado"]
     G -.-> H
-    H -.-> I["Power BI · DRE e rentabilidade"]
+    H -.-> I["Power BI · custos e margens"]
 ```
 
-As setas tracejadas indicam trabalho futuro. O código atual cria estruturas vazias. Ainda não há movimentos industriais ou resultados financeiros publicados.
+As linhas contínuas mostram o que foi testado localmente. Linhas tracejadas indicam integração pendente ou trabalho futuro.
+
+## Estruturas de dados
 
 | Estrutura | Conteúdo | Campos de origem | Colunas Bronze |
 |---|---|---:|---:|
@@ -34,22 +46,15 @@ As setas tracejadas indicam trabalho futuro. O código atual cria estruturas vaz
 
 O [contrato em Python](src/dictionary_ddl.py) preserva a posição e mapeia C, D e M para STRING, L para BOOLEAN e N para DECIMAL(tam, dec). Datas serão tratadas na Silver. O simulador acrescenta `D_E_L_E_T_` STRING, `R_E_C_N_O_` BIGINT e `R_E_C_D_E_L_` BIGINT. Esses tipos técnicos são escolhas do laboratório.
 
-## Como acompanhar o aprendizado
+## Como avaliar o trabalho
 
-Dennis cria e executa manualmente cada célula no Databricks, com orientação do Claude do começo ao fim. O [notebook 00](notebooks/00_setup_ambiente.ipynb) registra o progresso anterior. A primeira ação é abrir esse notebook e identificar a última saída confirmada. Consulte o [guia de aprendizagem](docs/APRENDIZADO.md) e o [acordo de tutoria](CLAUDE.md).
+- O [notebook de desenvolvimento](notebooks/00_setup_ambiente.ipynb) registra o trabalho realizado até o mapeamento inicial dos tipos.
+- O [exemplo integrado de referência](referencias/00_exemplo_ddl.ipynb) mostra o fluxo completo proposto. A validação em Spark e Delta continua pendente.
+- O [registro de validação](docs/VALIDACAO.md) contém os comandos de teste, os critérios de aceite e as limitações.
+- O [plano de integração](docs/INTEGRACAO.md) explica a seleção dos cadastros e das regras financeiras.
 
-O [exemplo integrado](referencias/00_exemplo_ddl.ipynb) e os módulos auxiliares são referências para o tutor. As implementações de referência e o progresso do aluno são acompanhados separadamente. Não é preciso importar o exemplo nem clonar o repositório para seguir as aulas.
+## Método e fontes
 
-O ambiente previsto é Databricks com Unity Catalog, acesso a raw.githubusercontent.com e permissão para usar schemas e volumes. A referência usa protheus_lab. Com um catálogo existente, há a opção CRIAR_CATALOGO = False. A prévia prepara o ambiente e grava os arquivos em pasta exclusiva. A publicação das tabelas ocorre somente com APLICAR = True. Veja a [lista de verificações](docs/VALIDACAO.md).
-
-## Testes e fontes
-
-Na pasta do projeto, use Python 3.10 ou superior, sem bibliotecas externas.
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Para incluir a integração, defina `DICT_DIR` com a pasta que contém os cinco JSONs originais, lado a lado. Veja [resultados, comandos e limites](docs/VALIDACAO.md).
+Dennis desenvolve manualmente no Databricks com apoio de IA para tutoria, revisão e exemplos de referência. O processamento é determinístico. A empresa é fictícia e os dados operacionais serão sintéticos. O projeto é um simulador educacional independente, sem vínculo oficial com a TOTVS ou garantia de compatibilidade com uma versão do ERP.
 
 O [manifesto](knowledge/sources.json) fixa a [fonte externa](https://github.com/Johnnni/protheus-dicionario/tree/bdefa039ced1ff5ca68cf72b0be77e980ec62f42) e os identificadores Git dos arquivos. A licença da fonte não foi confirmada. O dicionário bruto fica fora do repositório. A licença do monorepo não se estende automaticamente a dados de terceiros.

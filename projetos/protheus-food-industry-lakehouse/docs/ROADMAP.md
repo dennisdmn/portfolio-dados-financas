@@ -21,7 +21,19 @@ A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A p
 | 13 | Fechamento | Estoques, produção em processo, CPV e DRE reconciliados no mês |
 | 14 | Gold | Granularidade declarada, chaves validadas e totais iguais aos da Silver |
 | 15 | Power BI | DRE e margem por produto e cliente conferidas com consultas de referência |
-| 16 | Cenários tributários | Premissas versionadas e diferença para o cenário-base demonstrada |
+| 16 | DRE gerencial e contábil | Ponte entre margem de contribuição e resultado por absorção explica custos fixos em estoque e diferenças de classificação |
+| 17 | Balanço patrimonial e caixa | Ativo igual a passivo mais patrimônio líquido. DFC direta e indireta chegam à mesma variação de caixa |
+| 18 | Orçamento, realizado e forecast | Preservar versões por mês e centro de custo. Separar períodos fechados dos projetados e reconciliar preço, volume e mix com o desvio total |
+| 19 | CAPEX e dívida | Fluxos de investimento sustentam VPL, TIR quando aplicável e prazo de retorno. Saldo inicial da dívida, captações e amortizações reconciliam o saldo final |
+| 20 | Cenários tributários | Fontes, datas de vigência, premissas e diferenças para o cenário-base documentadas por produto |
+
+## Como controlar o escopo
+
+A primeira demonstração usa o [caso do insumo](CASO.md) como referência de cálculo. A etapa 13 exige também um mês completo com custos industriais. Só depois ampliar o modelo financeiro, usando os [critérios de integração](INTEGRACAO.md). O planejamento se conecta ao mesmo razão e às mesmas dimensões do fechamento.
+
+Na etapa 18, investigar desvios por conta, centro de custo, mês e efeito. Registrar justificativas acima dos limites de materialidade definidos com Dennis. Avaliar Excel como interface de premissas e comparar os totais com a camada Gold. Manter as regras de negócio rastreáveis.
+
+Consolidação entre empresas e arrendamentos só entram se o cenário da Alimenta Brasil justificar esses módulos. Não repetir automaticamente o desenho societário anterior.
 
 ## Regras de negócio a validar antes de gerar movimentos
 
