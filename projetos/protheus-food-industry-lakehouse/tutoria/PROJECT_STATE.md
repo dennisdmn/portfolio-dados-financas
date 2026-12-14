@@ -1,6 +1,6 @@
 # Estado do projeto | Alimenta Brasil S.A.
 
-**Retomada em 14/12/2026 — aulas 1 a 8 concluídas.** O `00_setup_ambiente` (19 células; a 19 confere os DECIMAL da SG1) foi executado por Dennis de ponta a ponta no Databricks, sem erro: dicionário fixado por commit e hash, `metadata.dict_fields` com 830 campos e as 5 tabelas `bronze.*` criadas e conferidas (17, 262, 244, 293 e 29 colunas), todas vazias. Veja "Como retomar" abaixo.
+**Retomada em 14/12/2026 — aulas 1 a 9 concluídas (carga do NNR feita).** O `00_setup_ambiente` (19 células; a 19 confere os DECIMAL da SG1) foi executado por Dennis de ponta a ponta no Databricks, sem erro: dicionário fixado por commit e hash, `metadata.dict_fields` com 830 campos e as 5 tabelas `bronze.*` criadas e conferidas (17, 262, 244, 293 e 29 colunas), todas vazias. Veja "Como retomar" abaixo.
 
 ## Fluxo de trabalho desde 14/12/2026
 
@@ -30,8 +30,9 @@ Já feito: execução completa do notebook sem erro. Falta a carga de dados, a p
 
 **Próximos passos, em ordem:**
 1. Feito na aula 8: assert dos DECIMAL da SG1 (célula 19) e Markdown da célula 12 ajustado.
-2. Definir com Dennis granularidade por filial, código de local e unicidade; depois, carga do NNR conforme o [roadmap](../docs/ROADMAP.md). NNR e SG1 são exclusivas por filial (`modo` E); SB1, SA1 e SA2 são compartilhadas (C).
-3. Quando pedido, atualizar o PDF (o PDF em `docs/` descreve 18 células; a célula 19 e o Markdown da célula 12 ainda não constam) didático e colocá-lo em `docs/` somente com autorização.
+2. Feito na aula 9 (commit 5087ffa): notebook `01_bronze_cadastros` (Markdown de abertura + células `CAMPOS DO NNR`, `MONTAR NNR - VALIDAR`, `GRAVAR NNR - BRONZE`). `bronze.nnr` tem 7 linhas: filial 01 com locais 01 a 05 (matéria-prima, embalagens, prod. em processo, produto acabado, quarentena) e filial 02 com 04 e 05. `NNR_DESCRI` tem no máximo 20 caracteres; texto vazio = "", booleanos = false, `D_E_L_E_T_` vazio, `R_E_C_N_O_` de 1 a 7. `NNR_TIPO` e `NNR_MRP` ficam vazios (valores válidos não verificados).
+3. Próximo: ajustar o cabeçalho da célula 2 de `01_bronze_cadastros` (diz "Célula 1"), registrar a Etapa SB1 no Markdown e definir com Dennis o desenho do SB1 (produtos e insumos; compartilhado, `modo` C).
+4. Quando pedido, atualizar o PDF (o PDF em `docs/` descreve 18 células; a célula 19 e o Markdown da célula 12 ainda não constam) didático e colocá-lo em `docs/` somente com autorização.
 
 **Pendências e riscos conhecidos:** `dict_raw/` no volume contém arquivos antigos do `main.zip`, sem uso e não apagados; apagar só se Dennis pedir. O aviso do editor sobre `.schema` em laço (SCPAP001) é sugestão e foi mantido. A numeração "Etapa N" do notebook não coincide com a do roadmap (no roadmap, a etapa 3 é "DDL Bronze"). O CLAUDE.md da raiz manda ler as regras, este estado e o guia antes da primeira orientação. A branch `arquivo/cervejaria-etapa-2` e suas tags guardam o projeto descartado: não apagar sem pedido.
 
@@ -47,6 +48,9 @@ Já feito: execução completa do notebook sem erro. Falta a carga de dados, a p
 | 4 a 20 | [Planejamento e critérios de aceite](../docs/ROADMAP.md). Carga de dados ainda não iniciada |
 
 ## Decisões e limites
+
+- Todo notebook novo abre com Markdown (objetivo, finalidade, circunstâncias, regras, etapas, saídas). Todo pedido de Commit & Push vem com mensagem e descrição.
+- Notebooks ficam dentro do Git folder (`notebooks/`); fora dele não há botão de Git.
 
 - Fonte Johnnni/protheus-dicionario, commit bdefa03. O [manifesto](../knowledge/sources.json) é a referência de versão. A release 12.1.2610 e a licença da fonte não foram confirmadas.
 - A referência técnica usa download direto de cada arquivo, validação de blob, pasta exclusiva, prévia e histórico por versão. O histórico começa na primeira aplicação desta revisão. Não reconstrói cargas anteriores.
