@@ -36,7 +36,7 @@ Já feito: execução completa do notebook sem erro. Falta a carga de dados, a p
 
 **Pendências e riscos conhecidos:** `dict_raw/` no volume contém arquivos antigos do `main.zip`, sem uso e não apagados; apagar só se Dennis pedir. O aviso do editor sobre `.schema` em laço (SCPAP001) é sugestão e foi mantido. A numeração "Etapa N" do notebook não coincide com a do roadmap (no roadmap, a etapa 3 é "DDL Bronze"). O CLAUDE.md da raiz manda ler as regras, este estado e o guia antes da primeira orientação. A branch `arquivo/cervejaria-etapa-2` e suas tags guardam o projeto descartado: não apagar sem pedido.
 
-**Material de apoio:** o PDF "Guia didatico - Do dicionario ao Bronze" (18 páginas) descreve cada célula e o porquê; foi entregue no chat e não está no repositório.
+**Material de apoio:** o PDF "Guia didatico - Do dicionario ao Bronze" (18 páginas) descreve cada célula e o porquê; está em [docs/Guia didatico - Do dicionario ao Bronze.pdf](../docs/Guia%20didatico%20-%20Do%20dicionario%20ao%20Bronze.pdf) (versão de 14/12/2026, notebook com 18 células). Atualizar o PDF quando o notebook mudar de forma relevante.
 
 ## Evidências disponíveis
 
