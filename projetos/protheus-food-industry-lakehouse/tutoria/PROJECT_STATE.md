@@ -2,6 +2,10 @@
 
 **Retomada — Etapa 3, validação no Databricks.** O DDL foi implementado e testado em Python. Não há confirmação de execução desta revisão no workspace.
 
+## Fluxo de trabalho desde 14/12/2026
+
+O GitHub é a fonte única. Dennis trabalha somente no notebook da Git folder do Databricks e envia cada etapa com Commit & Push. A cópia antiga do Workspace está descartada. O tutor lê o repositório após o push e não usa os resultados das células, que o Databricks não grava no commit. Dennis continua enviando saídas e dúvidas pelo chat. Documentação e estado podem ser publicados em main sem consulta prévia. Notebooks e código continuam sob autorização de Dennis.
+
 ## Portfólio consolidado em 13/12/2026
 
 A Alimenta Brasil é o único projeto ativo. O [mapa de integração](../docs/INTEGRACAO.md) registra o que foi aproveitado no planejamento. Nenhum cadastro adicional foi carregado. O [caso de margem](../docs/CASO.md) é uma referência manual para uma aula futura. As decisões de FP&A não antecipam o encerramento da etapa 3.

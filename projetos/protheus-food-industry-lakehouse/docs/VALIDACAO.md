@@ -17,7 +17,7 @@ Sem DICT_DIR, sete testes rodam e o de integração é ignorado.
 
 ## Aceite no Databricks
 
-- [ ] Dennis confere permissões, catálogo explícito e acesso à fonte. A lista é para o tutor acompanhar a execução manual, um passo de cada vez. Não requer pasta Git.
+- [ ] Dennis confere permissões, catálogo explícito e acesso à fonte. A lista é para o tutor acompanhar a execução manual, um passo de cada vez. Execute no notebook da Git folder.
 - [ ] Na prévia, confirmar cinco arquivos do mesmo commit. As contagens em ordem NNR, SA1, SA2, SB1 e SG1 devem ser 14, 259, 241, 290 e 26, com nomes únicos e posições de 1 a N.
 - [ ] Conferir na SG1 os tipos G1_QUANT DECIMAL(12,6), G1_PERDA DECIMAL(5,2) e G1_POTENCI DECIMAL(6,2). Checar as três colunas de sistema no fim de cada DDL.
 - [ ] Aplicar. Verificar formato Delta, ordem e tipos nas cinco tabelas. As contagens de colunas devem ser 17, 262, 244, 293 e 29.
