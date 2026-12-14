@@ -22,7 +22,7 @@ Sem DICT_DIR, sete testes rodam e o de integração é ignorado.
 - [ ] Conferir na SG1 os tipos G1_QUANT DECIMAL(12,6), G1_PERDA DECIMAL(5,2) e G1_POTENCI DECIMAL(6,2). Checar as três colunas de sistema no fim de cada DDL.
 - [ ] Aplicar. Verificar formato Delta, ordem e tipos nas cinco tabelas. As contagens de colunas devem ser 17, 262, 244, 293 e 29.
 - [ ] Repetir com a mesma versão. Conferir 830 linhas na tabela atual e 830 na mesma combinação de commit e versão do histórico. Nenhuma linha de negócio deve ser criada ou apagada na Bronze.
-- [ ] Registrar em PROJECT_STATE.md data, commit do projeto, catálogo, versão, resultado das duas execuções e eventuais erros. Anexar apenas evidências sem informações sensíveis.
+- [ ] Registrar em tutoria/PROJECT_STATE.md data, commit do projeto, catálogo, versão, resultado das duas execuções e eventuais erros. Anexar apenas evidências sem informações sensíveis.
 
 No catálogo escolhido, conferir a publicação com as consultas abaixo.
 

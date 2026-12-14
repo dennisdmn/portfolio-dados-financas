@@ -1,8 +1,8 @@
 # Roteiro de desenvolvimento
 
-Em todas as etapas, Dennis cria e executa cada parte manualmente com o Claude como tutor. Siga o [guia](APRENDIZADO.md).
+Em todas as etapas, Dennis cria e executa cada parte manualmente com o Claude como tutor. Siga o [guia](../tutoria/APRENDIZADO.md).
 
-A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A proposta abaixo orienta as próximas sessões. As decisões operacionais ainda precisam ser definidas com Dennis. Consulte o [estado](../PROJECT_STATE.md) para saber onde retomar.
+A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A proposta abaixo orienta as próximas sessões. As decisões operacionais ainda precisam ser definidas com Dennis. Consulte o [estado](../tutoria/PROJECT_STATE.md) para saber onde retomar.
 
 | Etapa | Entrega | Critério de aceite |
 |---|---|---|

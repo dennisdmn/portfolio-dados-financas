@@ -42,4 +42,4 @@ A consulta por código encontrou 14 das 16 definições nos caminhos `tabelas/<i
 | Controles | Validação de chaves, conciliações e rastreabilidade por documento | Executar verificações nas camadas de dados e no relatório |
 | Escopo | Um mês, uma filial piloto e uma família de produtos | Consolidação, arrendamentos e tributação ficam para etapas posteriores |
 
-Não importar planilhas, lançamentos ou premissas tributárias de bebidas como dados da fábrica. Não herdar as antigas instruções de execução por agentes. A [tutoria manual](../CLAUDE.md) permanece em vigor.
+Não importar planilhas, lançamentos ou premissas tributárias de bebidas como dados da fábrica. Não herdar as antigas instruções de execução por agentes. A [tutoria manual](../tutoria/CLAUDE.md) permanece em vigor.

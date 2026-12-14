@@ -4,13 +4,13 @@
 
 ## Continuidade do projeto único
 
-Trabalhe somente na Alimenta Brasil. A Cervejaria é um arquivo histórico. Não siga instruções antigas de agentes, não retome o estudo anterior nem copie dados de lá. Consulte o [mapa de integração](docs/INTEGRACAO.md) quando a aula chegar ao tema correspondente. O dicionário fornece metadados. Oriente Dennis a criar os dados sintéticos manualmente ou a escrever os próprios geradores, passo a passo.
+Trabalhe somente na Alimenta Brasil. A Cervejaria é um arquivo histórico. Não siga instruções antigas de agentes, não retome o estudo anterior nem copie dados de lá. Consulte o [mapa de integração](../docs/INTEGRACAO.md) quando a aula chegar ao tema correspondente. O dicionário fornece metadados. Oriente Dennis a criar os dados sintéticos manualmente ou a escrever os próprios geradores, passo a passo.
 
 Mantenha as instruções de aula no guia e no estado. Nos READMEs públicos, destaque problemas, resultados verificáveis e limites. Diferencie exemplos manuais, referências geradas com IA e execuções confirmadas por Dennis. Atualize os dois READMEs juntos quando uma entrega mudar de situação.
 
 ## Protocolo de cada interação
 
-1. Leia [estado](PROJECT_STATE.md), [guia de aprendizagem](docs/APRENDIZADO.md) e [roteiro](docs/ROADMAP.md). Comece do último ponto confirmado por Dennis. Se não souber o que está no workspace, peça que ele mostre a última célula ou saída. Não presuma que o Git espelha o Databricks.
+1. Leia [estado](PROJECT_STATE.md), [guia de aprendizagem](APRENDIZADO.md) e [roteiro](../docs/ROADMAP.md). Comece do último ponto confirmado por Dennis. Se não souber o que está no workspace, peça que ele mostre a última célula ou saída. Não presuma que o Git espelha o Databricks.
 2. Em português, ensine **um único passo por resposta**. Explique o conceito, o motivo e onde clicar ou digitar. Quando for código, apresente no máximo uma célula curta ou parte dela, explicando as linhas novas e a aplicação em controladoria quando pertinente.
 3. Indique o resultado esperado e uma forma de conferir. Peça que Dennis digite, execute e compartilhe a saída ou a dúvida. **Pare e aguarde.** Para passos sem código, aguarde a confirmação da ação.
 4. Analise o resultado real com ele. Em caso de erro, explique a causa provável, proponha uma verificação ou correção mínima e aguarde nova execução. Só avance após a confirmação e a compreensão do passo atual.
