@@ -1,6 +1,6 @@
 # Estado do projeto | Alimenta Brasil S.A.
 
-**Retomada em 14/12/2026 — aulas 1 a 7 concluídas.** O `00_setup_ambiente` (18 células) foi executado por Dennis de ponta a ponta no Databricks, sem erro: dicionário fixado por commit e hash, `metadata.dict_fields` com 830 campos e as 5 tabelas `bronze.*` criadas e conferidas (17, 262, 244, 293 e 29 colunas), todas vazias. Veja "Como retomar" abaixo.
+**Retomada em 14/12/2026 — aulas 1 a 8 concluídas.** O `00_setup_ambiente` (19 células; a 19 confere os DECIMAL da SG1) foi executado por Dennis de ponta a ponta no Databricks, sem erro: dicionário fixado por commit e hash, `metadata.dict_fields` com 830 campos e as 5 tabelas `bronze.*` criadas e conferidas (17, 262, 244, 293 e 29 colunas), todas vazias. Veja "Como retomar" abaixo.
 
 ## Fluxo de trabalho desde 14/12/2026
 
@@ -26,13 +26,12 @@ Já feito: execução completa do notebook sem erro. Falta a carga de dados, a p
 
 **Convenções do notebook:** todo código começa com o bloco de cabeçalho (`# ====`, `# Célula N — título`, `Objetivo`, opcionais `Faz`/`Regra`, `Depende`, `Esperado`, opcional `Repetir`). N é a posição que o Databricks mostra. Ao inserir, mover ou apagar células, revisar títulos e `Depende`: os números já envelheceram três vezes. O nome da célula no Databricks é curto, em maiúsculas, com hífen (ex.: `CRIAR BRONZE - 5 TABELAS`). SQL com vírgula à esquerda, `t1.` como alias e FROM/WHERE em linhas próprias.
 
-**Estado do notebook `00_setup_ambiente` (commit 3faf64d):** células 2 (catálogo, schemas, volume), 3 (`VOL`), 4 a 6 (origem fixada, hash, gravação em `dict_pinned/bdefa03`), 8 a 10 (leitura, `dict_fields` com validação antes de gravar, validação), 13 a 15 (tipos Protheus → Spark e alerta), 17 (validar e criar as 5 tabelas Bronze) e 18 (revisão dos DECIMAL, total 132). Markdown de Etapa 1 a 4 nas células 1, 7, 12 e 16.
+**Estado do notebook `00_setup_ambiente` (commit d9268cb, 19 células):** células 2 (catálogo, schemas, volume), 3 (`VOL`), 4 a 6 (origem fixada, hash, gravação em `dict_pinned/bdefa03`), 8 a 10 (leitura, `dict_fields` com validação antes de gravar, validação), 13 a 15 (tipos Protheus → Spark e alerta), 17 (validar e criar as 5 tabelas Bronze) 18 (revisão dos DECIMAL, total 132) e 19 (assert dos três DECIMAL da SG1, `OK: DECIMAL da SG1 conferidos.`). Markdown de Etapa 1 a 4 nas células 1, 7, 12 e 16; o da célula 12 agora trata só dos tipos.
 
 **Próximos passos, em ordem:**
-1. Opcional: transformar os três DECIMAL da SG1 (`G1_QUANT` (12,6), `G1_PERDA` (5,2), `G1_POTENCI` (6,2)) num `assert`.
-2. Ajustar o Markdown da célula 12 ("Etapa 3 — Tipos Spark e DDL das tabelas Bronze"), que se sobrepõe à "Etapa 4 · DDL da Bronze".
-3. Definir com Dennis granularidade por filial, código de local e unicidade; depois, carga do NNR conforme o [roadmap](../docs/ROADMAP.md). NNR e SG1 são exclusivas por filial (`modo` E); SB1, SA1 e SA2 são compartilhadas (C).
-4. Quando pedido, atualizar o PDF didático e colocá-lo em `docs/` somente com autorização.
+1. Feito na aula 8: assert dos DECIMAL da SG1 (célula 19) e Markdown da célula 12 ajustado.
+2. Definir com Dennis granularidade por filial, código de local e unicidade; depois, carga do NNR conforme o [roadmap](../docs/ROADMAP.md). NNR e SG1 são exclusivas por filial (`modo` E); SB1, SA1 e SA2 são compartilhadas (C).
+3. Quando pedido, atualizar o PDF (o PDF em `docs/` descreve 18 células; a célula 19 e o Markdown da célula 12 ainda não constam) didático e colocá-lo em `docs/` somente com autorização.
 
 **Pendências e riscos conhecidos:** `dict_raw/` no volume contém arquivos antigos do `main.zip`, sem uso e não apagados; apagar só se Dennis pedir. O aviso do editor sobre `.schema` em laço (SCPAP001) é sugestão e foi mantido. A numeração "Etapa N" do notebook não coincide com a do roadmap (no roadmap, a etapa 3 é "DDL Bronze"). O CLAUDE.md da raiz manda ler as regras, este estado e o guia antes da primeira orientação. A branch `arquivo/cervejaria-etapa-2` e suas tags guardam o projeto descartado: não apagar sem pedido.
 
