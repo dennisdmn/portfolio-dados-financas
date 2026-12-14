@@ -14,7 +14,7 @@ A Alimenta Brasil é o único projeto ativo. O [mapa de integração](../docs/IN
 
 **Primeira ação do tutor** — peça a Dennis que abra o próprio [notebook 00](../notebooks/00_setup_ambiente.ipynb) e mostre a última célula executada e a saída. Aguarde. Siga o [guia de aprendizagem](APRENDIZADO.md) durante todo o projeto.
 
-O último commit didático contém o CASE para SG1 e a consulta de tipos. Ainda falta confirmar o ponto exato no Databricks. O material de referência está separado do notebook original. Dennis implementará manualmente as verificações, o DDL e o histórico, com orientação de uma ação por interação. Não importar ou executar a referência por ele.
+**Confirmado por Dennis em 14/12/2026 (aulas 1 e 2, parte 1):** a célula 7 (CASE do SG1) retornou 26 campos sem `tipo_spark` vazio, com G1_QUANT DECIMAL(12,6), G1_PERDA DECIMAL(5,2), G1_INI STRING e G1_POTENCI DECIMAL(6,2). A célula 8 retornou C 650, D 36, L 2, M 10 e N 132 (total 830). **Próxima aula:** verificar o que o CASE faz com um tipo desconhecido e criar a verificação de cobertura. O material de referência está separado do notebook original. Dennis implementará manualmente as verificações, o DDL e o histórico, com orientação de uma ação por interação. Não importar ou executar a referência por ele.
 
 Depois das duas execuções manuais guiadas, registrar as evidências da [validação](../docs/VALIDACAO.md). Só então encerrar a etapa 3 e iniciar NNR na etapa 4. Definir com Dennis a granularidade por filial, o código de local e as regras de unicidade antes de gerar dados.
 
