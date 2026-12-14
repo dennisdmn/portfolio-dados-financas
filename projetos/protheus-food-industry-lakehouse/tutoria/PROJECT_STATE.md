@@ -1,6 +1,6 @@
 # Estado do projeto | Alimenta Brasil S.A.
 
-**Retomada em 14/12/2026 — aulas 1 a 9 concluídas (carga do NNR feita).** O `00_setup_ambiente` (19 células; a 19 confere os DECIMAL da SG1) foi executado por Dennis de ponta a ponta no Databricks, sem erro: dicionário fixado por commit e hash, `metadata.dict_fields` com 830 campos e as 5 tabelas `bronze.*` criadas e conferidas (17, 262, 244, 293 e 29 colunas), todas vazias. Veja "Como retomar" abaixo.
+**Retomada em 14/12/2026 — aulas 1 a 10 concluídas (cargas do NNR e da SB1 feitas).** O `00_setup_ambiente` (19 células; a 19 confere os DECIMAL da SG1) foi executado por Dennis de ponta a ponta no Databricks, sem erro: dicionário fixado por commit e hash, `metadata.dict_fields` com 830 campos e as 5 tabelas `bronze.*` criadas e conferidas (17, 262, 244, 293 e 29 colunas), todas vazias. Veja "Como retomar" abaixo.
 
 ## Fluxo de trabalho desde 14/12/2026
 
@@ -31,8 +31,9 @@ Já feito: execução completa do notebook sem erro. Falta a carga de dados, a p
 **Próximos passos, em ordem:**
 1. Feito na aula 8: assert dos DECIMAL da SG1 (célula 19) e Markdown da célula 12 ajustado.
 2. Feito na aula 9 (commit 5087ffa): notebook `01_bronze_cadastros` (Markdown de abertura + células `CAMPOS DO NNR`, `MONTAR NNR - VALIDAR`, `GRAVAR NNR - BRONZE`). `bronze.nnr` tem 7 linhas: filial 01 com locais 01 a 05 (matéria-prima, embalagens, prod. em processo, produto acabado, quarentena) e filial 02 com 04 e 05. `NNR_DESCRI` tem no máximo 20 caracteres; texto vazio = "", booleanos = false, `D_E_L_E_T_` vazio, `R_E_C_N_O_` de 1 a 7. `NNR_TIPO` e `NNR_MRP` ficam vazios (valores válidos não verificados).
-3. Próximo: ajustar o cabeçalho da célula 2 de `01_bronze_cadastros` (diz "Célula 1"), registrar a Etapa SB1 no Markdown e definir com Dennis o desenho do SB1 (produtos e insumos; compartilhado, `modo` C).
-4. Quando pedido, atualizar o PDF (o PDF em `docs/` descreve 18 células; a célula 19 e o Markdown da célula 12 ainda não constam) didático e colocá-lo em `docs/` somente com autorização.
+3. Feito na aula 10 (commit 2870582): Markdown da Etapa 2, células 6 a 8 (`CAMPOS DO SB1`, `MONTAR SB1 - VALIDAR`, `GRAVAR SB1 - BRONZE`); cabeçalho da célula 2 corrigido. `bronze.sb1` tem 20 itens: 8 MP, 4 EM, 3 PI, 5 PA (`B1_COD` MP0001.., `B1_UM` KG para MP/PI e UN para EM/PA, `B1_LOCPAD` 01/02/03/04 = códigos do NNR, `B1_GRUPO` tipo+01, peso e preço só nos PA). Filial vazia (compartilhada). NCM, alíquotas, `B1_CUSTD` e `B1_UPRC` vazios/zero: entram no Configurador de Tributos e no custo médio. Linha de produtos: massas e biscoitos (BOM PA → PI → MP, EM no PA).
+4. Próximo: Markdown da Etapa 3 e desenho do SA1 (clientes; compartilhada, `modo` C), depois SA2 (fornecedores) e SG1 (BOM), com `B1_COD` da SB1 como referência.
+5. Quando pedido, atualizar o PDF (o PDF em `docs/` descreve 18 células; a célula 19 e o Markdown da célula 12 ainda não constam) didático e colocá-lo em `docs/` somente com autorização.
 
 **Pendências e riscos conhecidos:** `dict_raw/` no volume contém arquivos antigos do `main.zip`, sem uso e não apagados; apagar só se Dennis pedir. O aviso do editor sobre `.schema` em laço (SCPAP001) é sugestão e foi mantido. A numeração "Etapa N" do notebook não coincide com a do roadmap (no roadmap, a etapa 3 é "DDL Bronze"). O CLAUDE.md da raiz manda ler as regras, este estado e o guia antes da primeira orientação. A branch `arquivo/cervejaria-etapa-2` e suas tags guardam o projeto descartado: não apagar sem pedido.
 
