@@ -4,28 +4,30 @@ Em todas as etapas, Dennis cria e executa cada parte manualmente com o Claude co
 
 A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A proposta abaixo orienta as próximas sessões. As decisões operacionais ainda precisam ser definidas com Dennis. Consulte o [estado](../tutoria/PROJECT_STATE.md) para saber onde retomar.
 
-| Etapa | Entrega | Critério de aceite |
-|---|---|---|
-| 1 | Ambiente | Catálogo, quatro schemas e volume acessíveis |
-| 2 | Dicionário | 830 campos, sem duplicidade por tabela e com ordem preservada |
-| 3 | DDL Bronze | Cinco tabelas Delta conferidas em duas execuções e histórico sem duplicação |
-| 4 | NNR, SB1, SA1 e SA2 | Cadastros sintéticos reproduzíveis, chaves e compartilhamento documentados |
-| 5 | SG1 multinível | Componentes existentes, vigência válida, unidades compatíveis e ausência de ciclos |
-| 6 | Integridade SQL | Casos válidos passam e casos com órfãos, duplicatas e exclusão lógica indevida falham |
-| 7 | Compras e recebimento | Quantidades e valores de entrada conciliados por documento e item |
-| 8 | Estoque e média móvel | Saldo físico e financeiro conferido após cada movimento, incluindo estornos |
-| 9 | Produção | Consumo previsto e real, rendimento e perda explicados por ordem |
-| 10 | Absorção | Materiais, mão de obra e custos indiretos conciliados, com ociosidade evidenciada |
-| 11 | Faturamento e CPV | Venda, devolução, baixa de estoque e custo vinculados por item |
-| 12 | Financeiro e contabilidade | Títulos e baixas reconciliados, débitos iguais a créditos por lote |
-| 13 | Fechamento | Estoques, produção em processo, CPV e DRE reconciliados no mês |
-| 14 | Gold | Granularidade declarada, chaves validadas e totais iguais aos da Silver |
-| 15 | Power BI | DRE e margem por produto e cliente conferidas com consultas de referência |
-| 16 | DRE gerencial e contábil | Ponte entre margem de contribuição e resultado por absorção explica custos fixos em estoque e diferenças de classificação |
-| 17 | Balanço patrimonial e caixa | Ativo igual a passivo mais patrimônio líquido. DFC direta e indireta chegam à mesma variação de caixa |
-| 18 | Orçamento, realizado e forecast | Preservar versões por mês e centro de custo. Separar períodos fechados dos projetados e reconciliar preço, volume e mix com o desvio total |
-| 19 | CAPEX e dívida | Fluxos de investimento sustentam VPL, TIR quando aplicável e prazo de retorno. Saldo inicial da dívida, captações e amortizações reconciliam o saldo final |
-| 20 | Cenários tributários | Fontes, datas de vigência, premissas e diferenças para o cenário-base documentadas por produto |
+| Etapa | Entrega | Critério de aceite | Status |
+|---|---|---|---|
+| 1 | Ambiente | Catálogo, quatro schemas e volume acessíveis | Concluída |
+| 2 | Dicionário | 830 campos, sem duplicidade por tabela e com ordem preservada | Concluída |
+| 3 | DDL Bronze | Cinco tabelas Delta conferidas em duas execuções e histórico sem duplicação | Concluída (parcial) |
+| 4 | NNR, SB1, SA1 e SA2 | Cadastros sintéticos reproduzíveis, chaves e compartilhamento documentados | Concluída |
+| 5 | SG1 multinível | Componentes existentes, vigência válida, unidades compatíveis e ausência de ciclos | Concluída (parcial) |
+| 6 | Integridade SQL | Casos válidos passam e casos com órfãos, duplicatas e exclusão lógica indevida falham | Em andamento |
+| 7 | Compras e recebimento | Quantidades e valores de entrada conciliados por documento e item | Não iniciada |
+| 8 | Estoque e média móvel | Saldo físico e financeiro conferido após cada movimento, incluindo estornos | Não iniciada |
+| 9 | Produção | Consumo previsto e real, rendimento e perda explicados por ordem | Não iniciada |
+| 10 | Absorção | Materiais, mão de obra e custos indiretos conciliados, com ociosidade evidenciada | Não iniciada |
+| 11 | Faturamento e CPV | Venda, devolução, baixa de estoque e custo vinculados por item | Não iniciada |
+| 12 | Financeiro e contabilidade | Títulos e baixas reconciliados, débitos iguais a créditos por lote | Não iniciada |
+| 13 | Fechamento | Estoques, produção em processo, CPV e DRE reconciliados no mês | Não iniciada |
+| 14 | Gold | Granularidade declarada, chaves validadas e totais iguais aos da Silver | Não iniciada |
+| 15 | Power BI | DRE e margem por produto e cliente conferidas com consultas de referência | Não iniciada |
+| 16 | DRE gerencial e contábil | Ponte entre margem de contribuição e resultado por absorção explica custos fixos em estoque e diferenças de classificação | Não iniciada |
+| 17 | Balanço patrimonial e caixa | Ativo igual a passivo mais patrimônio líquido. DFC direta e indireta chegam à mesma variação de caixa | Não iniciada |
+| 18 | Orçamento, realizado e forecast | Preservar versões por mês e centro de custo. Separar períodos fechados dos projetados e reconciliar preço, volume e mix com o desvio total | Não iniciada |
+| 19 | CAPEX e dívida | Fluxos de investimento sustentam VPL, TIR quando aplicável e prazo de retorno. Saldo inicial da dívida, captações e amortizações reconciliam o saldo final | Não iniciada |
+| 20 | Cenários tributários | Fontes, datas de vigência, premissas e diferenças para o cenário-base documentadas por produto | Não iniciada |
+
+**Status em 15/12/2026.** Etapas 1, 2 e 4: concluídas (ambiente, dicionário e cadastros; veja [CADASTROS.md](CADASTROS.md)). Etapa 3: concluída em parte: as cinco tabelas Delta foram criadas, conferidas e executadas mais de uma vez, mas o histórico do dicionário (`metadata.dict_fields_history`) foi adiado. Etapa 5: concluída em parte: a BOM tem componentes existentes, ausência de ciclos e balanço de massa validados; faltam testes próprios de vigência (`G1_INI` menor ou igual a `G1_FIM`) e de unidades compatíveis. Etapa 6: em andamento (notebook `02_integridade_bronze`). Demais etapas: não iniciadas. O detalhe de cada sessão fica em [PROJECT_STATE.md](../tutoria/PROJECT_STATE.md).
 
 ## Como controlar o escopo
 
