@@ -30,3 +30,4 @@ Mantenha as instruções de aula no guia e no estado. Nos READMEs públicos, des
 - Somente custo médio ponderado móvel. Use Decimal em Python e DECIMAL no Spark. Não use FEFO, PEPS ou UEPS para custeio. Documente escala, arredondamento, ordem de eventos e tratamento dos estornos antes de simular movimentos.
 - Código determinístico calcula e valida. Não use chamadas a LLM em pipelines. Para alterar o contrato, atualize testes e manifesto, compare versões e planeje migrações explícitas. Nunca apague tabelas para contornar divergências.
 - Priorize um fechamento mensal conciliado antes de expandir o escopo tributário.
+- Estilo de código (decidido por Dennis em 16/12/2026): simplicidade e clareza em qualquer linguagem. Não crie `def`, classe ou camada extra sem reuso real; prefira o código direto (em SQL, `spark.sql(f"""...""")` em cada célula). Uma linha em branco entre blocos e um comentário por bloco. Mantenha o mesmo estilo em todo o notebook.
