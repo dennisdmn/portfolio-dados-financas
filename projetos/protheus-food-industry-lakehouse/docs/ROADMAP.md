@@ -10,8 +10,8 @@ A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A p
 | 2 | Dicionário | 830 campos, sem duplicidade por tabela e com ordem preservada | Concluída |
 | 3 | DDL Bronze | Cinco tabelas Delta conferidas em duas execuções e histórico sem duplicação | Concluída (parcial) |
 | 4 | NNR, SB1, SA1 e SA2 | Cadastros sintéticos reproduzíveis, chaves e compartilhamento documentados | Concluída |
-| 5 | SG1 multinível | Componentes existentes, vigência válida, unidades compatíveis e ausência de ciclos | Concluída (parcial) |
-| 6 | Integridade SQL | Casos válidos passam e casos com órfãos, duplicatas e exclusão lógica indevida falham | Em andamento |
+| 5 | SG1 multinível | Componentes existentes, vigência válida, unidades compatíveis e ausência de ciclos | Concluída |
+| 6 | Integridade SQL | Casos válidos passam e casos com órfãos, duplicatas e exclusão lógica indevida falham | Concluída |
 | 7 | Compras e recebimento | Quantidades e valores de entrada conciliados por documento e item | Não iniciada |
 | 8 | Estoque e média móvel | Saldo físico e financeiro conferido após cada movimento, incluindo estornos | Não iniciada |
 | 9 | Produção | Consumo previsto e real, rendimento e perda explicados por ordem | Não iniciada |
@@ -27,7 +27,7 @@ A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A p
 | 19 | CAPEX e dívida | Fluxos de investimento sustentam VPL, TIR quando aplicável e prazo de retorno. Saldo inicial da dívida, captações e amortizações reconciliam o saldo final | Não iniciada |
 | 20 | Cenários tributários | Fontes, datas de vigência, premissas e diferenças para o cenário-base documentadas por produto | Não iniciada |
 
-**Status em 15/12/2026.** Etapas 1, 2 e 4: concluídas (ambiente, dicionário e cadastros; veja [CADASTROS.md](CADASTROS.md)). Etapa 3: concluída em parte: as cinco tabelas Delta foram criadas, conferidas e executadas mais de uma vez, mas o histórico do dicionário (`metadata.dict_fields_history`) foi adiado. Etapa 5: concluída em parte: a BOM tem componentes existentes, ausência de ciclos e balanço de massa validados; faltam testes próprios de vigência (`G1_INI` menor ou igual a `G1_FIM`) e de unidades compatíveis. Etapa 6: em andamento (notebook `02_integridade_bronze`). Demais etapas: não iniciadas. O detalhe de cada sessão fica em [PROJECT_STATE.md](../tutoria/PROJECT_STATE.md).
+**Status em 16/12/2026.** Etapas 1, 2, 4, 5 e 6: concluídas (ambiente, dicionário, cadastros e BOM; veja [CADASTROS.md](CADASTROS.md)). Etapa 3: concluída em parte: as cinco tabelas Delta foram criadas, conferidas e executadas mais de uma vez, mas o histórico do dicionário (`metadata.dict_fields_history`) foi adiado. Etapa 5: os testes de vigência (`G1_INI` menor ou igual a `G1_FIM`) e de unidades compatíveis passaram a existir no notebook `02_integridade_bronze` (células 5 e 6). Etapa 6: o notebook `02_integridade_bronze` tem 5 verificações em SQL (chave duplicada, órfãos, exclusão lógica, vigência e unidades), todas sem problema nos dados reais, e 5 casos ruins com defeito injetado em views temporárias, todos detectados. Demais etapas: não iniciadas. O detalhe de cada sessão fica em [PROJECT_STATE.md](../tutoria/PROJECT_STATE.md).
 
 ## Como controlar o escopo
 
