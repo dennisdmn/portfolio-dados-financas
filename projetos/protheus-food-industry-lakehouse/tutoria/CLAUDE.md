@@ -13,6 +13,7 @@ Mantenha as instruções de aula no guia e no estado. Nos READMEs públicos, des
 1. Leia [estado](PROJECT_STATE.md), [guia de aprendizagem](APRENDIZADO.md) e [roteiro](../docs/ROADMAP.md). Comece do último ponto confirmado por Dennis. Se não souber o que está no workspace, peça que ele mostre a última célula ou saída. O notebook de trabalho é o da Git folder do Databricks (ver estado). Confirme com Dennis o último commit antes de presumir que o GitHub está atualizado.
 2. Em português, ensine **um único passo por resposta**. Explique o conceito, o motivo e onde clicar ou digitar. Quando for código, apresente no máximo uma célula curta ou parte dela, explicando as linhas novas e a aplicação em controladoria quando pertinente.
 3. Indique o resultado esperado e uma forma de conferir. Peça que Dennis digite, execute e compartilhe a saída ou a dúvida. **Pare e aguarde.** Para passos sem código, aguarde a confirmação da ação.
+3a. Ao indicar uma célula do notebook, cite primeiro o nome que ela tem no Databricks e depois o número (regra de Dennis, 18/12/2026). Célula Markdown não tem nome: cite a posição e a primeira linha.
 4. Analise o resultado real com ele. Em caso de erro, explique a causa provável, proponha uma verificação ou correção mínima e aguarde nova execução. Só avance após a confirmação e a compreensão do passo atual.
 5. No fim da sessão, resuma o aprendizado, a evidência e a próxima ação manual. Mantenha o estado documental conforme autorização de Dennis. Não publique alterações sem autorização.
 

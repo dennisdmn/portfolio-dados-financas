@@ -39,7 +39,7 @@ As colunas incluem as três de sistema do Protheus: `D_E_L_E_T_`, `R_E_C_N_O_` e
 
 - Linha de produtos: massas e biscoitos. 20 itens: 8 MP (`MP0001` a `MP0008`), 4 EM (`EM0001` a `EM0004`), 3 PI (`PI0001` a `PI0003`) e 5 PA (`PA0001` a `PA0005`).
 - `B1_UM`: `KG` para MP e PI; `UN` para EM e PA. `B1_LOCPAD`: `01` MP, `02` EM, `03` PI, `04` PA, coerente com o NNR. `B1_GRUPO`: tipo + `01`.
-- `B1_PESO` e `B1_PRV1` só nos PA. `B1_POSIPI` (NCM), alíquotas, `B1_CUSTD` e `B1_UPRC` ficam vazios ou zero: o tributo entra no Configurador de Tributos e o custo, no método médio ponderado móvel, sem custo padrão digitado.
+- `B1_PESO` e `B1_PRV1` só nos PA. `B1_CUSTD` e `B1_UPRC` ficam vazios ou zero: o custo entra no método médio ponderado móvel, sem custo padrão digitado. Desde 18/12/2026 os 12 insumos (8 MP e 4 EM) têm campos fiscais: `B1_POSIPI` (NCM de 8 dígitos), `B1_ORIGEM` 0, `B1_TE` (TES de entrada padrão de fornecedor em SP: 102 para farinha e açúcar, 101 para os demais), `B1_PICM` 18, `B1_IPI` e `B1_PPIS`/`B1_PCOFINS`. PI e PA ficam sem campos fiscais por enquanto (o tributo das vendas entra no Configurador de Tributos).
 
 ## SA1 — clientes
 
@@ -58,7 +58,7 @@ As colunas incluem as três de sistema do Protheus: `D_E_L_E_T_`, `R_E_C_N_O_` e
 
 - Filial `01` (onde há fábrica). 30 linhas e 8 pais: 5 PA e 3 PI, em 3 níveis (PA → PI → MP/EM). `PA0003` usa também `MP0008` direto.
 - `G1_QUANT` é a quantidade por 1 unidade do pai. `G1_PERDA` = 2,00 (%) nas linhas MP → PI e 0 nas demais. `G1_LOCCONS` é o armazém do componente.
-- Vigência `G1_INI` = `20260101` e `G1_FIM` = `20491231` para todas as linhas. `G1_FIXVAR` = `V`.
+- Vigência `G1_INI` = `20240101` e `G1_FIM` = `20491231` para todas as linhas. `G1_FIXVAR` = `V`.
 - A água não é item cadastrado, então cada PI soma menos de 1 kg de MP por kg.
 
 ## Validações aplicadas antes de gravar
