@@ -12,7 +12,7 @@ A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A p
 | 4 | NNR, SB1, SA1 e SA2 | Cadastros sintéticos reproduzíveis, chaves e compartilhamento documentados | Concluída |
 | 5 | SG1 multinível | Componentes existentes, vigência válida, unidades compatíveis e ausência de ciclos | Concluída |
 | 6 | Integridade SQL | Casos válidos passam e casos com órfãos, duplicatas e exclusão lógica indevida falham | Concluída |
-| 7 | Compras e recebimento | Quantidades e valores de entrada conciliados por documento e item | Não iniciada |
+| 7 | Compras e recebimento | Pedidos (SC7), notas de entrada (SF1) e itens (SD1) de jan/2024 a dez/2026, com quantidades e valores conciliados por documento e item | Em planejamento |
 | 8 | Estoque e média móvel | Saldo físico e financeiro conferido após cada movimento, incluindo estornos | Não iniciada |
 | 9 | Produção | Consumo previsto e real, rendimento e perda explicados por ordem | Não iniciada |
 | 10 | Absorção | Materiais, mão de obra e custos indiretos conciliados, com ociosidade evidenciada | Não iniciada |
@@ -27,7 +27,15 @@ A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A p
 | 19 | CAPEX e dívida | Fluxos de investimento sustentam VPL, TIR quando aplicável e prazo de retorno. Saldo inicial da dívida, captações e amortizações reconciliam o saldo final | Não iniciada |
 | 20 | Cenários tributários | Fontes, datas de vigência, premissas e diferenças para o cenário-base documentadas por produto | Não iniciada |
 
-**Status em 16/12/2026.** Etapas 1, 2, 4, 5 e 6: concluídas (ambiente, dicionário, cadastros e BOM; veja [CADASTROS.md](CADASTROS.md)). Etapa 3: concluída em parte: as cinco tabelas Delta foram criadas, conferidas e executadas mais de uma vez, mas o histórico do dicionário (`metadata.dict_fields_history`) foi adiado. Etapa 5: os testes de vigência (`G1_INI` menor ou igual a `G1_FIM`) e de unidades compatíveis passaram a existir no notebook `02_integridade_bronze` (células 5 e 6). Etapa 6: o notebook `02_integridade_bronze` tem 5 verificações em SQL (chave duplicada, órfãos, exclusão lógica, vigência e unidades), todas sem problema nos dados reais, e 5 casos ruins com defeito injetado em views temporárias, todos detectados. Demais etapas: não iniciadas. O detalhe de cada sessão fica em [PROJECT_STATE.md](../tutoria/PROJECT_STATE.md).
+**Status em 18/12/2026.** Etapas 1, 2, 4, 5 e 6: concluídas (ambiente, dicionário, cadastros e BOM; veja [CADASTROS.md](CADASTROS.md)). Etapa 3: concluída em parte: as cinco tabelas Delta foram criadas, conferidas e executadas mais de uma vez, mas o histórico do dicionário (`metadata.dict_fields_history`) foi adiado. Etapa 5: os testes de vigência (`G1_INI` menor ou igual a `G1_FIM`) e de unidades compatíveis passaram a existir no notebook `02_integridade_bronze` (células 5 e 6). Etapa 6: o notebook `02_integridade_bronze` tem 5 verificações em SQL (chave duplicada, órfãos, exclusão lógica, vigência e unidades), todas sem problema nos dados reais, e 5 casos ruins com defeito injetado em views temporárias, todos detectados. Etapa 7: em planejamento (decisões de 18/12/2026 abaixo). Demais etapas: não iniciadas. O detalhe de cada sessão fica em [PROJECT_STATE.md](../tutoria/PROJECT_STATE.md).
+
+## Decisões de 18/12/2026 (etapa 7)
+
+- **Escopo:** pedido de compra (SC7), cabeçalho da nota de entrada (SF1) e itens da nota de entrada (SD1), porque o forecast depende de pedidos e de notas com itens.
+- **Histórico:** 36 meses, de jan/2024 a dez/2026. Isso exige recarregar a SG1 com `G1_INI` em 20240101 (vigência atual começa em 20260101). O mês fechado da etapa 13 será escolhido depois, dentro desse período.
+- **Regime tributário:** Lucro Real, com PIS e Cofins não cumulativos. Impostos recuperáveis das compras não compõem o custo do estoque.
+- **Impostos nas notas de entrada:** alíquotas fixas por item (ICMS, IPI, PIS e Cofins). A tabela de alíquotas e a regra do `D1_CUSTO` líquido de tributos recuperáveis serão aprovadas por Dennis antes de qualquer carga. As regras exatas do Protheus não foram verificadas no dicionário.
+- **Etapa 20:** 2024 e 2025 no regime atual. 2026 no regime atual mais CBS 0,9% e IBS 0,1% de teste (informativos, compensados com PIS e Cofins). 2027 em diante como cenário de reforma. Alíquotas plenas serão buscadas em fonte oficial, com data de consulta, na própria etapa.
 
 ## Como controlar o escopo
 
