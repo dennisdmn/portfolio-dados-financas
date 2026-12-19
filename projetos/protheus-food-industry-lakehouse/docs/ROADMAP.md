@@ -45,6 +45,12 @@ A primeira entrega de negócio será um mês fechado da Alimenta Brasil S.A. A p
 - **IPI:** o crédito tem valor só nas embalagens (EM), porque os PA têm alíquota zero; a manutenção do crédito (Lei 9.779/1999, art. 11) é conhecimento do tutor e deve ser confirmada na etapa 11.
 - **Devolução de venda (CFOP 1201/2201, `F1_TIPO` D):** fica para a etapa de vendas (11). Lá entram o par de TES e a taxa de devolução como parâmetro mensal por produto, na mesma tabela de premissas que alimenta a demanda. A decisão "modelar devolução: sim ou não" fica pendente. O dicionário não traz combo para `F1_TIPO` e `D1_TIPO`; o domínio (N, D, B, I, P, C) é conhecimento do tutor e entra como constante comentada na validação da SF1.
 
+### Premissas do histórico e do forecast (decisão de 18/12/2026)
+
+- **Histórico 2024–2026 é realizado sintético.** Os parâmetros do gerador (volume-base por PA em 2024, crescimento de 6% em 2025 e 5% em 2026, pesos mensais de sazonalidade por família, reajustes de preço, perda de 2% e estoque-alvo de 20%) ficam como constantes comentadas nos notebooks, versionadas no GitHub. O analista não edita o histórico: alterar um número reescreveria o passado e quebraria custos e fechamentos.
+- **Cálculo por script.** O notebook `03_demanda_historica` calcula a demanda de 36 meses × 5 PA: base × (1 + crescimento do ano) × peso do mês, com os pesos normalizados pela média da família. O notebook de compras (`04_bronze_compras`) deriva as compras da explosão da BOM.
+- **Excel é para premissas futuras.** Orçamento e forecast (2027 em diante) usarão um `.xlsx` editável pelo analista, criado na etapa de forecast. Teste de 18/12/2026: o Databricks Free Edition (serverless) leu uma aba do `.xlsx` do volume com `pandas.read_excel` depois de `%pip install openpyxl`; sem a biblioteca, a leitura falha com `ImportError`. A instalação vale por sessão, então a célula de instalação fica no notebook que ler o Excel.
+
 ## Como controlar o escopo
 
 A primeira demonstração usa o [caso do insumo](CASO.md) como referência de cálculo. A etapa 13 exige também um mês completo com custos industriais. Só depois ampliar o modelo financeiro, usando os [critérios de integração](INTEGRACAO.md). O planejamento se conecta ao mesmo razão e às mesmas dimensões do fechamento.
